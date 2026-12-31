@@ -11,6 +11,7 @@ Each one can also be run interactively with ``jupyter notebook examples/``.
    examples_nb/d_efficient_rum_simple
    examples_nb/d_efficient_rum_dummy
    examples_nb/d_efficient_rum_asc
+   examples_nb/d_efficient_rum_text
    examples_nb/d_efficient_rum_optout
    examples_nb/d_efficient_rum_avail
    examples_nb/d_efficient_rum_conds

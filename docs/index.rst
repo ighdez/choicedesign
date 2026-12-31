@@ -28,6 +28,7 @@ evaluating design quality with multiple optimality criteria.
 
    choicedesign.design
    choicedesign.expressions
+   choicedesign.parsing
    choicedesign.criteria
    choicedesign.algorithms
    choicedesign.utils

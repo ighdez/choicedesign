@@ -81,8 +81,9 @@ class EffDesign:
             - Arithmetic expressions on either side: ``'(X + Y + Z) > 0'``,
               ``'if (X + Y) > 0 then P >= 0'``
 
-            Arithmetic expressions support ``+``, ``-``, ``*``, ``/`` and
-            parentheses with any mix of attribute names and numeric constants.
+            Arithmetic expressions support ``+``, ``-``, ``*``, ``/``, ``**``,
+            ``exp()``, ``log()`` and parentheses with any mix of attribute
+            names and numeric constants.
             By default None.
         seed : bool, None
             Random seed, by default None

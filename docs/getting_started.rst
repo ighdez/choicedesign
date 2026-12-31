@@ -51,6 +51,9 @@ as a dictionary keyed by alternative index::
     V1 = asc_1 + beta_cost * alt1_cost + beta_time * alt1_time
     V2 =         beta_cost * alt2_cost + beta_time * alt2_time
 
+They can also be written as text and read with
+:func:`~choicedesign.parsing.parse_utility`; see :ref:`utility-text`.
+
 **4. Create the design object and generate an initial design**
 
 :class:`~choicedesign.design.EffDesign` holds the design configuration.
@@ -152,6 +155,32 @@ improvement, utility balance ratio, iteration count, and elapsed time::
 
 The file can be called any time after ``optimise()`` has been run.  Calling it
 before raises a ``RuntimeError``.
+
+.. _utility-text:
+
+Utility functions as text
+--------------------------
+
+:func:`~choicedesign.parsing.parse_utility` reads a utility function from a
+string, for example from a file or a form.  It gives the same result as writing
+the function in Python.  Attributes and parameters are referred to by their
+``name``::
+
+    from choicedesign.parsing import parse_utility
+
+    X      = [alt1_cost, alt2_cost, alt1_time, alt2_time]
+    params = [asc_1, beta_cost, beta_time]
+
+    V = {
+        1: parse_utility('asc_1 + beta_cost * alt1_cost + beta_time * alt1_time', X, params),
+        2: parse_utility('beta_cost * alt2_cost + beta_time * alt2_time', X, params),
+    }
+
+The text can contain numbers, names, ``+``, ``-``, ``*``, ``/``, ``**``,
+parentheses, comparisons such as ``(alt1_A == 2)`` for dummy coding, and the
+functions ``exp()`` and ``log()``.  It is never executed: any other element
+raises a ``ValueError`` that explains the problem.  See
+:doc:`examples_nb/d_efficient_rum_text` for a complete example.
 
 Following the progress
 -----------------------

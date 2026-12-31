@@ -19,6 +19,7 @@ The main features of ChoiceDesign are:
 * **Db-efficient (Bayesian) designs** via `Parameter(prior_std=...)` and `bayes_draws` argument
 * **Three optimisation algorithms** — random swapping, RSC (Relabelling, Swapping, Cycling), and Modified Federov
 * **Customisable utility functions** (no external dependencies — expressions rewritten from scratch)
+* Utility functions can also be written as text, which is read without executing it
 * Designs with conditions over different attribute levels
 * Designs with blocks
 * Full-factorial designs
