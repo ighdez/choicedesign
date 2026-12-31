@@ -116,7 +116,8 @@ class EffDesign:
         Starts from an initial design and iteratively improves it according
         to the selected criterion and stopping rules. At least one stopping
         criterion (``iter_lim``, ``noimprov_lim``, or ``time_lim``) must be
-        supplied.
+        supplied. Relative improvements of 1e-9 or less are ignored, because
+        they may be due to rounding.
 
         Parameters
         ----------

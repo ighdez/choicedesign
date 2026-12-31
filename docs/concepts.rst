@@ -175,6 +175,10 @@ every iteration and the first one to trigger stops the algorithm.
    * - ``noimprov_lim``
      - Stop after *N* consecutive iterations without improvement.
 
+A design only counts as an improvement if it lowers the criterion by more than
+one part in 10\ :sup:`9`.  Smaller differences may be due to rounding, which
+varies between computers.
+
 Optimisation algorithms
 ------------------------
 

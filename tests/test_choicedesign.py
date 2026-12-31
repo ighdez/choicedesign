@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 from choicedesign import __version__
-from choicedesign.algorithms import _Progress
+from choicedesign.algorithms import _Progress, _improves
 from choicedesign.utils import _parse_condition
 from choicedesign.design import EffDesign
 from choicedesign.expressions import Attribute, Parameter
@@ -175,6 +175,42 @@ def test_optimise_recovers_from_singular_initial_design(algorithm, iter_lim):
         init, V, algorithm=algorithm, iter_lim=iter_lim)
     assert init_perf == np.inf
     assert final_perf < np.inf
+
+
+# ---------------------------------------------------------------------------
+# Ties: differences due to rounding are not improvements
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize('new, current, expected', [
+    (0.5 * (1 - 3e-16), 0.5, False),
+    (0.5 * (1 - 1e-10), 0.5, False),
+    (0.5 * (1 - 1e-8), 0.5, True),
+    (0.5, 0.5, False),
+    (0.6, 0.5, False),
+    (0.5, np.inf, True),
+    (np.inf, np.inf, False),
+    (np.inf, 0.5, False),
+])
+def test_improves(new, current, expected):
+    assert _improves(new, current) == expected
+
+
+@pytest.mark.parametrize('algorithm, iter_lim', [('swap', 50), ('rsc', 50), ('federov', 3)])
+@pytest.mark.parametrize('gain, accepted', [(1e-15, False), (1e-3, True)])
+def test_ties_do_not_change_the_design(monkeypatch, algorithm, iter_lim, gain, accepted):
+    # Every design evaluated is better than the previous one by a relative `gain`
+    value = [1.0]
+
+    def criterion(design, model):
+        value[0] *= 1 - gain
+        return np.float64(value[0])
+
+    monkeypatch.setattr('choicedesign.design._derr', criterion)
+    events = []
+    _, _, init, result = _optimise_simple(algorithm, iter_lim, callback=events.append)
+    changed = not np.array_equal(result[0].drop(columns='CS'), init)
+    assert changed == accepted
+    assert any(e['event'] == 'improvement' for e in events) == accepted
 
 
 # ---------------------------------------------------------------------------

@@ -11,7 +11,8 @@ Implements three column-wise search heuristics:
 
 All three algorithms share the same stopping-criteria interface
 (``iter_lim``, ``noimprov_lim``, ``time_lim``) and accept a generic criterion
-callable, so they work with D-, A-, C-, or S-error interchangeably.
+callable, so they work with D-, A-, C-, or S-error interchangeably. A design
+is only accepted if it is better by more than ``_MIN_IMPROVEMENT``.
 """
 
 # Load modules
@@ -22,6 +23,18 @@ from typing import Callable
 import pandas as pd
 import numpy as np
 from choicedesign.criteria import MNLModel
+
+# Smallest relative improvement that counts. Designs that tie differ only by
+# rounding (around 1e-16), which depends on the computer: accepting those
+# differences would make the same seed give different designs across computers.
+_MIN_IMPROVEMENT = 1e-9
+
+
+def _improves(new: float, current: float) -> bool:
+    """Whether ``new`` is lower than ``current`` by more than rounding."""
+    if np.isinf(current):
+        return new < current
+    return current - new > _MIN_IMPROVEMENT * abs(current)
 
 
 class _Progress:
@@ -154,7 +167,7 @@ def _swapalg(
             newperf = iterperf
             
         # If the swap made an improvement, keep the design and update progress bar
-        improved = newperf < iterperf
+        improved = _improves(newperf, iterperf)
 
         if improved:
             desmat = swapdes.copy()
@@ -269,7 +282,7 @@ def _rscalg(
         else:
             newperf = iterperf
 
-        improved = newperf < iterperf
+        improved = _improves(newperf, iterperf)
 
         if improved:
             desmat = swapdes.copy()
@@ -356,7 +369,7 @@ def _federovalg(
             swapdes = desmat.copy()
             swapdes[r] = candidate
             newperf = derr_fn(pd.DataFrame(swapdes, columns=names), model)
-            if newperf < best_perf:
+            if _improves(newperf, best_perf):
                 best_perf = newperf
                 best_candidate = candidate
 
