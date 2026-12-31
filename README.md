@@ -22,6 +22,7 @@ The main features of ChoiceDesign are:
 * Designs with conditions over different attribute levels
 * Designs with blocks
 * Full-factorial designs
+* Progress reports and access to every improved design while the optimisation runs, via `callback`
 * Multiple stopping criteria (fixed number of iterations, iterations without improvement, or fixed time)
 
 ## Documentation

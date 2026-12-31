@@ -23,12 +23,64 @@ import pandas as pd
 import numpy as np
 from choicedesign.criteria import MNLModel
 
+
+class _Progress:
+    """Report the progress of an algorithm to an optional user callback.
+
+    Does nothing when ``callback`` is None. Every call passes a single dict;
+    see :meth:`~choicedesign.design.EffDesign.optimise` for its contents.
+
+    Parameters
+    ----------
+    callback : callable or None
+        Function called as ``callback(info)``.
+    names : list-like
+        Column names of the design.
+    interval : float
+        Minimum number of seconds between two ``'progress'`` events.
+    """
+
+    def __init__(self, callback, names, interval: float = 1.0):
+        self.callback = callback
+        self.names = names
+        self.interval = interval
+        self.last = time.time()
+
+    def _send(self, event, iteration, elapsed, perf, desmat=None):
+        # The design is copied, so the callback cannot alter the optimisation
+        design = None if desmat is None else pd.DataFrame(desmat.copy(), columns=self.names)
+        self.callback({
+            'event': event,
+            'iteration': iteration,
+            'elapsed': elapsed,
+            'perf': float(perf),
+            'design': design,
+        })
+        self.last = time.time()
+
+    def start(self, desmat, perf):
+        """Report the initial design."""
+        if self.callback is not None:
+            self._send('start', 0, 0.0, perf, desmat)
+
+    def improvement(self, desmat, perf, iteration, t0):
+        """Report a new best design."""
+        if self.callback is not None:
+            self._send('improvement', iteration, time.time() - t0, perf, desmat)
+
+    def tick(self, perf, iteration, t0):
+        """Report that the algorithm is still running, once per interval."""
+        if self.callback is not None and time.time() - self.last >= self.interval:
+            self._send('progress', iteration, time.time() - t0, perf)
+
+
 # Swapping algorithm function
 def _swapalg(
     design: pd.DataFrame, model: MNLModel,
     init_perf: float, cond: list,
     iter_lim: float, noimprov_lim: float, time_lim: float,
-    derr_fn: Callable, criterion_label: str = 'D-error'):
+    derr_fn: Callable, criterion_label: str = 'D-error',
+    callback: Callable = None):
     """Random swapping algorithm
 
     It optimises an experimental design using a variation of the random swapping 
@@ -42,6 +94,9 @@ def _swapalg(
     # Lock design matrix and names
     names = design.columns
     desmat = design.to_numpy()
+
+    progress = _Progress(callback, names)
+    progress.start(desmat, init_perf)
 
     # Start stopwatch
     t0 = time.time()
@@ -105,6 +160,7 @@ def _swapalg(
             desmat = swapdes.copy()
             iterperf = newperf.copy()
             ni = 0
+            progress.improvement(desmat, iterperf, t, t0)
             
             # Update progress bar
             print('Optimizing / ' + 'Elapsed: ' + str(datetime.timedelta(seconds=difftime))[:7] + ' / ' + criterion_label + ': ' + str(round(iterperf,6)),end='\r')
@@ -118,6 +174,8 @@ def _swapalg(
         if (difftime)%1 < 0.1:
             print('Optimizing / ' + 'Elapsed: ' + str(datetime.timedelta(seconds=difftime))[:7] + ' / ' + criterion_label + ': ' + str(round(iterperf,6)),end='\r',flush=True)
         
+        progress.tick(iterperf, t, t0)
+
         t1 = time.time()
         difftime = t1-t0
     
@@ -130,7 +188,8 @@ def _rscalg(
     design: pd.DataFrame, model: MNLModel,
     init_perf: float, cond: list,
     iter_lim: float, noimprov_lim: float, time_lim: float,
-    derr_fn: Callable, criterion_label: str = 'D-error'):
+    derr_fn: Callable, criterion_label: str = 'D-error',
+    callback: Callable = None):
     """Random RSC (Relabelling, Swapping, Cycling) algorithm
 
     Optimises an experimental design by applying one of three random moves
@@ -146,6 +205,9 @@ def _rscalg(
     """
     names = design.columns
     desmat = design.to_numpy()
+
+    progress = _Progress(callback, names)
+    progress.start(desmat, init_perf)
 
     t0 = time.time()
     difftime = 0
@@ -213,12 +275,15 @@ def _rscalg(
             desmat = swapdes.copy()
             iterperf = newperf.copy()
             ni = 0
+            progress.improvement(desmat, iterperf, t, t0)
             print('Optimizing / ' + 'Elapsed: ' + str(datetime.timedelta(seconds=difftime))[:7] + ' / ' + criterion_label + ': ' + str(round(iterperf, 6)), end='\r')
         else:
             ni += 1
 
         if difftime % 1 < 0.1:
             print('Optimizing / ' + 'Elapsed: ' + str(datetime.timedelta(seconds=difftime))[:7] + ' / ' + criterion_label + ': ' + str(round(iterperf, 6)), end='\r', flush=True)
+
+        progress.tick(iterperf, t, t0)
 
         t1 = time.time()
         difftime = t1 - t0
@@ -231,7 +296,8 @@ def _federovalg(
     design: pd.DataFrame, model: MNLModel,
     init_perf: float, cond: list,
     iter_lim: float, noimprov_lim: float, time_lim: float,
-    derr_fn: Callable, levs: list, criterion_label: str = 'D-error'):
+    derr_fn: Callable, levs: list, criterion_label: str = 'D-error',
+    callback: Callable = None):
     """Modified Federov algorithm
 
     Optimises an experimental design by replacing one row at a time with the
@@ -250,6 +316,9 @@ def _federovalg(
     """
     names = design.columns
     desmat = design.to_numpy().copy()
+
+    progress = _Progress(callback, names)
+    progress.start(desmat, init_perf)
 
     # Build candidate set from full factorial, then pre-filter by conditions
     candidate_set = np.array(list(itertools.product(*levs)))
@@ -291,16 +360,22 @@ def _federovalg(
                 best_perf = newperf
                 best_candidate = candidate
 
+            # One iteration can take seconds, so report from inside it too
+            progress.tick(iterperf, t, t0)
+
         if best_candidate is not None:
             desmat[r] = best_candidate
             iterperf = best_perf
             ni = 0
+            progress.improvement(desmat, iterperf, t, t0)
             print('Optimizing / ' + 'Elapsed: ' + str(datetime.timedelta(seconds=difftime))[:7] + ' / ' + criterion_label + ': ' + str(round(iterperf, 6)), end='\r')
         else:
             ni += 1
 
         if difftime % 1 < 0.1:
             print('Optimizing / ' + 'Elapsed: ' + str(datetime.timedelta(seconds=difftime))[:7] + ' / ' + criterion_label + ': ' + str(round(iterperf, 6)), end='\r', flush=True)
+
+        progress.tick(iterperf, t, t0)
 
         t1 = time.time()
         difftime = t1 - t0

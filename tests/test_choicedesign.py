@@ -5,6 +5,7 @@ import numpy as np
 import pytest
 
 from choicedesign import __version__
+from choicedesign.algorithms import _Progress
 from choicedesign.utils import _parse_condition
 from choicedesign.design import EffDesign
 from choicedesign.expressions import Attribute, Parameter
@@ -174,3 +175,85 @@ def test_optimise_recovers_from_singular_initial_design(algorithm, iter_lim):
         init, V, algorithm=algorithm, iter_lim=iter_lim)
     assert init_perf == np.inf
     assert final_perf < np.inf
+
+
+# ---------------------------------------------------------------------------
+# Progress callback
+# ---------------------------------------------------------------------------
+
+ALGORITHMS = [('swap', 300), ('rsc', 300), ('federov', 8)]
+
+
+def _optimise_simple(algorithm, iter_lim, callback=None):
+    levels = [1, 2, 3]
+    alt1_A, alt1_B = Attribute('alt1_A', levels), Attribute('alt1_B', levels)
+    alt2_A, alt2_B = Attribute('alt2_A', levels), Attribute('alt2_B', levels)
+    beta_A, beta_B = Parameter('beta_A', -0.1), Parameter('beta_B', 0.1)
+    V = {1: beta_A * alt1_A + beta_B * alt1_B,
+         2: beta_A * alt2_A + beta_B * alt2_B}
+    design = EffDesign(X=[alt1_A, alt1_B, alt2_A, alt2_B], ncs=9)
+    init = design.gen_initdesign(cond=['alt1_A + alt2_A > 2'], seed=1)
+    result = design.optimise(init, V, algorithm=algorithm, iter_lim=iter_lim, callback=callback)
+    return design, V, init, result
+
+
+@pytest.mark.parametrize('algorithm, iter_lim', ALGORITHMS)
+def test_callback_reports_each_improvement(algorithm, iter_lim):
+    events = []
+    design, V, init, result = _optimise_simple(algorithm, iter_lim, events.append)
+    optimal, init_perf, final_perf, _, _ = result
+
+    assert events[0]['event'] == 'start'
+    assert events[0]['perf'] == init_perf
+    np.testing.assert_array_equal(events[0]['design'], init)
+
+    improvements = [e for e in events if e['event'] == 'improvement']
+    assert improvements
+    perfs = [init_perf] + [e['perf'] for e in improvements]
+    assert all(new < old for old, new in zip(perfs, perfs[1:]))
+
+    # Each design matches its reported error and satisfies the conditions
+    for e in improvements:
+        assert (e['design']['alt1_A'] + e['design']['alt2_A'] > 2).all()
+        with_cs = e['design'].copy()
+        with_cs.insert(0, 'CS', range(1, 10))
+        assert design.evaluate(with_cs, V)[0] == pytest.approx(e['perf'])
+
+    # The last one is the design returned by optimise()
+    assert improvements[-1]['perf'] == final_perf
+    np.testing.assert_array_equal(improvements[-1]['design'], optimal.drop(columns='CS'))
+
+
+@pytest.mark.parametrize('algorithm, iter_lim', ALGORITHMS)
+def test_callback_does_not_change_the_result(algorithm, iter_lim):
+    def spoil(info):
+        if info['design'] is not None:
+            info['design'].iloc[:, :] = 0
+
+    *_, without = _optimise_simple(algorithm, iter_lim)
+    *_, with_callback = _optimise_simple(algorithm, iter_lim, spoil)
+    np.testing.assert_array_equal(without[0], with_callback[0])
+    assert without[1:] == with_callback[1:]
+
+
+@pytest.mark.parametrize('algorithm, iter_lim', ALGORITHMS)
+def test_callback_exception_stops_the_optimisation(algorithm, iter_lim):
+    class Stop(Exception):
+        pass
+
+    def stop(info):
+        if info['event'] == 'improvement':
+            raise Stop
+
+    with pytest.raises(Stop):
+        _optimise_simple(algorithm, iter_lim, stop)
+
+
+def test_federov_reports_progress_within_an_iteration(monkeypatch):
+    # With no minimum interval, every candidate is reported
+    monkeypatch.setattr(_Progress.__init__, '__defaults__', (0.0,))
+    events = []
+    _optimise_simple('federov', 2, events.append)   # a single iteration
+    progress = [e for e in events if e['event'] == 'progress']
+    assert len(progress) > 10
+    assert all(e['iteration'] == 1 and e['design'] is None for e in progress)

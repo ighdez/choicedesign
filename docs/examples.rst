@@ -16,6 +16,7 @@ Each one can also be run interactively with ``jupyter notebook examples/``.
    examples_nb/d_efficient_rum_conds
    examples_nb/d_efficient_rum_federov
    examples_nb/d_efficient_rum_rsc
+   examples_nb/d_efficient_rum_callback
    examples_nb/a_efficient_rum_simple
    examples_nb/c_efficient_rum_simple
    examples_nb/d_efficient_rum_bayes

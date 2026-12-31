@@ -153,6 +153,48 @@ improvement, utility balance ratio, iteration count, and elapsed time::
 The file can be called any time after ``optimise()`` has been run.  Calling it
 before raises a ``RuntimeError``.
 
+Following the progress
+-----------------------
+
+Pass a function as the ``callback`` argument of
+:meth:`~choicedesign.design.EffDesign.optimise` to follow the optimisation while
+it runs and to receive every improved design.  It works with the three
+algorithms and does not change the result::
+
+    history = []
+
+    def follow(info):
+        if info['event'] == 'improvement':
+            history.append((info['iteration'], info['perf']))
+
+    result = design.optimise(init, V={1: V1, 2: V2}, time_lim=2, callback=follow)
+
+The function receives a dictionary with these keys:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
+
+   * - Key
+     - Description
+   * - ``'event'``
+     - ``'start'`` (initial design), ``'improvement'`` (a better design was
+       found) or ``'progress'`` (about once per second, when there is nothing
+       else to report).
+   * - ``'iteration'``
+     - Current iteration.
+   * - ``'elapsed'``
+     - Seconds since the algorithm started.
+   * - ``'perf'``
+     - Criterion value of the best design so far.
+   * - ``'design'``
+     - A copy of the best design, without the ``CS`` column, or ``None`` in
+       ``'progress'`` events.
+
+An exception raised inside the function stops the optimisation and is passed on
+to the caller.  See :doc:`examples_nb/d_efficient_rum_callback` for a complete
+example.
+
 Evaluating an existing design
 ------------------------------
 

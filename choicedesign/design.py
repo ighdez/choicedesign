@@ -109,7 +109,7 @@ class EffDesign:
         return pd.DataFrame(init_design,columns=self.names)
 
     # Optimise
-    def optimise(self, init_design: pd.DataFrame, V: dict, model: str = 'mnl', algorithm: str = 'swap', criterion: str = 'd', cost_param=None, wtp_params=None, bayes_draws: int = None, iter_lim: int = None, noimprov_lim: int = None, time_lim: int = None, seed: int = None, verbose: bool = False):
+    def optimise(self, init_design: pd.DataFrame, V: dict, model: str = 'mnl', algorithm: str = 'swap', criterion: str = 'd', cost_param=None, wtp_params=None, bayes_draws: int = None, iter_lim: int = None, noimprov_lim: int = None, time_lim: int = None, seed: int = None, verbose: bool = False, callback=None):
         """Optimise the design using a random-search algorithm.
 
         Starts from an initial design and iteratively improves it according
@@ -157,6 +157,21 @@ class EffDesign:
             Random seed, by default None
         verbose : bool, optional
             Whether status messages and progress are shown, by default False
+        callback : callable, optional
+            Function called as ``callback(info)`` while the algorithm runs, to
+            follow its progress. ``info`` is a dict with:
+
+            - ``'event'``: ``'start'`` (initial design), ``'improvement'`` (a
+              better design was found) or ``'progress'`` (sent about once per
+              second when there is nothing else to report).
+            - ``'iteration'``: current iteration.
+            - ``'elapsed'``: seconds since the algorithm started.
+            - ``'perf'``: criterion value of the best design so far.
+            - ``'design'``: a copy of the best design, without the ``CS``
+              column, or None in ``'progress'`` events.
+
+            An exception raised by the callback stops the optimisation and is
+            passed on to the caller. By default None
 
         Returns
         -------
@@ -234,13 +249,13 @@ class EffDesign:
         # Execute optimisation algorithm
         if algorithm == 'swap':
             optimal_design, final_perf, final_iter, elapsed_time = _swapalg(
-                desmat, model_object, init_perf, self.cond_callables, iter_lim, noimprov_lim, time_lim, derr_fn, criterion_label)
+                desmat, model_object, init_perf, self.cond_callables, iter_lim, noimprov_lim, time_lim, derr_fn, criterion_label, callback)
         elif algorithm == 'rsc':
             optimal_design, final_perf, final_iter, elapsed_time = _rscalg(
-                desmat, model_object, init_perf, self.cond_callables, iter_lim, noimprov_lim, time_lim, derr_fn, criterion_label)
+                desmat, model_object, init_perf, self.cond_callables, iter_lim, noimprov_lim, time_lim, derr_fn, criterion_label, callback)
         elif algorithm == 'federov':
             optimal_design, final_perf, final_iter, elapsed_time = _federovalg(
-                desmat, model_object, init_perf, self.cond_callables, iter_lim, noimprov_lim, time_lim, derr_fn, self.levs, criterion_label)
+                desmat, model_object, init_perf, self.cond_callables, iter_lim, noimprov_lim, time_lim, derr_fn, self.levs, criterion_label, callback)
         else:
             raise ValueError("algorithm must be 'swap', 'rsc', or 'federov'")
 

@@ -1,4 +1,5 @@
 Unreleased
+- optimise(callback=...): follow the progress of the optimisation and receive each improved design
 - Fix: random swapping could crash when the initial design had an infinite error (singular information matrix)
 - Fix: __version__ now matches the package version
 
