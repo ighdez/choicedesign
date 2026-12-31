@@ -1,6 +1,6 @@
 [project]
 name = "choicedesign"
-version = "1.1.0"
+version = "1.2.0"
 description = "Experimental designs for discrete choice models."
 authors = [
     {name = "ighdez",email = "joseignaciohernandezh@gmail.com"}
