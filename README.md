@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ighdez/choicedesign/main/docs/_static/logo-dark.svg">
+  <img src="https://raw.githubusercontent.com/ighdez/choicedesign/main/docs/_static/logo.svg" alt="ChoiceDesign logo" width="96">
+</picture>
+
 # ChoiceDesign
 
 ![Tests](https://github.com/ighdez/choicedesign/actions/workflows/tests.yml/badge.svg)
