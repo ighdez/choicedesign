@@ -14,6 +14,7 @@ import re
 import numpy as np
 import pandas as pd
 
+from choicedesign.algorithms import _improves
 from choicedesign.expressions import (
     Attribute, Equal, GreaterEqual, GreaterThan, LessEqual, LessThan, NotEqual,
     _Comparison, _get_dependencies)
@@ -105,7 +106,7 @@ def _blockgen(design: pd.DataFrame, n_blocks: int, reps: int):
 
         sumcorr = design_array.corr()['cand_block'].abs().sum()
         
-        if sumcorr < bestcorr:
+        if _improves(sumcorr, bestcorr):
             bestblock = blocks.copy()
             bestcorr = sumcorr
             corr_list.append(bestcorr)

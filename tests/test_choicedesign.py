@@ -293,3 +293,15 @@ def test_federov_reports_progress_within_an_iteration(monkeypatch):
     progress = [e for e in events if e['event'] == 'progress']
     assert len(progress) > 10
     assert all(e['iteration'] == 1 and e['design'] is None for e in progress)
+
+
+@pytest.mark.parametrize('n_blocks', [2, 3])
+def test_blocks_ignore_ties(n_blocks):
+    # Exchanging the numbers of two blocks gives the same correlation, except for rounding
+    X = [Attribute(name, [1, 2, 3]) for name in ('A', 'B', 'C')]
+    design = EffDesign(X=X, ncs=6)
+    for seed in range(40):
+        init = design.gen_initdesign(seed=seed)
+        init.insert(0, 'CS', range(1, 7))
+        _, history = design.gen_blocks(init, n_blocks=n_blocks)
+        assert all(_improves(new, old) for old, new in zip(history, history[1:]))
