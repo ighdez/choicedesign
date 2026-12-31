@@ -44,11 +44,11 @@ Four optimality criteria are supported:
      - Definition
    * - D-error
      - ``criterion='d'``
-     - :math:`\det\!\left(I^{-1}\right)^{1/K}` — minimises the generalised
+     - :math:`\det(\Omega)^{1/K}` — minimises the generalised
        variance of all *K* non-ASC parameter estimates.
    * - A-error
      - ``criterion='a'``
-     - :math:`\operatorname{trace}(I^{-1}) / K` — minimises the average
+     - :math:`\operatorname{trace}(\Omega) / K` — minimises the average
        parameter variance.
    * - C-error
      - ``criterion='c'``
@@ -56,10 +56,18 @@ Four optimality criteria are supported:
        ``cost_param`` and ``wtp_params``.
    * - S-error
      - ``criterion='s'``
-     - :math:`\max_k\, (1.96 / \beta_k)^2 \left(I^{-1}\right)_{kk}` — minimises
+     - :math:`\max_k\, (1.96 / \beta_k)^2\, \Omega_{kk}` — minimises
        the sample size needed for all parameters to be significant.
 
-A lower value is always better.  The algorithm returns ``np.inf`` when the
+where :math:`\Omega` is the covariance matrix of the *K* parameters that are not
+alternative-specific constants (ASCs).  It is obtained by inverting the
+information matrix of **all** the parameters and then dropping the rows and
+columns of the ASCs: they are not part of the criteria, but the fact that they
+have to be estimated is taken into account.
+
+A lower value is always better.  The errors have no upper bound and depend on
+the units of the attributes, so they only allow comparing designs with the same
+utility functions, levels and priors.  The algorithm returns ``np.inf`` when the
 information matrix is singular (the design is not identified).
 
 **Sample size (S-efficient) designs**

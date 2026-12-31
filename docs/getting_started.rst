@@ -35,8 +35,9 @@ design matrix.  Each attribute has a name and a list of discrete levels::
 
 :class:`~choicedesign.expressions.Parameter` objects carry a prior value used
 to evaluate the D-error.  For models with alternative-specific constants use
-:class:`~choicedesign.expressions.ASC` — these are automatically excluded from
-the D-error computation::
+:class:`~choicedesign.expressions.ASC` — the D-error measures the precision of
+the other parameters, taking into account that the constants are also
+estimated::
 
     beta_cost = Parameter('beta_cost', -0.01)
     beta_time = Parameter('beta_time', -0.05)

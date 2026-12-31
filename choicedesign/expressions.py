@@ -216,10 +216,11 @@ class Parameter(Expression):
 class ASC(Parameter):
     """Alternative-specific constant.
 
-    Identical to :class:`Parameter` but semantically tagged so that the
-    optimiser excludes it from the D-error computation (ASCs are not part of
-    the design being optimised). The prior should reflect the expected log-odds
-    of choosing that alternative.
+    Identical to :class:`Parameter` but semantically tagged so that its
+    variance is not part of the error criteria. The variances of the other
+    parameters do take into account that the constant has to be estimated.
+    The prior should reflect the expected log-odds of choosing that
+    alternative.
 
     Parameters
     ----------

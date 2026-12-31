@@ -225,6 +225,29 @@ class MNLModel:
 # Criteria functions
 # ---------------------------------------------------------------------------
 
+def _covariance(design: pd.DataFrame, model: MNLModel) -> np.ndarray | None:
+    """Covariance matrix of the non-ASC parameters, for one replication.
+
+    The information matrix is inverted with all the parameters, and the rows
+    and columns of the ASCs are dropped afterwards. The order matters: ASCs
+    are left out of the criteria, but they still have to be estimated, which
+    increases the variance of the other parameters.
+
+    Returns
+    -------
+    np.ndarray or None
+        *None* if the information matrix is singular.
+    """
+    im = model.information_matrix(design)
+
+    if np.isclose(np.linalg.det(im), 0):
+        return None
+
+    vce = np.linalg.solve(im, np.eye(im.shape[0]))
+    non_asc_idx = [i for i, p in enumerate(model.params) if not isinstance(p, ASC)]
+    return vce[np.ix_(non_asc_idx, non_asc_idx)]
+
+
 def _derr(design: pd.DataFrame, model: MNLModel) -> float:
     """D-error of a design given a compiled MNL model.
 
@@ -232,14 +255,13 @@ def _derr(design: pd.DataFrame, model: MNLModel) -> float:
 
     .. math::
 
-        D\\text{-error} = \\det\\left(I(\\beta)^{-1}\\right)^{1/K}
+        D\\text{-error} = \\det(\\Omega)^{1/K}
 
-    where *K* is the number of **non-ASC** parameters.  When ASCs are
-    present in the model their rows and columns are excluded from the
-    information matrix before inversion, because ASCs are not part of
-    the experimental design being optimised.  Returns ``np.inf`` when
-    the (reduced) information matrix is singular or its inverse has a
-    non-positive determinant.
+    where *K* is the number of **non-ASC** parameters and :math:`\\Omega`
+    their covariance matrix, i.e. the inverse of the information matrix of
+    all the parameters without the rows and columns of the ASCs.  Returns
+    ``np.inf`` when the information matrix is singular or
+    :math:`\\Omega` has a non-positive determinant.
 
     Parameters
     ----------
@@ -252,18 +274,10 @@ def _derr(design: pd.DataFrame, model: MNLModel) -> float:
     -------
     float
     """
-    im = model.information_matrix(design)
-
-    # Drop rows/columns that correspond to ASC parameters
-    non_asc_idx = [i for i, p in enumerate(model.params) if not isinstance(p, ASC)]
-    if len(non_asc_idx) < im.shape[0]:
-        ix = np.ix_(non_asc_idx, non_asc_idx)
-        im = im[ix]
-
-    if np.isclose(np.linalg.det(im), 0):
+    vce = _covariance(design, model)
+    if vce is None:
         return np.inf
 
-    vce = np.linalg.solve(im, np.eye(im.shape[0]))
     detvce = np.linalg.det(vce)
 
     if detvce > 0:
@@ -327,22 +341,16 @@ def _aerr(design: pd.DataFrame, model: MNLModel) -> float:
 
     .. math::
 
-        A\\text{-error} = \\operatorname{trace}\\left(I^{-1}\\right) / K
+        A\\text{-error} = \\operatorname{trace}(\\Omega) / K
 
-    Returns ``np.inf`` when the information matrix is singular.
+    where :math:`\\Omega` is the covariance matrix of those parameters (see
+    ``_derr``). Returns ``np.inf`` when the information matrix is singular.
     """
-    im = model.information_matrix(design)
-
-    non_asc_idx = [i for i, p in enumerate(model.params) if not isinstance(p, ASC)]
-    if len(non_asc_idx) < im.shape[0]:
-        ix = np.ix_(non_asc_idx, non_asc_idx)
-        im = im[ix]
-
-    if np.isclose(np.linalg.det(im), 0):
+    vce = _covariance(design, model)
+    if vce is None:
         return np.inf
 
-    vce = np.linalg.solve(im, np.eye(im.shape[0]))
-    return np.trace(vce) / im.shape[0]
+    return np.trace(vce) / vce.shape[0]
 
 
 def _cerr(
@@ -357,7 +365,7 @@ def _cerr(
 
     .. math::
 
-        c_i^\\top I^{-1} c_i, \\quad
+        c_i^\\top \\Omega\\, c_i, \\quad
         c_i[x] = 1/\\beta_{\\text{cost}},\\;
         c_i[\\text{cost}] = -\\beta_x / \\beta_{\\text{cost}}^2
 
@@ -371,19 +379,11 @@ def _cerr(
     wtp_params : list[Parameter]
         Parameters whose WTP ratios are to be optimised.
     """
-    im = model.information_matrix(design)
-
-    non_asc_params = [p for p in model.params if not isinstance(p, ASC)]
-    non_asc_idx = [i for i, p in enumerate(model.params) if not isinstance(p, ASC)]
-    if len(non_asc_idx) < im.shape[0]:
-        ix = np.ix_(non_asc_idx, non_asc_idx)
-        im = im[ix]
-
-    if np.isclose(np.linalg.det(im), 0):
+    vce = _covariance(design, model)
+    if vce is None:
         return np.inf
 
-    vce = np.linalg.solve(im, np.eye(im.shape[0]))
-
+    non_asc_params = [p for p in model.params if not isinstance(p, ASC)]
     param_names = [p.name for p in non_asc_params]
     cost_idx = param_names.index(cost_param.name)
     K = len(non_asc_params)
@@ -406,12 +406,12 @@ _T_CRITICAL = 1.96
 def _sample_sizes(design: pd.DataFrame, model: MNLModel) -> dict:
     """Replications of the design needed for each parameter to be significant.
 
-    For a parameter with prior β_k and variance :math:`(I^{-1})_{kk}`, obtained
+    For a parameter with prior β_k and variance :math:`\\Omega_{kk}`, obtained
     from one replication of the design, the number of replications is
 
     .. math::
 
-        N_k = \\left(\\frac{1.96}{\\beta_k}\\right)^2 (I^{-1})_{kk}
+        N_k = \\left(\\frac{1.96}{\\beta_k}\\right)^2 \\Omega_{kk}
 
     Returns
     -------
@@ -419,17 +419,12 @@ def _sample_sizes(design: pd.DataFrame, model: MNLModel) -> dict:
         Value of each non-ASC parameter. It is ``np.inf`` if its prior is 0 or
         the information matrix is singular.
     """
-    im = model.information_matrix(design)
-
     non_asc_params = [p for p in model.params if not isinstance(p, ASC)]
-    non_asc_idx = [i for i, p in enumerate(model.params) if not isinstance(p, ASC)]
-    im = im[np.ix_(non_asc_idx, non_asc_idx)]
-
-    if np.isclose(np.linalg.det(im), 0):
+    vce = _covariance(design, model)
+    if vce is None:
         return {p: np.inf for p in non_asc_params}
 
-    variances = np.diag(np.linalg.solve(im, np.eye(im.shape[0])))
-
+    variances = np.diag(vce)
     return {
         p: (_T_CRITICAL / p.prior) ** 2 * var if p.prior != 0 and var > 0 else np.inf
         for p, var in zip(non_asc_params, variances)

@@ -1,3 +1,8 @@
+1.4.0
+- Fix: with ASCs, all the error criteria and sample_sizes() were calculated as if the constants were known. Now they take into account that the constants are also estimated, as Ngene does. Errors and sample sizes of models with ASCs are higher than in 1.3.1, and the same seed can give a different design. Models without ASCs do not change
+- The error is infinite if the constants cannot be estimated, e.g. with one ASC in every alternative
+- New tests against results published for Ngene
+
 1.3.1
 - Fix: gen_blocks() no longer accepts ties as improvements because of rounding, which could make the same seed give different blocks on different computers. Some seeds give different blocks than in 1.3.0
 
