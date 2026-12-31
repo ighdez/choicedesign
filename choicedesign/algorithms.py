@@ -11,7 +11,7 @@ Implements three column-wise search heuristics:
 
 All three algorithms share the same stopping-criteria interface
 (``iter_lim``, ``noimprov_lim``, ``time_lim``) and accept a generic criterion
-callable, so they work with D-, A-, or C-error interchangeably.
+callable, so they work with D-, A-, C-, or S-error interchangeably.
 """
 
 # Load modules

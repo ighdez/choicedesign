@@ -1,4 +1,6 @@
 Unreleased
+- S-efficient designs: minimise the sample size needed for all parameters to be significant, via criterion='s'
+- sample_sizes(): sample size needed for each parameter
 - optimise(callback=...): follow the progress of the optimisation and receive each improved design
 - parse_utility(): read utility functions written as text, without executing them
 - Conditions accept '**', exp(), log() and parentheses around each comparison, and give clearer errors

@@ -20,7 +20,7 @@ from typing import List
 
 from choicedesign.expressions import Attribute
 from choicedesign.algorithms import _swapalg, _rscalg, _federovalg
-from choicedesign.criteria import MNLModel, _derr, _db_derr, _aerr, _cerr, _utility_balance
+from choicedesign.criteria import MNLModel, _derr, _db_derr, _aerr, _cerr, _serr, _sample_sizes, _utility_balance
 from choicedesign.utils import _blockgen, _parse_condition, _initdesign
 
 # Efficient design
@@ -134,8 +134,10 @@ class EffDesign:
             per row per iteration; slower per iteration but more systematic).
         criterion : str
             Optimality criterion: ``'d'`` (D-error, default), ``'a'`` (A-error),
-            or ``'c'`` (C-error / WTP variance). When ``'c'``, ``cost_param``
-            and ``wtp_params`` are required.
+            ``'c'`` (C-error / WTP variance) or ``'s'`` (S-error / sample size).
+            When ``'c'``, ``cost_param`` and ``wtp_params`` are required. When
+            ``'s'``, ASCs and parameters with a prior of 0 are ignored; see
+            :meth:`sample_sizes`.
         cost_param : Parameter, optional
             The cost (denominator) parameter used to compute WTP ratios.
             Required when ``criterion='c'``.
@@ -230,6 +232,10 @@ class EffDesign:
             if bayes_draws is not None:
                 raise ValueError("bayes_draws is only supported with criterion='d'")
             derr_fn = _aerr
+        elif criterion == 's':
+            if bayes_draws is not None:
+                raise ValueError("bayes_draws is only supported with criterion='d'")
+            derr_fn = _serr
         elif criterion == 'c':
             if cost_param is None or wtp_params is None:
                 raise ValueError("criterion='c' requires both 'cost_param' and 'wtp_params'")
@@ -237,9 +243,9 @@ class EffDesign:
                 raise ValueError("bayes_draws is only supported with criterion='d'")
             derr_fn = lambda design, model: _cerr(design, model, cost_param, wtp_params)
         else:
-            raise ValueError("criterion must be 'd', 'a', or 'c'")
+            raise ValueError("criterion must be 'd', 'a', 'c', or 's'")
 
-        criterion_label = {'d': 'D-error', 'a': 'A-error', 'c': 'C-error'}[criterion]
+        criterion_label = {'d': 'D-error', 'a': 'A-error', 'c': 'C-error', 's': 'S-error'}[criterion]
 
         init_perf = derr_fn(desmat, model_object)
 
@@ -545,8 +551,10 @@ class EffDesign:
             The base model for the efficient design, by default 'mnl'
         criterion : str
             Optimality criterion: ``'d'`` (D-error, default), ``'a'`` (A-error),
-            or ``'c'`` (C-error / WTP variance). When ``'c'``, ``cost_param``
-            and ``wtp_params`` are required.
+            ``'c'`` (C-error / WTP variance) or ``'s'`` (S-error / sample size).
+            When ``'c'``, ``cost_param`` and ``wtp_params`` are required. When
+            ``'s'``, ASCs and parameters with a prior of 0 are ignored; see
+            :meth:`sample_sizes`.
         cost_param : Parameter, optional
             The cost (denominator) parameter. Required when ``criterion='c'``.
         wtp_params : list[Parameter], optional
@@ -587,6 +595,10 @@ class EffDesign:
             if bayes_draws is not None:
                 raise ValueError("bayes_draws is only supported with criterion='d'")
             perf = _aerr(desmat, model_object)
+        elif criterion == 's':
+            if bayes_draws is not None:
+                raise ValueError("bayes_draws is only supported with criterion='d'")
+            perf = _serr(desmat, model_object)
         elif criterion == 'c':
             if cost_param is None or wtp_params is None:
                 raise ValueError("criterion='c' requires both 'cost_param' and 'wtp_params'")
@@ -594,11 +606,46 @@ class EffDesign:
                 raise ValueError("bayes_draws is only supported with criterion='d'")
             perf = _cerr(desmat, model_object, cost_param, wtp_params)
         else:
-            raise ValueError("criterion must be 'd', 'a', or 'c'")
+            raise ValueError("criterion must be 'd', 'a', 'c', or 's'")
         ubalance_ratio = _utility_balance(desmat, model_object)
 
         # Return performance and utility balance
         return perf, ubalance_ratio
+
+    # Sample size by parameter
+    def sample_sizes(self, design: pd.DataFrame, V: dict):
+        """Sample size needed for each parameter to be significant.
+
+        Computes how many times the complete design has to be answered for each
+        parameter to be significant at the 5 % level (t-ratio of 1.96), if the
+        priors are the true values. The largest value is the S-error.
+
+        If every respondent answers all the choice situations, the values are
+        numbers of respondents. If the design has blocks and each respondent
+        answers one of them, multiply the values by the number of blocks.
+
+        The values are a theoretical minimum: with exactly that sample, a
+        parameter is significant in only about half of the samples.
+
+        Parameters
+        ----------
+        design : pandas.DataFrame
+            Design from :meth:`optimise` or :meth:`gen_blocks`.
+        V : dict
+            A dictionary with the utility functions, keyed by alternative index.
+
+        Returns
+        -------
+        pandas.Series
+            Sample size of each parameter, except ASCs, from largest to
+            smallest. It is infinite for parameters with a prior of 0.
+        """
+        desmat = design.drop(columns=['CS', 'Block'], errors='ignore')
+        sizes = _sample_sizes(desmat, MNLModel(V))
+
+        return pd.Series(
+            list(sizes.values()), index=[p.name for p in sizes],
+            name='sample_size', dtype=float).sort_values(ascending=False)
     
 class FullFactDesign:
     """Full-factorial design covering all combinations of attribute levels.

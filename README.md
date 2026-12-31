@@ -15,7 +15,7 @@ ChoiceDesign is available to install via the regular syntax of `pip`:
 
 The main features of ChoiceDesign are:
 
-* **D-efficient, A-efficient, and C-efficient designs** — minimise D-error (determinant), A-error (average variance), or C-error (WTP variance sum)
+* **D-efficient, A-efficient, C-efficient, and S-efficient designs** — minimise D-error (determinant), A-error (average variance), C-error (WTP variance sum), or S-error (sample size)
 * **Db-efficient (Bayesian) designs** via `Parameter(prior_std=...)` and `bayes_draws` argument
 * **Three optimisation algorithms** — random swapping, RSC (Relabelling, Swapping, Cycling), and Modified Federov
 * **Customisable utility functions** (no external dependencies — expressions rewritten from scratch)

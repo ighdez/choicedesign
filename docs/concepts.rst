@@ -33,7 +33,7 @@ parameters :math:`k` and :math:`l` is:
 where :math:`P_{nj}` is the MNL choice probability for alternative *j* in
 choice situation *n*, and :math:`x_{njk} = \partial V_j / \partial \beta_k`.
 
-Three optimality criteria are supported:
+Four optimality criteria are supported:
 
 .. list-table::
    :header-rows: 1
@@ -54,9 +54,32 @@ Three optimality criteria are supported:
      - ``criterion='c'``
      - Sum of WTP variances computed via the delta method.  Requires
        ``cost_param`` and ``wtp_params``.
+   * - S-error
+     - ``criterion='s'``
+     - :math:`\max_k\, (1.96 / \beta_k)^2 \left(I^{-1}\right)_{kk}` — minimises
+       the sample size needed for all parameters to be significant.
 
 A lower value is always better.  The algorithm returns ``np.inf`` when the
 information matrix is singular (the design is not identified).
+
+**Sample size (S-efficient) designs**
+
+The S-error is the number of times the complete design has to be answered for
+every parameter to be significant at the 5 % level, if the priors are the true
+values.  It is set by the most demanding parameter.  ASCs and parameters with a
+prior of 0 are ignored.
+
+If every respondent answers all the choice situations, the S-error, rounded up,
+is a number of respondents.  If the design has blocks and each respondent
+answers one of them, multiply it by the number of blocks.
+:meth:`~choicedesign.design.EffDesign.sample_sizes` gives the value of each
+parameter, for a design obtained with any criterion::
+
+    design.sample_sizes(optimal_design, V={1: V1, 2: V2})
+
+The result is a theoretical minimum that relies on the priors.  With exactly that
+sample, the expected t-ratio of the most demanding parameter is 1.96, so it is
+significant in only about half of the samples.  Real studies need a larger one.
 
 **Bayesian (Db-efficient) designs**
 

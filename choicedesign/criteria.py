@@ -7,6 +7,7 @@ Provides:
 - ``_db_derr`` — Db-error (Bayesian D-efficient, averaged over prior draws).
 - ``_aerr`` — A-error (average parameter variance).
 - ``_cerr`` — C-error (WTP variance via delta method).
+- ``_serr`` — S-error (sample size needed for significant parameters).
 - ``_utility_balance`` — utility balance ratio.
 """
 
@@ -396,6 +397,65 @@ def _cerr(
         total += c @ vce @ c
 
     return total
+
+
+# Critical value of a two-sided test at the 5 % level
+_T_CRITICAL = 1.96
+
+
+def _sample_sizes(design: pd.DataFrame, model: MNLModel) -> dict:
+    """Replications of the design needed for each parameter to be significant.
+
+    For a parameter with prior β_k and variance :math:`(I^{-1})_{kk}`, obtained
+    from one replication of the design, the number of replications is
+
+    .. math::
+
+        N_k = \\left(\\frac{1.96}{\\beta_k}\\right)^2 (I^{-1})_{kk}
+
+    Returns
+    -------
+    dict[Parameter, float]
+        Value of each non-ASC parameter. It is ``np.inf`` if its prior is 0 or
+        the information matrix is singular.
+    """
+    im = model.information_matrix(design)
+
+    non_asc_params = [p for p in model.params if not isinstance(p, ASC)]
+    non_asc_idx = [i for i, p in enumerate(model.params) if not isinstance(p, ASC)]
+    im = im[np.ix_(non_asc_idx, non_asc_idx)]
+
+    if np.isclose(np.linalg.det(im), 0):
+        return {p: np.inf for p in non_asc_params}
+
+    variances = np.diag(np.linalg.solve(im, np.eye(im.shape[0])))
+
+    return {
+        p: (_T_CRITICAL / p.prior) ** 2 * var if p.prior != 0 and var > 0 else np.inf
+        for p, var in zip(non_asc_params, variances)
+    }
+
+
+def _serr(design: pd.DataFrame, model: MNLModel) -> float:
+    """S-error of a design: sample size required by the most demanding parameter.
+
+    .. math::
+
+        S\\text{-error} = \\max_k N_k
+
+    where :math:`N_k` is the number of replications of the design needed for
+    parameter *k* to be significant at the 5 % level (see ``_sample_sizes``).
+    ASCs and parameters with a prior of 0 are excluded: no sample size makes
+    the latter significant. Returns ``np.inf`` when the information matrix is
+    singular.
+    """
+    sizes = [n for p, n in _sample_sizes(design, model).items() if p.prior != 0]
+
+    if not sizes:
+        raise ValueError(
+            "The S-error requires at least one parameter, other than ASCs, with a prior different from 0")
+
+    return np.max(sizes)
 
 
 def _utility_balance(design: pd.DataFrame, model: MNLModel) -> float:
