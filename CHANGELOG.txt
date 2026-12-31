@@ -1,3 +1,12 @@
+Unreleased
+- Fix: random swapping could crash when the initial design had an infinite error (singular information matrix)
+- Fix: __version__ now matches the package version
+
+1.1.0
+- New condition parser: arithmetic expressions on either side of a condition, e.g. '(A + B) / 2 > 0'
+- export_design(): export the design to a respondent-facing Excel file
+- export_output(): export a summary of the optimisation to a text file
+
 1.0.1
 - Fix: relaxed pandas requirement to >=2.0.0 to resolve installation conflict with Streamlit
 

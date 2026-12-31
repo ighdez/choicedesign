@@ -96,7 +96,7 @@ def _swapalg(
 
         # ...else if they do not differ, keep the D-error
         else:
-            newperf = iterperf.copy()
+            newperf = iterperf
             
         # If the swap made an improvement, keep the design and update progress bar
         improved = newperf < iterperf

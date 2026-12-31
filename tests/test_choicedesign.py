@@ -1,3 +1,6 @@
+import tomllib
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -8,7 +11,10 @@ from choicedesign.expressions import Attribute, Parameter
 
 
 def test_version():
-    assert __version__ == '1.0.0'
+    # The version is written in two places: make sure they agree
+    pyproject = Path(__file__).parents[1] / 'pyproject.toml'
+    project = tomllib.loads(pyproject.read_text(encoding='utf-8'))['project']
+    assert __version__ == project['version']
 
 
 # ---------------------------------------------------------------------------
@@ -85,7 +91,7 @@ def test_parse_condition_unknown_attribute_raises():
 
 
 def test_parse_condition_unknown_rhs_raises():
-    with pytest.raises(ValueError, match="not a known attribute"):
+    with pytest.raises(ValueError, match="Unknown attribute 'unknown_col'"):
         _parse_condition('alt1_A > unknown_col', NAMES)
 
 
@@ -141,3 +147,30 @@ def test_optimise_respects_conditions(simple_design):
     result = design.optimise(init, V=V, time_lim=0.05)
     final = result[0].drop('CS', axis=1).to_numpy(dtype=float)
     assert np.all(final[:, 0] > final[:, 2])
+
+
+# ---------------------------------------------------------------------------
+# Singular initial design (infinite D-error)
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize('algorithm, iter_lim', [('swap', 300), ('rsc', 300), ('federov', 5)])
+def test_optimise_recovers_from_singular_initial_design(algorithm, iter_lim):
+    levels = [1, 2, 3]
+    alt1_A, alt1_B = Attribute('alt1_A', levels), Attribute('alt1_B', levels)
+    alt2_A, alt2_B = Attribute('alt2_A', levels), Attribute('alt2_B', levels)
+    beta_A, beta_B = Parameter('beta_A', -0.1), Parameter('beta_B', 0.1)
+    V = {1: beta_A * alt1_A + beta_B * alt1_B,
+         2: beta_A * alt2_A + beta_B * alt2_B}
+
+    design = EffDesign(X=[alt1_A, alt1_B, alt2_A, alt2_B], ncs=9)
+    # With seed=3 the first pair drawn by 'swap' has equal levels
+    init = design.gen_initdesign(seed=3)
+
+    # Make A and B perfectly collinear, so the information matrix is singular
+    init['alt1_B'] = init['alt1_A']
+    init['alt2_B'] = init['alt2_A']
+
+    _, init_perf, final_perf, _, _ = design.optimise(
+        init, V, algorithm=algorithm, iter_lim=iter_lim)
+    assert init_perf == np.inf
+    assert final_perf < np.inf
