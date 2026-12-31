@@ -18,12 +18,69 @@ import numpy as np
 import datetime
 from typing import List
 
-from choicedesign.expressions import Attribute
+from choicedesign.expressions import Attribute, _get_dependencies
 from choicedesign.algorithms import _swapalg, _rscalg, _federovalg
 from choicedesign.criteria import MNLModel, _derr, _db_derr, _aerr, _cerr, _serr, _sample_sizes, _utility_balance
 from choicedesign.utils import _blockgen, _parse_condition, _initdesign
 
 # Efficient design
+def _place_columns(groups: dict, V: dict = None):
+    """Find the alternatives in which each column of the design is shown.
+
+    Parameters
+    ----------
+    groups : dict
+        Columns that share each display label: ``{label: [column, ...]}``.
+    V : dict, optional
+        Utility functions, keyed by alternative index.
+
+    Returns
+    -------
+    cells : dict
+        ``{label: [column or None, ...]}``, with one item per alternative.
+    n_alts : int
+        Number of alternatives shown.
+    """
+    exported = {col for cols in groups.values() for col in cols}
+
+    # Exported columns used by each alternative, without those that use none
+    used = []
+    for utility in (V or {}).values():
+        attributes = _get_dependencies(utility)[0]
+        if attributes is None:   # user-defined expression: its attributes are unknown
+            used = []
+            break
+        if attributes & exported:
+            used.append(attributes & exported)
+
+    n_alts = len(used) or max(len(cols) for cols in groups.values())
+    cells = {}
+    for label, cols in groups.items():
+        if any(col in attributes for attributes in used for col in cols):
+            row = []
+            for attributes in used:
+                own = [col for col in cols if col in attributes]
+                if len(own) > 1:
+                    raise ValueError(
+                        f"Columns {own} have the same display label, '{label}', and are used in the "
+                        "same alternative. Give them different labels in attr_names.")
+                row.append(own[0] if own else None)
+            missing = [col for col in cols if col not in row]
+            if missing:
+                raise ValueError(
+                    f"Cannot tell to which alternative columns {missing} belong: "
+                    "they are not used in any utility function.")
+        elif len(cols) == n_alts:
+            row = list(cols)     # nothing known about these columns: use their order
+        else:
+            raise ValueError(
+                f"Cannot tell to which alternatives '{label}' belongs: it has {len(cols)} column(s) "
+                f"and there are {n_alts} alternatives. Use the argument V to pass utility functions "
+                "that use its columns.")
+        cells[label] = row
+    return cells, n_alts
+
+
 class EffDesign:
     """Efficient design for a discrete choice experiment.
 
@@ -61,6 +118,9 @@ class EffDesign:
         # Set names and levels
         self.names = [j.name for j in X]
         self.levs = [j.levels for j in X]
+
+        # Utility functions of the last optimisation, used by export_design()
+        self._last_V = None
 
     # Generate initial design matrix
     def gen_initdesign(self,cond: list = None, seed: bool = None):
@@ -290,6 +350,8 @@ class EffDesign:
         # else:
         optimal_design = pd.DataFrame(optimal_design,columns=['CS'] + self.names)
 
+        self._last_V = V
+
         # Store summary for export_output()
         self._last_output = {
             'timestamp':      datetime.datetime.now(),
@@ -352,12 +414,18 @@ class EffDesign:
         return design, corr_list
 
     # Export design
-    def export_design(self, design: pd.DataFrame, attr_names: dict, filepath: str, opt_out: bool = False, alt_names: list = None):
+    def export_design(self, design: pd.DataFrame, attr_names: dict, filepath: str, opt_out: bool = False, alt_names: list = None, V: dict = None, level_names: dict = None):
         """Export design to Excel in respondent-facing choice situation format.
 
         Writes one sheet per block (or a single sheet when the design has no
         ``Block`` column).  Inside each sheet, choice situations are stacked
         downward; each row is an attribute and each column is an alternative.
+
+        Each value is placed in the alternatives whose utility function uses
+        that column of the design, so an attribute may be absent from some
+        alternatives: its cell is left empty there. Alternatives that do not
+        use any of the exported columns, such as an opt-out, are not shown;
+        see ``opt_out``.
 
         Parameters
         ----------
@@ -376,6 +444,21 @@ class EffDesign:
         alt_names : list[str], optional
             Custom headers for the alternative columns.  Defaults to
             ``['Alt 1', 'Alt 2', …]``.
+        V : dict, optional
+            Utility functions, keyed by alternative index, used to know which
+            alternatives have each attribute. By default, those of the last call
+            to :meth:`optimise`. If there are none, columns that share a display
+            label are assigned to the alternatives in the order of
+            ``attr_names``, and every label must have one per alternative.
+        level_names : dict, optional
+            Text to show instead of the levels, for the columns that need it.
+            Example: ``{'alt1_mode': {1: 'Bus', 2: 'Metro'}}``
+
+        Raises
+        ------
+        ValueError
+            If a column is not in the design, or if it is not possible to know
+            to which alternative it belongs.
         """
         try:
             import openpyxl
@@ -390,7 +473,13 @@ class EffDesign:
                 raise ValueError(f"Column '{col}' not found in design.")
             groups.setdefault(display, []).append(col)
 
-        n_alts = max(len(cols) for cols in groups.values())
+        level_names = level_names or {}
+        for col in level_names:
+            if col not in attr_names:
+                raise ValueError(f"Column '{col}' of level_names is not in attr_names.")
+
+        # Column shown for each attribute in each alternative: display_name -> [col or None, ...]
+        cells, n_alts = _place_columns(groups, self._last_V if V is None else V)
 
         if alt_names is None:
             alt_names = [f'Alt {i + 1}' for i in range(n_alts)]
@@ -446,11 +535,12 @@ class EffDesign:
                 current_row += 1
 
                 # One row per display attribute
-                for display_name, cols in groups.items():
+                for display_name, cols in cells.items():
                     ws.cell(row=current_row, column=1, value=display_name)
-                    for j in range(n_alts):
-                        if j < len(cols):
-                            ws.cell(row=current_row, column=j + 2, value=row_data[cols[j]])
+                    for j, col in enumerate(cols):
+                        if col is not None:
+                            level = row_data[col]
+                            ws.cell(row=current_row, column=j + 2, value=level_names.get(col, {}).get(level, level))
                     if opt_out:
                         ws.cell(row=current_row, column=n_cols, value='-')
                     current_row += 1

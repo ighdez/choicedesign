@@ -143,6 +143,20 @@ block is created automatically::
         alt_names=['Bus', 'Car'],
     )
 
+    # Text instead of the levels of some attributes
+    design.export_design(
+        optimal_design, attr_names, 'my_design.xlsx',
+        level_names={'alt1_cost': {0: 'Free'}, 'alt2_cost': {0: 'Free'}},
+    )
+
+Each value is placed in the alternatives whose utility function uses that
+column, so attributes that exist only in some alternatives leave an empty cell
+in the others.  The utility functions are those of the last call to
+:meth:`~choicedesign.design.EffDesign.optimise`.  To export a design that was
+not optimised in the same session, pass them with the ``V`` argument::
+
+    design.export_design(saved_design, attr_names, 'my_design.xlsx', V=V)
+
 **8. Optional: save the optimisation summary**
 
 After calling :meth:`~choicedesign.design.EffDesign.optimise`,
