@@ -1,4 +1,4 @@
-1.2.1 (unreleased)
+1.2.1
 - Fix: designs that tie are no longer accepted as improvements because of rounding, which could make the same seed give different designs on different computers. Some seeds give a different design than in 1.2.0
 - Licence: GPL-3.0-or-later
 
