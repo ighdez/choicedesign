@@ -163,7 +163,7 @@ class Attribute(Expression):
     def evaluate(self, data=None, draws=None):
         if data is None:
             raise ValueError(f"Data required to evaluate Attribute '{self.name}'")
-        return data[self.name].values.astype(float)
+        return np.asarray(data[self.name]).astype(float)
 
     def differentiate(self, param):
         return Constant(0)
@@ -592,6 +592,95 @@ def log(expr) -> Log:
 # ---------------------------------------------------------------------------
 # Utility helpers
 # ---------------------------------------------------------------------------
+
+def _is_constant(expr, value) -> bool:
+    return isinstance(expr, Constant) and expr.value == value
+
+
+def _simplify(expr: Expression) -> Expression:
+    """Remove the terms of a derivative that are known to be 0 or 1.
+
+    :meth:`Expression.differentiate` applies the general rules, so the
+    derivative of ``beta * A`` is ``1 * A + beta * 0``. This function returns
+    ``A``. Besides being faster to evaluate, the result does not depend on
+    parameters that cancel out, and avoids undefined values in terms that are
+    multiplied by zero, such as ``0 * log(A)`` when ``A`` is 0.
+
+    Nodes of unknown types are returned unchanged.
+    """
+    if isinstance(expr, (Add, Sub, Mul, Div)):
+        left, right = _simplify(expr.left), _simplify(expr.right)
+
+        if isinstance(expr, Add):
+            if _is_constant(left, 0):
+                return right
+            if _is_constant(right, 0):
+                return left
+        elif isinstance(expr, Sub):
+            if _is_constant(right, 0):
+                return left
+            if _is_constant(left, 0):
+                return Neg(right)
+        elif isinstance(expr, Mul):
+            if _is_constant(left, 0) or _is_constant(right, 0):
+                return Constant(0)
+            if _is_constant(left, 1):
+                return right
+            if _is_constant(right, 1):
+                return left
+        else:
+            if _is_constant(left, 0):
+                return Constant(0)
+            if _is_constant(right, 1):
+                return left
+        return type(expr)(left, right)
+
+    if isinstance(expr, Neg):
+        inner = _simplify(expr.expr)
+        return inner if _is_constant(inner, 0) else Neg(inner)
+
+    if isinstance(expr, MonteCarlo):
+        return MonteCarlo(_simplify(expr.expr))
+
+    return expr
+
+
+def _get_dependencies(expr: Expression):
+    """Find what the value of an expression depends on.
+
+    Returns
+    -------
+    attributes : set[str] or None
+        Names of the attributes in the expression, or None if it contains a
+        node of an unknown type.
+    has_params : bool
+        Whether the expression contains parameters.
+    """
+    if isinstance(expr, Constant):
+        return set(), False
+    if isinstance(expr, Attribute):
+        return {expr.name}, False
+    if isinstance(expr, Parameter):
+        return set(), True
+
+    if isinstance(expr, (Add, Sub, Mul, Div, _Comparison)):
+        children = (expr.left, expr.right)
+    elif isinstance(expr, Pow):
+        children = (expr.base, expr.exponent)
+    elif isinstance(expr, (Neg, Exp, Log, MonteCarlo)):
+        children = (expr.expr,)
+    else:
+        return None, True
+
+    attributes, has_params = set(), False
+    for child in children:
+        child_attributes, child_has_params = _get_dependencies(child)
+        if child_attributes is None:
+            return None, True
+        attributes |= child_attributes
+        has_params |= child_has_params
+    return attributes, has_params
+
 
 def get_unique_params(V: dict) -> List[Parameter]:
     """Collect all unique Parameter objects from a utility-function dict.

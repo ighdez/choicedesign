@@ -14,7 +14,26 @@ import numpy as np
 import pandas as pd
 from typing import List
 
-from choicedesign.expressions import Expression, Parameter, ASC, get_unique_params
+from choicedesign.expressions import (
+    Expression, Parameter, ASC, get_unique_params, _get_dependencies, _simplify)
+
+
+class _Columns:
+    """Design matrix as a NumPy array, with access to columns by name.
+
+    Reading a column this way is much faster than from a DataFrame.
+    """
+
+    def __init__(self, data: pd.DataFrame):
+        self.x = data.to_numpy()
+        self.names = list(data.columns)
+        self._by_name = dict(zip(self.names, self.x.T))
+
+    def __len__(self):
+        return len(self.x)
+
+    def __getitem__(self, name):
+        return self._by_name[name]
 
 
 class MNLModel:
@@ -25,6 +44,12 @@ class MNLModel:
     subsequent calls (information matrix, probabilities, D-error) are
     pure NumPy operations, making this suitable for the inner loop of
     the swapping algorithm.
+
+    Derivatives that do not depend on the parameters are stored, and only
+    those that use a column that changed since the previous design are
+    evaluated again. If the utility functions are linear in the parameters,
+    this covers all of them, so they are evaluated once per design no matter
+    how many Bayesian draws are used.
 
     Parameters
     ----------
@@ -44,12 +69,38 @@ class MNLModel:
         self._deriv_exprs: List[List[Expression]] = []
         for v_expr in V.values():
             self._deriv_exprs.append(
-                [v_expr.differentiate(p) for p in self.params]
+                [_simplify(v_expr.differentiate(p)) for p in self.params]
             )
+
+        # Classify derivatives: entries (j, k, expression, attribute names)
+        # that depend only on the design, and the rest (j, k, expression)
+        self._design_derivs = []
+        self._other_derivs = []
+        known = [_get_dependencies(v)[0] is not None for v in V.values()]
+        for j, deriv_row in enumerate(self._deriv_exprs):
+            for k, deriv_expr in enumerate(deriv_row):
+                attributes, has_params = _get_dependencies(deriv_expr)
+                known.append(attributes is not None)
+                if has_params:
+                    self._other_derivs.append((j, k, deriv_expr))
+                else:
+                    self._design_derivs.append((j, k, deriv_expr, attributes))
+
+        # User-defined expressions may need the original DataFrame
+        self._use_columns = all(known)
+
+        # Last design evaluated and its gradient tensor
+        self._last_names = None
+        self._last_x = None
+        self._G = None
 
     # ------------------------------------------------------------------
     # Private helpers
     # ------------------------------------------------------------------
+
+    def _prepare(self, data: pd.DataFrame):
+        """Convert the design to the fastest format its expressions accept."""
+        return _Columns(data) if self._use_columns else data
 
     def _eval_utilities(self, data: pd.DataFrame) -> np.ndarray:
         """Evaluate utility functions.
@@ -87,15 +138,33 @@ class MNLModel:
         np.ndarray, shape (ncs, J, K)
             Entry [n, j, k] = ∂V_j/∂β_k evaluated at design row n.
         """
-        ncs = len(data)
-        J = len(self.V)
-        K = len(self.params)
-        G = np.zeros((ncs, J, K))
-        for j, deriv_row in enumerate(self._deriv_exprs):
-            for k, deriv_expr in enumerate(deriv_row):
-                val = deriv_expr.evaluate(data)
-                G[:, j, k] = val if not np.isscalar(val) else val
-        return G
+        columns = data if isinstance(data, _Columns) else _Columns(data)
+        x, names = columns.x, columns.names
+
+        if (self._last_x is not None and x.shape == self._last_x.shape
+                and names == self._last_names):
+            G = self._G
+            changed = {names[i] for i in np.flatnonzero((x != self._last_x).any(axis=0))}
+        else:
+            G = np.zeros((len(x), len(self.V), len(self.params)))
+            changed = None   # nothing stored for this design: evaluate all
+
+        # Forget the stored design until G is complete, in case of an error
+        self._last_x = None
+
+        if changed is None or changed:
+            for j, k, deriv_expr, attributes in self._design_derivs:
+                if changed is None or not attributes.isdisjoint(changed):
+                    G[:, j, k] = deriv_expr.evaluate(data)
+
+        for j, k, deriv_expr in self._other_derivs:
+            G[:, j, k] = deriv_expr.evaluate(data)
+
+        self._G = G
+        self._last_names = names
+        self._last_x = x.copy()
+
+        return G.copy()
 
     # ------------------------------------------------------------------
     # Public interface
@@ -126,6 +195,7 @@ class MNLModel:
         -------
         np.ndarray, shape (K, K)
         """
+        data = self._prepare(data)
         P = self._eval_probs(data)           # (ncs, J)
         G = self._eval_gradient_tensor(data)  # (ncs, J, K)
 
@@ -147,7 +217,7 @@ class MNLModel:
         -------
         np.ndarray, shape (ncs, J)
         """
-        return self._eval_probs(data)
+        return self._eval_probs(self._prepare(data))
 
 
 # ---------------------------------------------------------------------------

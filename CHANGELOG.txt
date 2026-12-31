@@ -1,5 +1,7 @@
 Unreleased
 - optimise(callback=...): follow the progress of the optimisation and receive each improved design
+- Faster optimisation: derivatives are only evaluated again when they change
+- Fix: powers of attributes with a level equal to 0, e.g. beta * A**2, gave an infinite error
 - Fix: random swapping could crash when the initial design had an infinite error (singular information matrix)
 - Fix: __version__ now matches the package version
 
