@@ -1,4 +1,4 @@
-1.3.0 (unreleased)
+1.3.0
 - Fix: export_design() showed attributes in the wrong alternative when an alternative did not have all of them. Each value is now placed according to the utility functions, taken from the last optimise() or from the new argument V. Without utility functions, it raises an error instead of guessing
 - export_design(level_names=...): show text instead of the levels, e.g. 'Bus' instead of 1
 
