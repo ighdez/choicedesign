@@ -225,6 +225,10 @@ class MNLModel:
 # Criteria functions
 # ---------------------------------------------------------------------------
 
+# Smallest eigenvalue of the scaled information matrix. It is about 1e-16 if the matrix is singular.
+_SINGULAR = 1e-10
+
+
 def _covariance(design: pd.DataFrame, model: MNLModel) -> np.ndarray | None:
     """Covariance matrix of the non-ASC parameters, for one replication.
 
@@ -240,7 +244,13 @@ def _covariance(design: pd.DataFrame, model: MNLModel) -> np.ndarray | None:
     """
     im = model.information_matrix(design)
 
-    if np.isclose(np.linalg.det(im), 0):
+    # Each parameter is scaled so that its own information is 1. Otherwise, the units of
+    # the attributes would decide whether the matrix looks singular.
+    information = np.diag(im)
+    if not (np.all(np.isfinite(im)) and np.all(information > 0)):
+        return None
+    scale = np.sqrt(information)
+    if np.linalg.eigvalsh(im / np.outer(scale, scale))[0] < _SINGULAR:
         return None
 
     vce = np.linalg.solve(im, np.eye(im.shape[0]))
