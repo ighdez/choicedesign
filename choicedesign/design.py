@@ -20,7 +20,7 @@ from typing import List
 
 from choicedesign.expressions import Attribute, _get_dependencies
 from choicedesign.algorithms import _swapalg, _rscalg, _federovalg
-from choicedesign.criteria import MNLModel, _derr, _db_derr, _aerr, _cerr, _serr, _sample_sizes, _utility_balance
+from choicedesign.criteria import MNLModel, _derr, _db_derr, _prior_draws, _aerr, _cerr, _serr, _sample_sizes, _utility_balance
 from choicedesign.utils import _blockgen, _parse_condition, _initdesign
 
 # Efficient design
@@ -209,7 +209,11 @@ class EffDesign:
             Number of Monte Carlo draws for Db-efficient (Bayesian) design.
             Only valid with ``criterion='d'``. When set, the optimizer minimises
             the expected D-error averaged over draws from the prior distributions
-            of parameters that have ``prior_std`` defined.
+            of parameters that have ``prior_std`` defined. The draws are taken
+            once, so that all designs are compared with the same ones. The final
+            error can still be slightly low, because the design was chosen with
+            those draws: to measure it better, use :meth:`evaluate` with another
+            seed and more draws.
         iter_lim : int, optional
             Number of iterations before the algorithm stops, by default None
         noimprov_lim : int, optional
@@ -285,8 +289,9 @@ class EffDesign:
 
         if criterion == 'd':
             if bayes_draws is not None:
-                rng = np.random.default_rng(seed)
-                derr_fn = lambda design, model: _db_derr(design, model, bayes_draws, rng)
+                # Drawn once, so that all designs are compared with the same draws
+                draws = _prior_draws(model_object, bayes_draws, np.random.default_rng(seed))
+                derr_fn = lambda design, model: _db_derr(design, model, draws)
             else:
                 derr_fn = _derr
         elif criterion == 'a':
@@ -678,8 +683,8 @@ class EffDesign:
         # Evaluate the performance and utility balance of the design
         if criterion == 'd':
             if bayes_draws is not None:
-                rng = np.random.default_rng(seed)
-                perf = _db_derr(desmat, model_object, bayes_draws, rng)
+                draws = _prior_draws(model_object, bayes_draws, np.random.default_rng(seed))
+                perf = _db_derr(desmat, model_object, draws)
             else:
                 perf = _derr(desmat, model_object)
         elif criterion == 'a':

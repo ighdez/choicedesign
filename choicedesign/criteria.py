@@ -286,18 +286,50 @@ def _derr(design: pd.DataFrame, model: MNLModel) -> float:
     return np.inf
 
 
+def _uncertain_params(model: MNLModel) -> list:
+    """Parameters with a ``prior_std``, which take part in the Bayesian averaging."""
+    return [p for p in model.params if getattr(p, 'prior_std', None)]
+
+
+def _prior_draws(model: MNLModel, n_draws: int, rng: np.random.Generator) -> np.ndarray:
+    """Draw values of the uncertain priors, to be used in :func:`_db_derr`.
+
+    Each parameter with a ``prior_std`` is drawn from ``Normal(prior, prior_std)``.
+
+    Parameters
+    ----------
+    model : MNLModel
+        Pre-compiled MNL model.
+    n_draws : int
+        Number of Monte Carlo draws.
+    rng : np.random.Generator
+        NumPy random generator.
+
+    Returns
+    -------
+    numpy.ndarray
+        One row per draw and one column per uncertain parameter, in the order
+        of ``model.params``.
+    """
+    uncertain = _uncertain_params(model)
+    return rng.normal([p.prior for p in uncertain], [p.prior_std for p in uncertain],
+                      size=(n_draws, len(uncertain)))
+
+
 def _db_derr(
     design: pd.DataFrame,
     model: MNLModel,
-    n_draws: int,
-    rng: np.random.Generator,
+    draws: np.ndarray,
 ) -> float:
     """Db-error of a design: expected D-error over uncertain prior distributions.
 
-    For each parameter with a ``prior_std`` set, draws are taken from
-    ``Normal(prior, prior_std)``.  The D-error is evaluated for every draw
-    and the mean is returned as the Db-error.  Parameters without
-    ``prior_std`` (or with ``prior_std=None``) are held fixed.
+    The D-error is evaluated for every draw and the mean is returned as the
+    Db-error. Parameters without ``prior_std`` (or with ``prior_std=None``) are
+    held fixed.
+
+    Designs must be compared with the same draws. With new draws in each
+    evaluation, an optimiser keeps the designs that had favourable draws
+    instead of the best ones, and reports an error that is too low.
 
     Parameters
     ----------
@@ -305,35 +337,32 @@ def _db_derr(
         Design matrix.
     model : MNLModel
         Pre-compiled MNL model.
-    n_draws : int
-        Number of Monte Carlo draws from the prior distributions.
-    rng : np.random.Generator
-        NumPy random generator. Pass a single instance from the caller so
-        that the full optimisation run uses one coherent random stream.
+    draws : numpy.ndarray
+        Values of the uncertain priors, from :func:`_prior_draws`.
 
     Returns
     -------
     float
     """
-    uncertain = [p for p in model.params if getattr(p, 'prior_std', None)]
+    uncertain = _uncertain_params(model)
 
     if not uncertain:
         return _derr(design, model)
 
-    # Store the user-specified prior means before any mutation
-    prior_means = {p: p.prior for p in uncertain}
+    # The priors are replaced by each draw, and always restored at the end
+    prior_means = [p.prior for p in uncertain]
 
     total = 0.0
-    for _ in range(n_draws):
-        for p in uncertain:
-            p.prior = rng.normal(prior_means[p], p.prior_std)
-        total += _derr(design, model)
+    try:
+        for draw in draws:
+            for p, value in zip(uncertain, draw):
+                p.prior = value
+            total += _derr(design, model)
+    finally:
+        for p, mean in zip(uncertain, prior_means):
+            p.prior = mean
 
-    # Restore original prior means
-    for p in uncertain:
-        p.prior = prior_means[p]
-
-    return total / n_draws
+    return total / len(draws)
 
 
 def _aerr(design: pd.DataFrame, model: MNLModel) -> float:

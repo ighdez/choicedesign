@@ -44,6 +44,11 @@ When parameters are uncertain, set ``prior_std`` on a
 expected D-error averaged over Monte Carlo draws from
 :math:`\beta_k \sim \mathcal{N}(\text{prior}, \text{prior\_std}^2)`.
 
+All designs are compared with the same draws, which are taken once when the optimisation
+starts. The final error can still be slightly low, because the design was chosen with
+those draws. To measure it better, call :meth:`~choicedesign.design.EffDesign.evaluate`
+with another ``seed`` and more draws.
+
 The expression system
 ----------------------
 

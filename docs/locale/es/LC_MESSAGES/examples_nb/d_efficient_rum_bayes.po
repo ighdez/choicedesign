@@ -201,12 +201,12 @@ msgstr ""
 
 #: examples_nb/d_efficient_rum_bayes.ipynb
 msgid ""
-"``bayes_draws``: number of Monte Carlo draws from the prior distributions per D-error "
-"evaluation. Higher values reduce Monte Carlo noise at the cost of longer run times. "
+"``bayes_draws``: number of Monte Carlo draws from the prior distributions. They are "
+"taken once, so that all designs are compared with the same draws. Higher values reduce Monte Carlo noise at the cost of longer run times. "
 "Values between 200 and 1000 are typically sufficient."
 msgstr ""
-"``bayes_draws``: número de valores al azar (Monte Carlo) de los priors en cada "
-"evaluación del criterio. Un número mayor reduce el ruido de Monte Carlo, pero toma más"
+"``bayes_draws``: número de valores al azar (Monte Carlo) de los priors. Se extraen una "
+"sola vez, para comparar todos los diseños con los mismos valores. Un número mayor reduce el ruido de Monte Carlo, pero toma más"
 " tiempo. Entre 200 y 1000 suele ser suficiente."
 
 #: examples_nb/d_efficient_rum_bayes.ipynb
@@ -226,6 +226,10 @@ msgstr ""
 "El método ``evaluate()`` también acepta ``bayes_draws``. Al llamarlo con y sin este "
 "argumento se ve la diferencia entre el Db-error (con el que se optimizó el diseño) y "
 "el D-error en un punto (el que informaría un diseño Dp en las medias de los priors)."
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid "The Db-error is measured here with another seed and more draws than in the optimisation. This gives a fairer value, because the design was chosen with the draws of Step 4."
+msgstr "Aquí el Db-error se mide con otra semilla y más valores al azar que en la optimización. Así se obtiene un valor más justo, porque el diseño se eligió con los valores del paso 4."
 
 #: examples_nb/d_efficient_rum_bayes.ipynb
 msgid ""

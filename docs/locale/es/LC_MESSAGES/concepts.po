@@ -112,6 +112,10 @@ msgstr ""
 "\\text{prior\\_std}^2)`."
 
 #: concepts.rst
+msgid "All designs are compared with the same draws, which are taken once when the optimisation starts. The final error can still be slightly low, because the design was chosen with those draws. To measure it better, call :meth:`~choicedesign.design.EffDesign.evaluate` with another ``seed`` and more draws."
+msgstr "Todos los diseños se comparan con los mismos valores al azar, que se extraen una sola vez al comenzar la optimización. El error final aún puede ser algo bajo, porque el diseño se eligió con esos valores. Para medirlo mejor, usa :meth:`~choicedesign.design.EffDesign.evaluate` con otra ``seed`` y más valores."
+
+#: concepts.rst
 msgid "The expression system"
 msgstr "El sistema de expresiones"
 

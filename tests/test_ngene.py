@@ -13,7 +13,7 @@ import pandas as pd
 import pytest
 
 from choicedesign.criteria import (
-    MNLModel, _aerr, _cerr, _covariance, _db_derr, _derr, _sample_sizes, _serr,
+    MNLModel, _aerr, _cerr, _covariance, _db_derr, _derr, _prior_draws, _sample_sizes, _serr,
     _utility_balance)
 from choicedesign.expressions import ASC, Attribute, Constant, Parameter
 
@@ -133,7 +133,8 @@ def test_c_error_from_ngene_covariance():
 def test_bayesian_error_is_close_to_ngene():
     """The draws differ from those of Ngene, so the match is approximate."""
     design, V = _forum_effects()
-    value = _db_derr(design, MNLModel(V), 5000, np.random.default_rng(0))
+    model = MNLModel(V)
+    value = _db_derr(design, model, _prior_draws(model, 5000, np.random.default_rng(0)))
     assert value == pytest.approx(0.280997, rel=0.02)
 
 

@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from choicedesign.criteria import MNLModel, _derr, _db_derr
+from choicedesign.criteria import MNLModel, _db_derr, _derr, _prior_draws
 from choicedesign.expressions import (
     ASC, Attribute, Constant, Expression, Parameter, _get_dependencies, _simplify, exp, log)
 
@@ -78,11 +78,11 @@ def test_stored_derivatives_do_not_change_the_errors(utility):
     rng = np.random.default_rng(1)
     V = utility()
     model = MNLModel(V)
+    draws = _prior_draws(model, 10, np.random.default_rng(2))
     for _ in range(10):
         data = _design(rng)
         assert _derr(data, model) == _derr(data, MNLModel(V))
-        assert (_db_derr(data, model, 10, np.random.default_rng(2))
-                == _db_derr(data, MNLModel(V), 10, np.random.default_rng(2)))
+        assert _db_derr(data, model, draws) == _db_derr(data, MNLModel(V), draws)
 
 
 def test_returned_gradient_can_be_modified():

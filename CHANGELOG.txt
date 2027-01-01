@@ -1,3 +1,7 @@
+1.4.1
+- Fix: optimise(bayes_draws=...) took new draws for each design, so it kept designs that had favourable draws instead of the best ones, and reported an error that was too low. The draws are now taken once, and all designs are compared with the same ones. The same seed gives a different Bayesian design than in 1.4.0. Consider optimising again the Bayesian designs made with earlier versions, or evaluating them with many draws
+- evaluate() and the other criteria do not change
+
 1.4.0
 - Fix: with ASCs, all the error criteria and sample_sizes() were calculated as if the constants were known. Now they take into account that the constants are also estimated, as Ngene does. Errors and sample sizes of models with ASCs are higher than in 1.3.1, and the same seed can give a different design. Models without ASCs do not change
 - The error is infinite if the constants cannot be estimated, e.g. with one ASC in every alternative
