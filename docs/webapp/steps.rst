@@ -131,7 +131,8 @@ iterations.
    * - Bayesian D-error
      - The same, but averaged over many possible values of the priors (the *draws*). It is
        useful when the priors are uncertain. It needs at least one standard deviation, and
-       it is slower.
+       it is slower. With few draws, the error shown can differ from the real one: use more
+       for the final design.
    * - A-error
      - The lowest average variance of the parameters.
    * - C-error
