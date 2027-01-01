@@ -1,0 +1,132 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid "Example of a D-efficient RUM design using the RSC algorithm"
+msgstr "Ejemplo de un diseño D-eficiente con el algoritmo RSC"
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid ""
+"This notebook illustrates how to use **ChoiceDesign** with the **RSC (Relabelling, "
+"Swapping, Cycling)** optimisation algorithm. RSC extends the basic random swapping "
+"approach with two additional move types:"
+msgstr ""
+"Este notebook muestra cómo usar **ChoiceDesign** con el algoritmo **RSC (reetiquetado,"
+" intercambio y ciclo)**. RSC agrega dos tipos de cambio al intercambio aleatorio "
+"básico:"
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid "**Relabelling (R):** swaps all occurrences of two level values in a column."
+msgstr ""
+"**Reetiquetado (R):** intercambia todas las apariciones de dos niveles en una columna."
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid ""
+"**Swapping (S):** swaps the values of two individual rows in a column (same as the "
+"default algorithm)."
+msgstr ""
+"**Intercambio (S):** intercambia los valores de dos filas en una columna (igual que el"
+" algoritmo por defecto)."
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid "**Cycling (C):** rotates all values in a column by one position."
+msgstr "**Ciclo (C):** desplaza una posición todos los valores de una columna."
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid ""
+"Each iteration, a column and a move type are chosen at random. The move is kept if it "
+"improves the D-error."
+msgstr ""
+"En cada iteración se eligen al azar una columna y un tipo de cambio. El cambio se "
+"conserva si mejora el D-error."
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid ""
+"The design setup — attributes, utility functions, and stopping criteria — is identical"
+" to the ``d_efficient_rum_simple`` example. The only difference is the "
+"``algorithm='rsc'`` argument passed to ``optimise()``."
+msgstr ""
+"La configuración del diseño (atributos, funciones de utilidad y criterios de término) "
+"es la misma del ejemplo ``d_efficient_rum_simple``. La única diferencia es el "
+"argumento ``algorithm='rsc'`` de ``optimise()``."
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid "Step 1: Load modules, define design parameters and set attributes"
+msgstr "Paso 1: Cargar los módulos y definir los atributos"
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid ""
+"The following lines define 2 alternatives with 4 attributes each, named :math:`A` to "
+":math:`D`:"
+msgstr ""
+"Las siguientes líneas definen 2 alternativas con 4 atributos cada una, de :math:`A` a "
+":math:`D`:"
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid "Step 2: Construct the design object and generate the initial design matrix"
+msgstr "Paso 2: Construir el objeto de diseño y generar la matriz inicial"
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid "Step 3: Define the utility functions"
+msgstr "Paso 3: Definir las funciones de utilidad"
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid "Step 4: Optimise using the RSC algorithm"
+msgstr "Paso 4: Optimizar con el algoritmo RSC"
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid ""
+"The ``algorithm='rsc'`` argument selects the RSC algorithm. All other arguments are "
+"identical to the default ``'swap'`` algorithm. The optimisation runs for 1 minute:"
+msgstr ""
+"El argumento ``algorithm='rsc'`` elige el algoritmo RSC. Los demás argumentos son los "
+"mismos que con el algoritmo por defecto, ``'swap'``. La optimización dura 1 minuto:"
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid "Step 5: Block the design"
+msgstr "Paso 5: Crear bloques en el diseño"
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid "(Optional) Evaluate the design"
+msgstr "(opcional) Evaluar el diseño"
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid "Export the design"
+msgstr "Exportar el diseño"
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid "Export the RSC-optimised design to Excel."
+msgstr "Exporta a Excel el diseño optimizado con RSC."
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid "Save the optimisation summary"
+msgstr "Guardar el resumen de la optimización"
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid ""
+"After calling ``optimise()``, the method ``export_output()`` writes a plain-text "
+"summary of the optimisation run — design configuration, stopping criteria, criterion "
+"values, utility balance, elapsed time, and iteration count — to a file."
+msgstr ""
+"Después de llamar a ``optimise()``, el método ``export_output()`` escribe en un "
+"archivo de texto un resumen de la optimización: configuración del diseño, criterios de"
+" término, valores del criterio, balance de utilidad, tiempo transcurrido y número de "
+"iteraciones."
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid "References"
+msgstr "Referencias"
+
+#: examples_nb/d_efficient_rum_rsc.ipynb
+msgid ""
+"[1] Quan, W., Rose, J. M., Collins, A. T., & Bliemer, M. C. (2011). A comparison of "
+"algorithms for generating efficient choice experiments."
+msgstr ""
+"[1] Quan, W., Rose, J. M., Collins, A. T., & Bliemer, M. C. (2011). A comparison of "
+"algorithms for generating efficient choice experiments."

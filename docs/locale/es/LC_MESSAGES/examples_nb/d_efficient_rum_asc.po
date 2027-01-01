@@ -1,0 +1,375 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"Example of a D-efficient RUM design with alternative-specific constants (ASC) in "
+"ChoiceDesign"
+msgstr ""
+"Ejemplo de un diseño D-eficiente con constantes específicas de alternativa (ASC) en "
+"ChoiceDesign"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"This notebook illustrates how to use **ChoiceDesign** to generate a D-efficient "
+"experimental design with alternative-specific constants (ASCs) for a Random Utility "
+"Maximisation (RUM) model. Given a set of attributes and prior parameters, ChoiceDesign"
+" uses a variation of the random swapping algorithm [1] to minimise the D-error of the "
+"information matrix of a Multinomial Logit (MNL) model."
+msgstr ""
+"Este notebook muestra cómo usar **ChoiceDesign** para generar un diseño experimental "
+"D-eficiente con constantes específicas de alternativa (ASC) para un modelo de "
+"maximización de la utilidad aleatoria (RUM). A partir de un conjunto de atributos y "
+"parámetros con priors, ChoiceDesign usa una variante del algoritmo de intercambio "
+"aleatorio [1] para minimizar el D-error de la matriz de información de un modelo logit"
+" multinomial (MNL)."
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "Step 1: Load modules, define design parameters and set attributes"
+msgstr "Paso 1: Cargar los módulos y definir los atributos"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "The following lines load:"
+msgstr "Las siguientes líneas cargan:"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``EffDesign``: the class of efficient designs,"
+msgstr "``EffDesign``: la clase de los diseños eficientes,"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"``Attribute``, ``Parameter`` and ``ASC``: the classes of attributes, parameters and "
+"ASC, respectively."
+msgstr ""
+"``Attribute``, ``Parameter`` y ``ASC``: las clases de los atributos, los parámetros y "
+"las ASC, respectivamente."
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"Each attribute is defined by the ``Attribute`` class. The arguments of this class are:"
+msgstr "Cada atributo se define con la clase ``Attribute``. Sus argumentos son:"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``name``: a string with the attribute name,"
+msgstr "``name``: un texto con el nombre del atributo,"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``levels``: a list of levels of the attribute,"
+msgstr "``levels``: una lista con los niveles del atributo."
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"Each attribute is alternative-specific. Hence, attributes must be defined for each "
+"alternative that contains them."
+msgstr ""
+"Cada atributo es específico de una alternativa. Por eso, hay que definirlo para cada "
+"alternativa que lo contiene."
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"The following lines define 2 alternatives, named ``alt1`` and ``alt2``, and 4 "
+"attributes named from :math:`A` to :math:`D`:"
+msgstr ""
+"Las siguientes líneas definen 2 alternativas, llamadas ``alt1`` y ``alt2``, y 4 "
+"atributos, de :math:`A` a :math:`D`:"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "Step 2: Construct efficient design object and generate initial design matrix"
+msgstr "Paso 2: Construir el objeto de diseño y generar la matriz inicial"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"The second step consists of constructing the experimental design object, which "
+"requires the following parameters:"
+msgstr ""
+"El segundo paso es construir el objeto de diseño, que necesita los siguientes "
+"parámetros:"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``X``: A list of ``Attribute`` class elements,"
+msgstr "``X``: una lista de objetos de la clase ``Attribute``,"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``ncs``: The number of choice situations."
+msgstr "``ncs``: el número de situaciones de elección."
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"The following lines define an object named ``design`` using ``EffDesign`` of 18 choice"
+" situations:"
+msgstr ""
+"Las siguientes líneas definen con ``EffDesign`` un objeto llamado ``design``, de 18 "
+"situaciones de elección:"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"After the design object is defined, the method ``gen_initdesign()`` generates the "
+"initial design matrix. This method accepts the following optional parameters:"
+msgstr ""
+"Después de definir el objeto de diseño, el método ``gen_initdesign()`` genera la "
+"matriz inicial. Acepta los siguientes parámetros opcionales:"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"``cond``: List of conditions that the final design must hold. Each element is a string"
+" that contains a single condition. Conditions can be of the form of binary relations "
+"(e.g., ``X > Y`` where ``X`` and ``Y`` are attributes of a specific alternative) or "
+"conditional relations (e.g., ``if X > a then Y < b`` where ``a`` and ``b`` are "
+"values). Several comparisons can be joined with the operator ``&``, also inside "
+"``if``."
+msgstr ""
+"``cond``: lista de condiciones que el diseño final debe cumplir. Cada elemento es un "
+"texto con una condición. Puede ser una relación (p. ej., ``X > Y``, donde ``X`` e "
+"``Y`` son atributos de una alternativa específica) o una condición con ``if`` (p. ej.,"
+" ``if X > a then Y < b``, donde ``a`` y ``b`` son valores). Se pueden unir varias "
+"comparaciones, también dentro de ``if``, con el operador ``&``."
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``seed``: Random seed"
+msgstr "``seed``: semilla aleatoria"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "For this example, neither of the arguments above will be used:"
+msgstr "En este ejemplo no se usa ninguno de estos argumentos:"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "Step 3: Set the utility functions"
+msgstr "Paso 3: Definir las funciones de utilidad"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"``ChoiceDesign`` uses a native expression system to define utility functions. "
+"Parameters and attributes are combined using standard arithmetic operators."
+msgstr ""
+"``ChoiceDesign`` tiene su propio sistema de expresiones para definir las funciones de "
+"utilidad. Los parámetros y atributos se combinan con los operadores aritméticos "
+"habituales."
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"For this, we use the ``Parameter`` and ``ASC`` classes, both requiring the following "
+"arguments:"
+msgstr ""
+"Para esto se usan las clases ``Parameter`` y ``ASC``, que necesitan los siguientes "
+"argumentos:"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``name``: The parameter name"
+msgstr "``name``: el nombre del parámetro"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``prior``: The prior value"
+msgstr "``prior``: el valor del prior"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "The following lines define four parameters and one ASC:"
+msgstr "Las siguientes líneas definen cuatro parámetros y una ASC:"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"Then, the utility functions are defined using standard arithmetic operators. We will "
+"assume a linear utility function for each alternative."
+msgstr ""
+"Después, las funciones de utilidad se definen con los operadores aritméticos "
+"habituales. Se supone una función de utilidad lineal para cada alternativa."
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"The utility functions must be stored in a dictionary object. In this dictionary, each "
+"key is a consecutive number from 1 to the number of alternatives. The values of each "
+"key are the corresponding utility functions:"
+msgstr ""
+"Las funciones de utilidad se guardan en un diccionario. Cada clave es un número "
+"consecutivo, desde 1 hasta el número de alternativas, y su valor es la función de "
+"utilidad correspondiente:"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "Step 3: Optimise the initial design, given the utility functions and priors:"
+msgstr ""
+"Paso 3: Optimizar el diseño inicial, según las funciones de utilidad y los priors"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"The method ``optimise()`` starts the D-error minimisation routine, given the initial "
+"design matrix and the utility functions. This method requires the following "
+"parameters:"
+msgstr ""
+"El método ``optimise()`` inicia la minimización del D-error, a partir de la matriz "
+"inicial y las funciones de utilidad. Necesita los siguientes parámetros:"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``init_design``: The objective design matrix to optimise"
+msgstr "``init_design``: la matriz de diseño por optimizar"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``V``: The dictionary object with utility functions"
+msgstr "``V``: el diccionario con las funciones de utilidad"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"``model``: The base model of the efficient design. By default is ``'mnl'`` for a "
+"Multinomial Logit model."
+msgstr ""
+"``model``: el modelo base del diseño eficiente. Por defecto es ``'mnl'``, un logit "
+"multinomial."
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "In addition, ``optimise()`` admits the following optional parameters:"
+msgstr "Además, ``optimise()`` acepta los siguientes parámetros opcionales:"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``iter_lim``: number of iterations before the algorithm stops."
+msgstr "``iter_lim``: número de iteraciones antes de detener el algoritmo,"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"``noimprov_lim``: Number of iterations without improvement before the algorithm stops,"
+msgstr ""
+"``noimprov_lim``: número de iteraciones sin mejora antes de detener el algoritmo,"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``time_lim``: time (in minutes) before the algorithm stops,"
+msgstr "``time_lim``: tiempo (en minutos) antes de detener el algoritmo,"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``verbose``: Whether status messages and progress are shown."
+msgstr "``verbose``: si se muestran los mensajes de estado y el avance."
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "The outputs of ``optimise`` are:"
+msgstr "Los resultados de ``optimise`` son:"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``optimal_design``: The optimised design matrix"
+msgstr "``optimal_design``: la matriz de diseño optimizada"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``init_perf``: The initial D-Error"
+msgstr "``init_perf``: el D-error inicial"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``final_perf``: The D-error of the last stored design"
+msgstr "``final_perf``: el D-error del último diseño guardado"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``final_iter``: The last iteration number"
+msgstr "``final_iter``: el número de la última iteración"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"``ubalance_ratio``: The utility balance ratio. A 0% value indicates strict dominance "
+"of an alternative, whereas 100% indicates equal market shares."
+msgstr ""
+"``ubalance_ratio``: el balance de utilidad. Un valor de 0 % indica que una alternativa"
+" domina por completo, mientras que 100 % indica que todas tienen la misma "
+"participación de mercado."
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "The following line starts the optimisation routine during 1 minute:"
+msgstr "La siguiente línea ejecuta la optimización durante 1 minuto:"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "Blocking the design"
+msgstr "Crear bloques"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"The optimal design can be blocked using the method ``gen_blocks()``. This method "
+"randomly creates candidate blocks and keeps the one with the minimum correlation "
+"between the blocking column and all the attributes. The method allows for the "
+"following arguments:"
+msgstr ""
+"El diseño óptimo se puede dividir en bloques con el método ``gen_blocks()``. Este "
+"método crea bloques candidatos al azar y conserva el que tiene la menor correlación "
+"entre la columna de bloques y todos los atributos. Acepta los siguientes argumentos:"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``optimal_design``: the experimental design"
+msgstr "``optimal_design``: el diseño experimental"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``n_blocks``: number of blocks."
+msgstr "``n_blocks``: número de bloques."
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``n_iter`` (optional): number of iterations of the blocking algorithm"
+msgstr "``n_iter`` (opcional): número de iteraciones del algoritmo de bloques"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "The following line creates 3 blocks in the optimal design:"
+msgstr "La siguiente línea crea 3 bloques en el diseño óptimo:"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "Lastly, the optimal design can be printed:"
+msgstr "Por último, se puede mostrar el diseño óptimo:"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "(optional) Evaluate the design"
+msgstr "(opcional) Evaluar el diseño"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"The method ``evaluate()`` allows to evaluate a design stored in a data frame, under "
+"the specification provided when ``EffDesign`` was initialised. ``evaluate()`` requires"
+" the following parameters:"
+msgstr ""
+"El método ``evaluate()`` evalúa un diseño guardado en un DataFrame, según la "
+"configuración entregada al crear ``EffDesign``. ``evaluate()`` necesita los siguientes"
+" parámetros:"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "``optimal_design``: The objective design matrix to evaluate"
+msgstr "``optimal_design``: la matriz de diseño por evaluar"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"``model``: The base model of the efficient design. By default is ``mnl`` for a "
+"Multinomial Logit model."
+msgstr ""
+"``model``: el modelo base del diseño eficiente. Por defecto es ``mnl``, un logit "
+"multinomial."
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "Export the design"
+msgstr "Exportar el diseño"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"Export the optimised design to Excel. ASCs are parameters, not design columns, so the "
+"exported table contains only the attribute levels."
+msgstr ""
+"Exporta el diseño optimizado a Excel. Las ASC son parámetros, no columnas del diseño, "
+"así que la tabla exportada contiene solo los niveles de los atributos."
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "Save the optimisation summary"
+msgstr "Guardar el resumen de la optimización"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"After calling ``optimise()``, the method ``export_output()`` writes a plain-text "
+"summary of the optimisation run — design configuration, stopping criteria, criterion "
+"values, utility balance, elapsed time, and iteration count — to a file."
+msgstr ""
+"Después de llamar a ``optimise()``, el método ``export_output()`` escribe en un "
+"archivo de texto un resumen de la optimización: configuración del diseño, criterios de"
+" término, valores del criterio, balance de utilidad, tiempo transcurrido y número de "
+"iteraciones."
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid "References"
+msgstr "Referencias"
+
+#: examples_nb/d_efficient_rum_asc.ipynb
+msgid ""
+"[1] Quan, W., Rose, J. M., Collins, A. T., & Bliemer, M. C. (2011). A comparison of "
+"algorithms for generating efficient choice experiments."
+msgstr ""
+"[1] Quan, W., Rose, J. M., Collins, A. T., & Bliemer, M. C. (2011). A comparison of "
+"algorithms for generating efficient choice experiments."

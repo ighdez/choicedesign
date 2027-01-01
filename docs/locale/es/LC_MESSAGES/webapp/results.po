@@ -1,0 +1,190 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: webapp/results.rst
+msgid "Reading the results"
+msgstr "Leer los resultados"
+
+#: webapp/results.rst
+msgid "The error"
+msgstr "El error"
+
+#: webapp/results.rst
+msgid ""
+"The large number is the value of the criterion you chose. **Lower is better**, but no "
+"value is good in itself: it depends on the units, the levels and the priors. For this "
+"reason, it only serves to compare designs of the same model, for example with another "
+"seed or another algorithm."
+msgstr ""
+"El número grande es el valor del criterio que elegiste. **Menor es mejor**, pero no "
+"hay un valor que sea bueno en sí mismo: depende de las unidades, los niveles y los "
+"priors. Por eso solo sirve para comparar diseños del mismo modelo, por ejemplo con "
+"otra semilla u otro algoritmo."
+
+#: webapp/results.rst
+msgid ""
+"The chart shows how the error went down. If it is still going down at the end, more "
+"iterations may help. If it has been flat for a long time, try another seed or another "
+"algorithm. In the example, going from 5,000 to 20,000 iterations does not change the "
+"D-error (0.0545)."
+msgstr ""
+"El gráfico muestra cómo bajó el error. Si todavía baja al final, más iteraciones "
+"pueden ayudar. Si es plano desde hace mucho, prueba otra semilla u otro algoritmo. En "
+"el ejemplo, pasar de 5.000 a 20.000 iteraciones no cambia el D-error (0,0545)."
+
+#: webapp/results.rst
+msgid "Choice sets"
+msgstr "Choice sets"
+
+#: webapp/results.rst
+msgid ""
+"This tab shows the choice situations as cards. Review them before using the design: "
+"the application does not know whether a combination is credible to your respondents. "
+"Also look for alternatives that are better in every respect, because choosing them is "
+"obvious and gives little information. If you find such cases, add a condition."
+msgstr ""
+"Esta pestaña muestra las situaciones de elección como tarjetas. Revísalas antes de "
+"usar el diseño: la aplicación no sabe si una combinación es creíble para tus "
+"encuestados. Busca también alternativas que sean mejores en todo, porque su elección "
+"es obvia y entrega poca información. Si encuentras casos así, agrega una restricción."
+
+#: webapp/results.rst
+msgid "Levels"
+msgstr "Niveles"
+
+#: webapp/results.rst
+msgid ""
+"This tab shows how many times each level appears. A design is *balanced* when all the "
+"levels of an attribute appear the same number of times."
+msgstr ""
+"Esta pestaña indica cuántas veces aparece cada nivel. Un diseño es *balanceado* cuando"
+" todos los niveles de un atributo aparecen la misma cantidad de veces."
+
+#: webapp/results.rst
+msgid "A design without balance is not an error. It happens for three reasons:"
+msgstr "Un diseño sin balance no es un error. Ocurre por tres razones:"
+
+#: webapp/results.rst
+msgid ""
+"**Conditions:** to satisfy them, some levels are used more. This is the case of the "
+"example: the bicycle requires a cost of 0, so that cost appears more often."
+msgstr ""
+"**Restricciones:** para cumplirlas, algunos niveles se usan más. Es el caso del "
+"ejemplo: la bicicleta exige costo 0, así que ese costo aparece más veces."
+
+#: webapp/results.rst
+msgid "**Choice situations:** their number is not a multiple of the number of levels."
+msgstr ""
+"**Situaciones de elección:** su número no es múltiplo de la cantidad de niveles."
+
+#: webapp/results.rst
+msgid "**Fedorov:** this algorithm does not consider balance."
+msgstr "**Fedorov:** este algoritmo no considera el balance."
+
+#: webapp/results.rst
+msgid "Minimum sample"
+msgstr "Muestra mínima"
+
+#: webapp/results.rst
+msgid ""
+"This tab estimates how many respondents you need for each parameter to be significant "
+"at 5%. The number that matters is the largest one. In the example:"
+msgstr ""
+"Esta pestaña estima cuántos encuestados necesitas para que cada parámetro sea "
+"significativo al 5 %. El número que importa es el mayor. En el ejemplo:"
+
+#: webapp/results.rst
+msgid "Parameter"
+msgstr "Parámetro"
+
+#: webapp/results.rst
+msgid "Respondents"
+msgstr "Encuestados"
+
+#: webapp/results.rst
+msgid "``b_mode2``"
+msgstr "``b_mode2``"
+
+#: webapp/results.rst
+msgid "88"
+msgstr "88"
+
+#: webapp/results.rst
+msgid "``b_mode3``"
+msgstr "``b_mode3``"
+
+#: webapp/results.rst
+msgid "42"
+msgstr "42"
+
+#: webapp/results.rst
+msgid "``b_time``"
+msgstr "``b_time``"
+
+#: webapp/results.rst
+msgid "24"
+msgstr "24"
+
+#: webapp/results.rst
+msgid "``b_cost``"
+msgstr "``b_cost``"
+
+#: webapp/results.rst
+msgid "20"
+msgstr "20"
+
+#: webapp/results.rst
+msgid ""
+"This means 88 people, 44 per block. If the design has blocks, each person is assumed "
+"to answer one of them."
+msgstr ""
+"Se necesitan 88 personas, 44 por bloque. Si el diseño tiene bloques, se supone que "
+"cada persona responde uno."
+
+#: webapp/results.rst
+msgid ""
+"This is a theoretical minimum, not a recommended sample size. It assumes that the "
+"priors are correct. Even then, with exactly that number the parameter is significant "
+"only about half of the time. Plan for a larger sample."
+msgstr ""
+"Es un mínimo teórico, no un tamaño de muestra recomendado. Supone que los priors son "
+"correctos. Aun así, con ese número exacto el parámetro resulta significativo solo "
+"cerca de la mitad de las veces. Planifica una muestra mayor."
+
+#: webapp/results.rst
+msgid ""
+"ASCs do not appear in the table. A parameter with a prior of 0 shows *infinite*: if "
+"the effect were really 0, no sample would be enough to detect it."
+msgstr ""
+"Las ASC no aparecen en la tabla. Un parámetro con prior 0 muestra *infinito*: si el "
+"efecto fuera realmente 0, ninguna muestra bastaría para detectarlo."
+
+#: webapp/results.rst
+msgid "Matrix"
+msgstr "Matriz"
+
+#: webapp/results.rst
+msgid ""
+"This tab shows the whole design, with one row per choice situation. The ``CS`` column "
+"is the number of the choice situation."
+msgstr ""
+"Esta pestaña muestra el diseño completo, con una fila por situación de elección. La "
+"columna ``CS`` es el número de la situación."
+
+#: webapp/results.rst
+msgid ""
+"It also shows the **utility balance**. With 100%, all the alternatives would be "
+"equally likely to be chosen, according to the priors. In the example it is 90.7%. A "
+"very low value indicates that one alternative dominates the others: review the priors "
+"or the levels."
+msgstr ""
+"También muestra el **balance de utilidad**. Con 100 %, todas las alternativas tendrían"
+" la misma probabilidad de ser elegidas, según los priors. En el ejemplo es 90,7 %. Un "
+"valor muy bajo indica que una alternativa domina a las demás: revisa los priors o los "
+"niveles."

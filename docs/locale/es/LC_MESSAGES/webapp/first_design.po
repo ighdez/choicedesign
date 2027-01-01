@@ -1,0 +1,129 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: webapp/first_design.rst
+msgid "Your first design"
+msgstr "Tu primer diseño"
+
+#: webapp/first_design.rst
+msgid ""
+"This page shows how to obtain a design in a few minutes, starting from the example "
+"included in the application. All you need is an up-to-date browser."
+msgstr ""
+"Esta página muestra cómo obtener un diseño en pocos minutos, a partir del ejemplo que "
+"trae la aplicación. Solo necesitas un navegador actualizado."
+
+#: webapp/first_design.rst
+msgid "Load the example"
+msgstr "Cargar el ejemplo"
+
+#: webapp/first_design.rst
+msgid ""
+"Open `choicedesign.app <https://choicedesign.app>`_. To change the language, use the "
+"**Language** list on the left. On a phone, that list is inside the menu at the top."
+msgstr ""
+"Abre `choicedesign.app <https://choicedesign.app>`_. La primera vez se muestra en "
+"inglés: elige **Español** en la lista *Language*, a la izquierda. En un teléfono, esa "
+"lista está dentro del menú superior."
+
+#: webapp/first_design.rst
+msgid "Wait until the status of the Python engine is **Ready**."
+msgstr "Espera a que el estado del motor de Python sea **Listo**."
+
+#: webapp/first_design.rst
+msgid "Press **Load an example**."
+msgstr "Presiona **Cargar un ejemplo**."
+
+#: webapp/first_design.rst
+msgid ""
+"The example is an experiment about travel. Each respondent compares two trips (*Trip "
+"A* and *Trip B*), described by their mode, cost and time, and can also choose neither "
+"of them (*Neither*)."
+msgstr ""
+"El ejemplo es un experimento sobre viajes. Cada encuestado compara dos viajes (*Trip "
+"A* y *Trip B*), descritos por su modo, costo y tiempo, y también puede no elegir "
+"ninguno (*Neither*). Los textos del ejemplo están en inglés, aunque uses la aplicación"
+" en español."
+
+#: webapp/first_design.rst
+msgid "Attributes step of the application, with the example loaded"
+msgstr "Paso Atributos de la aplicación, con el ejemplo cargado"
+
+#: webapp/first_design.rst
+msgid ""
+"The example, once loaded. The six steps are on the left. The ✓ mark shows that a step "
+"is correct."
+msgstr ""
+"El ejemplo cargado. A la izquierda están los seis pasos. La marca ✓ indica que el paso"
+" está correcto."
+
+#: webapp/first_design.rst
+msgid "Generate the design"
+msgstr "Generar el diseño"
+
+#: webapp/first_design.rst
+msgid "Go to the **Result** step."
+msgstr "Entra al paso **Resultado**."
+
+#: webapp/first_design.rst
+msgid "Press **Optimise**."
+msgstr "Presiona **Optimizar**."
+
+#: webapp/first_design.rst
+msgid ""
+"The application starts from a random design and tries changes, one after another. It "
+"keeps only those that reduce the error. In the example, the D-error goes down from "
+"0.0758 to 0.0545 after 5,000 iterations."
+msgstr ""
+"La aplicación parte de un diseño al azar y prueba cambios, uno tras otro. Conserva "
+"solo los que reducen el error. En el ejemplo, el D-error baja de 0,0758 a 0,0545 "
+"después de 5.000 iteraciones."
+
+#: webapp/first_design.rst
+msgid "Result step of the application, with the error, its chart and a choice set"
+msgstr "Paso Resultado de la aplicación, con el error, su gráfico y un choice set"
+
+#: webapp/first_design.rst
+msgid "The result of the example."
+msgstr "El resultado del ejemplo."
+
+#: webapp/first_design.rst
+msgid "Look and download"
+msgstr "Mirar y descargar"
+
+#: webapp/first_design.rst
+msgid ""
+"The **Choice sets** tab shows each choice situation as a respondent would see it. "
+"Press **Next** to go through all of them. The example has 18, divided into two blocks "
+"of 9, so each person answers only 9."
+msgstr ""
+"La pestaña **Choice sets** muestra cada situación de elección como la vería un "
+"encuestado. Con **Siguiente** puedes revisarlas todas. El ejemplo tiene 18, repartidas"
+" en dos bloques de 9, así que cada persona responde solo 9."
+
+#: webapp/first_design.rst
+msgid ""
+"**Download Excel** saves the design on your computer. **Save project** also saves "
+"everything you wrote, so that you can continue another day."
+msgstr ""
+"**Descargar Excel** guarda el diseño en tu computador. **Guardar proyecto** guarda "
+"además todo lo que escribiste, para continuar otro día."
+
+#: webapp/first_design.rst
+msgid "The page does not keep a copy of your work. Save the project before closing it."
+msgstr ""
+"La página no guarda una copia de tu trabajo. Guarda el proyecto antes de cerrarla."
+
+#: webapp/first_design.rst
+msgid ""
+"To make your own design, continue with :doc:`steps`. To interpret what is on the "
+"screen, see :doc:`results`."
+msgstr ""
+"Para hacer tu propio diseño, sigue con :doc:`steps`. Para interpretar lo que aparece "
+"en pantalla, consulta :doc:`results`."

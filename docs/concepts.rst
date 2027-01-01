@@ -1,93 +1,40 @@
 Concepts
 ========
 
-Discrete choice experiments
-----------------------------
+This page explains how the Python package works.  For discrete choice experiments,
+the D-error and the other criteria, see :doc:`background`.
 
-A **discrete choice experiment (DCE)** presents respondents with a series of
-choice situations, each offering two or more alternatives described by
-attribute levels (e.g. cost, travel time, comfort).  The analyst's goal is to
-estimate how much respondents value each attribute — the model parameters.
+Choosing a criterion
+---------------------
 
-The quality of parameter estimates depends heavily on the design of these
-choice situations.  A poor design can produce correlated or unidentifiable
-parameters; a good design minimises estimation variance.
-
-D-error and optimality criteria
----------------------------------
-
-ChoiceDesign minimises a scalar measure of design quality derived from the
-**Fisher information matrix** :math:`I(\beta)`.
-
-For the multinomial logit (MNL) model, the information matrix entry for
-parameters :math:`k` and :math:`l` is:
-
-.. math::
-
-   I_{kl} = \sum_n \left[
-       \sum_j P_{nj}\, x_{njk}\, x_{njl}
-       - \left(\sum_j P_{nj}\, x_{njk}\right)
-         \left(\sum_j P_{nj}\, x_{njl}\right)
-   \right]
-
-where :math:`P_{nj}` is the MNL choice probability for alternative *j* in
-choice situation *n*, and :math:`x_{njk} = \partial V_j / \partial \beta_k`.
-
-Four optimality criteria are supported:
+The ``criterion`` argument of :meth:`~choicedesign.design.EffDesign.optimise`
+selects one of the :doc:`optimality criteria <background>`:
 
 .. list-table::
    :header-rows: 1
-   :widths: 15 25 60
+   :widths: 25 75
 
-   * - Criterion
-     - Argument
-     - Definition
-   * - D-error
-     - ``criterion='d'``
-     - :math:`\det(\Omega)^{1/K}` — minimises the generalised
-       variance of all *K* non-ASC parameter estimates.
-   * - A-error
-     - ``criterion='a'``
-     - :math:`\operatorname{trace}(\Omega) / K` — minimises the average
-       parameter variance.
-   * - C-error
-     - ``criterion='c'``
-     - Sum of WTP variances computed via the delta method.  Requires
-       ``cost_param`` and ``wtp_params``.
-   * - S-error
-     - ``criterion='s'``
-     - :math:`\max_k\, (1.96 / \beta_k)^2\, \Omega_{kk}` — minimises
-       the sample size needed for all parameters to be significant.
+   * - Argument
+     - Criterion
+   * - ``criterion='d'`` *(default)*
+     - D-error.
+   * - ``criterion='a'``
+     - A-error.
+   * - ``criterion='c'``
+     - C-error.  Requires ``cost_param`` and ``wtp_params``.
+   * - ``criterion='s'``
+     - S-error.
 
-where :math:`\Omega` is the covariance matrix of the *K* parameters that are not
-alternative-specific constants (ASCs).  It is obtained by inverting the
-information matrix of **all** the parameters and then dropping the rows and
-columns of the ASCs: they are not part of the criteria, but the fact that they
-have to be estimated is taken into account.
+The algorithm returns ``np.inf`` when the information matrix is singular (the
+design is not identified).
 
-A lower value is always better.  The errors have no upper bound and depend on
-the units of the attributes, so they only allow comparing designs with the same
-utility functions, levels and priors.  The algorithm returns ``np.inf`` when the
-information matrix is singular (the design is not identified).
+**Sample size**
 
-**Sample size (S-efficient) designs**
-
-The S-error is the number of times the complete design has to be answered for
-every parameter to be significant at the 5 % level, if the priors are the true
-values.  It is set by the most demanding parameter.  ASCs and parameters with a
-prior of 0 are ignored.
-
-If every respondent answers all the choice situations, the S-error, rounded up,
-is a number of respondents.  If the design has blocks and each respondent
-answers one of them, multiply it by the number of blocks.
-:meth:`~choicedesign.design.EffDesign.sample_sizes` gives the value of each
-parameter, for a design obtained with any criterion::
+:meth:`~choicedesign.design.EffDesign.sample_sizes` gives the number of times the
+complete design has to be answered for each parameter to be significant, for a
+design obtained with any criterion::
 
     design.sample_sizes(optimal_design, V={1: V1, 2: V2})
-
-The result is a theoretical minimum that relies on the priors.  With exactly that
-sample, the expected t-ratio of the most demanding parameter is 1.96, so it is
-significant in only about half of the samples.  Real studies need a larger one.
 
 **Bayesian (Db-efficient) designs**
 

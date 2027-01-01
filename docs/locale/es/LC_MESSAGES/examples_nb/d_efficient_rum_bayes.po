@@ -1,0 +1,274 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid "Example of a Db-efficient RUM design with ChoiceDesign"
+msgstr "Ejemplo de un diseño Db-eficiente para un modelo RUM con ChoiceDesign"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"This notebook illustrates how to use **ChoiceDesign** to generate a **Db-efficient** "
+"(Bayesian) experimental design for a Random Utility Maximisation (RUM) model."
+msgstr ""
+"Este notebook muestra cómo usar **ChoiceDesign** para generar un diseño experimental "
+"**Db-eficiente** (bayesiano) para un modelo de maximización de la utilidad aleatoria "
+"(RUM)."
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid "What is a Db-efficient design?"
+msgstr "¿Qué es un diseño Db-eficiente?"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"A standard Dp-efficient design minimises the D-error at fixed prior parameter values. "
+"The problem is that priors are always uncertain: if the assumed values are wrong, the "
+"resulting design can be suboptimal for estimation."
+msgstr ""
+"Un diseño Dp-eficiente habitual minimiza el D-error con priors fijos. El problema es "
+"que los priors siempre son inciertos: si los valores supuestos son incorrectos, el "
+"diseño puede no ser el mejor para la estimación."
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"A **Db-efficient design** (Sandor & Wedel, 2001) addresses this by treating the "
+"researcher's priors as random variables following a probability distribution. Instead "
+"of minimising a point D-error, it minimises the **Db-error** — the expected D-error "
+"integrated over the entire prior distribution:"
+msgstr ""
+"Un **diseño Db-eficiente** (Sandor & Wedel, 2001) resuelve esto tratando los priors "
+"del investigador como variables aleatorias con una distribución de probabilidad. En "
+"lugar del D-error en un punto, minimiza el **Db-error**, es decir, el D-error esperado"
+" sobre toda la distribución de los priors:"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"D_b\\text{-error} = \\mathbb{E}_{\\beta \\sim \\pi}\\left[\\det\\left(I(\\beta)^{-1}\\right)^{1/K}\\right]\n"
+"\n"
+msgstr ""
+"D_b\\text{-error} = \\mathbb{E}_{\\beta \\sim \\pi}\\left[\\det\\left(I(\\beta)^{-1}\\right)^{1/K}\\right]\n"
+"\n"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"This is estimated by Monte Carlo: draw :math:`R` samples from the prior distribution, "
+"evaluate the D-error at each draw, and take the mean. The result is a design that "
+"performs well *on average* across the range of plausible true parameter values."
+msgstr ""
+"El Db-error se estima por Monte Carlo: se extraen :math:`R` valores al azar de la "
+"distribución de los priors, se calcula el D-error con cada uno y se obtiene el "
+"promedio. El resultado es un diseño que funciona bien *en promedio* para el rango de "
+"valores verdaderos plausibles de los parámetros."
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"**Note:** This is different from a Random Parameters (Mixed Logit) design. In a Db "
+"design the uncertainty is the *researcher's* uncertainty about fixed true parameters. "
+"The underlying estimation model is still plain MNL."
+msgstr ""
+"**Nota:** esto es distinto de un diseño para parámetros aleatorios (logit mixto). En "
+"un diseño Db, la incertidumbre es la *del investigador* sobre parámetros verdaderos "
+"que son fijos. El modelo que se estima sigue siendo un MNL simple."
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid "Step 1: Load modules, define design parameters and set attributes"
+msgstr "Paso 1: Cargar los módulos y definir los atributos"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid "The following lines load:"
+msgstr "Las siguientes líneas cargan:"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid "``EffDesign``: the class of efficient designs,"
+msgstr "``EffDesign``: la clase de los diseños eficientes,"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"``Attribute`` and ``Parameter``: the classes of attributes and parameters, "
+"respectively."
+msgstr ""
+"``Attribute`` y ``Parameter``: las clases de los atributos y los parámetros, "
+"respectivamente."
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"Each attribute is defined by the ``Attribute`` class. The arguments of this class are:"
+msgstr "Cada atributo se define con la clase ``Attribute``. Sus argumentos son:"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid "``name``: a string with the attribute name,"
+msgstr "``name``: un texto con el nombre del atributo,"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid "``levels``: a list of levels of the attribute."
+msgstr "``levels``: una lista con los niveles del atributo."
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"Each attribute is alternative-specific. The following lines define 2 alternatives, "
+"named ``alt1`` and ``alt2``, and 4 attributes named from :math:`A` to :math:`D`:"
+msgstr ""
+"Cada atributo es específico de una alternativa. Las siguientes líneas definen 2 "
+"alternativas, llamadas ``alt1`` y ``alt2``, y 4 atributos, de :math:`A` a :math:`D`:"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid "Step 2: Construct efficient design object and generate initial design matrix"
+msgstr "Paso 2: Construir el objeto de diseño y generar la matriz inicial"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"The second step consists of constructing the experimental design object, which "
+"requires the following parameters:"
+msgstr ""
+"El segundo paso es construir el objeto de diseño, que necesita los siguientes "
+"parámetros:"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid "``X``: A list of ``Attribute`` class elements,"
+msgstr "``X``: una lista de objetos de la clase ``Attribute``,"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid "``ncs``: The number of choice situations."
+msgstr "``ncs``: el número de situaciones de elección."
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid "Step 3: Set the utility functions with uncertain priors"
+msgstr "Paso 3: Definir las funciones de utilidad con priors inciertos"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"For a Db-efficient design, each parameter can carry a ``prior_std`` argument that "
+"specifies the standard deviation of its prior distribution. The ``prior`` value is "
+"interpreted as the mean."
+msgstr ""
+"En un diseño Db-eficiente, cada parámetro puede tener un argumento ``prior_std``, que "
+"es la desviación estándar de la distribución de su prior. El valor de ``prior`` se "
+"interpreta como la media."
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"Parameters with ``prior_std`` set are treated as **uncertain** — draws are taken from "
+":math:`\\mathcal{N}(\\text{prior}, \\text{prior\\_std})` during Db-error computation."
+msgstr ""
+"Los parámetros con ``prior_std`` se consideran **inciertos**: al calcular el Db-error "
+"se extraen valores al azar de :math:`\\mathcal{N}(\\text{prior}, "
+"\\text{prior\\_std})`."
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"Parameters without ``prior_std`` (or with ``prior_std=None``) are **fixed** — they "
+"contribute no uncertainty."
+msgstr ""
+"Los parámetros sin ``prior_std`` (o con ``prior_std=None``) son **fijos**: no aportan "
+"incertidumbre."
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"Here, attributes :math:`A` and :math:`B` have uncertain priors; :math:`C` and "
+":math:`D` are treated as known:"
+msgstr ""
+"Aquí, los atributos :math:`A` y :math:`B` tienen priors inciertos, mientras que los de"
+" :math:`C` y :math:`D` se consideran conocidos:"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"The utility functions use the same linear MNL structure as any other example. There "
+"are no random draws inside the utility expression — the Bayesian averaging happens at "
+"the criterion level, not inside the utility tree:"
+msgstr ""
+"Las funciones de utilidad tienen la misma estructura lineal MNL de los demás ejemplos."
+" No hay valores al azar dentro de la utilidad: el promedio bayesiano se hace al "
+"calcular el criterio, no dentro de la expresión de utilidad:"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid "Step 4: Optimise the design minimising the Db-error"
+msgstr "Paso 4: Optimizar el diseño minimizando el Db-error"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"The ``optimise()`` method accepts a ``bayes_draws`` argument. When set, the swapping "
+"algorithm minimises the **Db-error** (expected D-error over prior draws) instead of "
+"the point D-error."
+msgstr ""
+"El método ``optimise()`` acepta el argumento ``bayes_draws``. Si se define, el "
+"algoritmo de intercambio minimiza el **Db-error** (el D-error esperado sobre los "
+"valores al azar de los priors) en lugar del D-error en un punto."
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"``bayes_draws``: number of Monte Carlo draws from the prior distributions per D-error "
+"evaluation. Higher values reduce Monte Carlo noise at the cost of longer run times. "
+"Values between 200 and 1000 are typically sufficient."
+msgstr ""
+"``bayes_draws``: número de valores al azar (Monte Carlo) de los priors en cada "
+"evaluación del criterio. Un número mayor reduce el ruido de Monte Carlo, pero toma más"
+" tiempo. Entre 200 y 1000 suele ser suficiente."
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid "All other stopping criteria work as usual:"
+msgstr "Los demás criterios de término funcionan como siempre:"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid "Step 5: Compare Db-error vs point D-error"
+msgstr "Paso 5: Comparar el Db-error con el D-error en un punto"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"The ``evaluate()`` method also accepts ``bayes_draws``. Calling it with and without "
+"this argument shows the difference between the Db-error (what the design was optimised"
+" for) and the point D-error (what a Dp design would report at the prior means)."
+msgstr ""
+"El método ``evaluate()`` también acepta ``bayes_draws``. Al llamarlo con y sin este "
+"argumento se ve la diferencia entre el Db-error (con el que se optimizó el diseño) y "
+"el D-error en un punto (el que informaría un diseño Dp en las medias de los priors)."
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"A well-calibrated Db design will have a higher point D-error than a Dp design "
+"optimised at the same prior means — that is the cost of robustness. The benefit is a "
+"design that degrades more gracefully when the true parameters differ from the assumed "
+"priors."
+msgstr ""
+"Un diseño Db bien calibrado tendrá un D-error en un punto mayor que el de un diseño Dp"
+" optimizado en las mismas medias: ese es el costo de la robustez. La ventaja es que el"
+" diseño pierde menos eficiencia cuando los parámetros verdaderos difieren de los "
+"priors."
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid "(optional) Block the design"
+msgstr "(opcional) Crear bloques en el diseño"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"The optimal design can be blocked using ``gen_blocks()``. This method randomly creates"
+" candidate blocks and keeps the one with the minimum correlation between the blocking "
+"column and all attributes:"
+msgstr ""
+"El diseño óptimo se puede dividir en bloques con ``gen_blocks()``. Este método crea "
+"bloques candidatos al azar y conserva el que tiene la menor correlación entre la "
+"columna de bloques y todos los atributos:"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid "References"
+msgstr "Referencias"
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"[1] Sandor, Z., & Wedel, M. (2001). Designing conjoint choice experiments using "
+"managers' prior beliefs. *Journal of Marketing Research*, 38(4), 430–444."
+msgstr ""
+"[1] Sandor, Z., & Wedel, M. (2001). Designing conjoint choice experiments using "
+"managers’ prior beliefs. *Journal of Marketing Research*, 38(4), 430–444."
+
+#: examples_nb/d_efficient_rum_bayes.ipynb
+msgid ""
+"[2] Quan, W., Rose, J. M., Collins, A. T., & Bliemer, M. C. (2011). A comparison of "
+"algorithms for generating efficient choice experiments."
+msgstr ""
+"[2] Quan, W., Rose, J. M., Collins, A. T., & Bliemer, M. C. (2011). A comparison of "
+"algorithms for generating efficient choice experiments."

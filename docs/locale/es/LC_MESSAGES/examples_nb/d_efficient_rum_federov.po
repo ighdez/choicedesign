@@ -1,0 +1,136 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid "Example of a D-efficient RUM design using the Modified Federov algorithm"
+msgstr "Ejemplo de un diseño D-eficiente con el algoritmo Fedorov modificado"
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid ""
+"This notebook illustrates how to use **ChoiceDesign** with the **Modified Federov** "
+"optimisation algorithm. Unlike the random swapping and RSC algorithms — which make "
+"small moves within the current design — Modified Federov searches more systematically:"
+msgstr ""
+"Este notebook muestra cómo usar **ChoiceDesign** con el algoritmo **Fedorov "
+"modificado**. A diferencia del intercambio aleatorio y de RSC, que hacen cambios "
+"pequeños en el diseño actual, Fedorov modificado busca de forma más sistemática:"
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid "At each iteration, a random row is selected from the current design."
+msgstr "En cada iteración se elige al azar una fila del diseño actual."
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid ""
+"That row is compared against **every row in the full factorial** of attribute levels."
+msgstr ""
+"Esa fila se compara con **todas las filas del diseño factorial completo** de los "
+"niveles de los atributos."
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid "The candidate that yields the greatest D-error improvement is kept."
+msgstr "Se conserva la candidata que más mejora el D-error."
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid ""
+"This makes each iteration more expensive than swap or RSC (one D-error evaluation per "
+"candidate row), but each accepted move is guaranteed to be the best available "
+"replacement for that row."
+msgstr ""
+"Por eso cada iteración es más costosa que con intercambio o RSC (una evaluación del "
+"D-error por cada fila candidata), pero cada cambio aceptado es el mejor reemplazo "
+"disponible para esa fila."
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid ""
+"The design setup — attributes, utility functions, and stopping criteria — is identical"
+" to the ``d_efficient_rum_simple`` example. The only difference is the "
+"``algorithm='federov'`` argument passed to ``optimise()``."
+msgstr ""
+"La configuración del diseño (atributos, funciones de utilidad y criterios de término) "
+"es la misma del ejemplo ``d_efficient_rum_simple``. La única diferencia es el "
+"argumento ``algorithm='federov'`` de ``optimise()``."
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid "Step 1: Load modules, define design parameters and set attributes"
+msgstr "Paso 1: Cargar los módulos y definir los atributos"
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid ""
+"The following lines define 2 alternatives with 4 attributes each, named :math:`A` to "
+":math:`D`:"
+msgstr ""
+"Las siguientes líneas definen 2 alternativas con 4 atributos cada una, de :math:`A` a "
+":math:`D`:"
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid "Step 2: Construct the design object and generate the initial design matrix"
+msgstr "Paso 2: Construir el objeto de diseño y generar la matriz inicial"
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid "Step 3: Define the utility functions"
+msgstr "Paso 3: Definir las funciones de utilidad"
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid "Step 4: Optimise using the Modified Federov algorithm"
+msgstr "Paso 4: Optimizar con el algoritmo Fedorov modificado"
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid ""
+"The ``algorithm='federov'`` argument selects the Modified Federov algorithm. Note that"
+" Federov performs fewer iterations per unit time than swap or RSC, since each "
+"iteration evaluates all rows in the full factorial as candidates. A shorter "
+"``time_lim`` is often sufficient:"
+msgstr ""
+"El argumento ``algorithm='federov'`` elige el algoritmo Fedorov modificado. Hace menos"
+" iteraciones por unidad de tiempo que intercambio o RSC, porque cada iteración evalúa "
+"como candidatas todas las filas del diseño factorial completo. Un ``time_lim`` menor "
+"suele ser suficiente:"
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid "Step 5: Block the design"
+msgstr "Paso 5: Crear bloques en el diseño"
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid "(Optional) Evaluate the design"
+msgstr "(opcional) Evaluar el diseño"
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid "Export the design"
+msgstr "Exportar el diseño"
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid "Export the Federov-optimised design to Excel."
+msgstr "Exporta a Excel el diseño optimizado con Fedorov."
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid "Save the optimisation summary"
+msgstr "Guardar el resumen de la optimización"
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid ""
+"After calling ``optimise()``, the method ``export_output()`` writes a plain-text "
+"summary of the optimisation run — design configuration, stopping criteria, criterion "
+"values, utility balance, elapsed time, and iteration count — to a file."
+msgstr ""
+"Después de llamar a ``optimise()``, el método ``export_output()`` escribe en un "
+"archivo de texto un resumen de la optimización: configuración del diseño, criterios de"
+" término, valores del criterio, balance de utilidad, tiempo transcurrido y número de "
+"iteraciones."
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid "References"
+msgstr "Referencias"
+
+#: examples_nb/d_efficient_rum_federov.ipynb
+msgid ""
+"[1] Quan, W., Rose, J. M., Collins, A. T., & Bliemer, M. C. (2011). A comparison of "
+"algorithms for generating efficient choice experiments."
+msgstr ""
+"[1] Quan, W., Rose, J. M., Collins, A. T., & Bliemer, M. C. (2011). A comparison of "
+"algorithms for generating efficient choice experiments."

@@ -1,0 +1,166 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: webapp/files_limits.rst
+msgid "Files, limits and Python"
+msgstr "Archivos, límites y Python"
+
+#: webapp/files_limits.rst
+msgid "Files"
+msgstr "Archivos"
+
+#: webapp/files_limits.rst
+msgid "Button"
+msgstr "Botón"
+
+#: webapp/files_limits.rst
+msgid "Content"
+msgstr "Contenido"
+
+#: webapp/files_limits.rst
+msgid "Download Excel"
+msgstr "Descargar Excel"
+
+#: webapp/files_limits.rst
+msgid ""
+"The *Matrix* sheet has the whole design. The others have the choice sets, with one "
+"sheet per block."
+msgstr ""
+"La hoja *Matrix* tiene el diseño completo. Las demás tienen los choice sets, con una "
+"hoja por bloque."
+
+#: webapp/files_limits.rst
+msgid "Download Python code"
+msgstr "Descargar código Python"
+
+#: webapp/files_limits.rst
+msgid ""
+"A program that repeats the design with the ``choicedesign`` package. It is useful to "
+"document how the design was made."
+msgstr ""
+"Un programa que repite el diseño con el paquete ``choicedesign``. Sirve para "
+"documentar cómo se hizo."
+
+#: webapp/files_limits.rst
+msgid "Save project"
+msgstr "Guardar proyecto"
+
+#: webapp/files_limits.rst
+msgid "Everything you wrote and the last result. Open it again with **Open project**."
+msgstr ""
+"Todo lo que escribiste y el último resultado. Se vuelve a abrir con **Abrir "
+"proyecto**."
+
+#: webapp/files_limits.rst
+msgid "Privacy"
+msgstr "Privacidad"
+
+#: webapp/files_limits.rst
+msgid ""
+"The calculations are done in your browser. Nothing you write leaves your computer, "
+"which is also why the page cannot keep a copy. The designs you create are yours."
+msgstr ""
+"Los cálculos se hacen en tu navegador. Nada de lo que escribes sale de tu computador, "
+"y por eso la página tampoco puede guardar una copia. Los diseños que generas son "
+"tuyos."
+
+#: webapp/files_limits.rst
+msgid "Repeating a design"
+msgstr "Repetir un diseño"
+
+#: webapp/files_limits.rst
+msgid ""
+"With the same model, the same seed and the same version of ``choicedesign``, you "
+"obtain the same design, on the web or in Python. The version is shown at the bottom of"
+" the page."
+msgstr ""
+"Con el mismo modelo, la misma semilla y la misma versión de ``choicedesign``, obtienes"
+" el mismo diseño, en la web o en Python. La versión aparece al final de la página."
+
+#: webapp/files_limits.rst
+msgid ""
+"There are two exceptions: when you use a limit in minutes and when you press **Stop**."
+" In both cases the result depends on the speed of the computer. The Python code then "
+"includes the design already obtained, instead of calculating it again."
+msgstr ""
+"Hay dos excepciones: cuando usas un límite en minutos y cuando presionas **Detener**. "
+"En ambos casos el resultado depende de la velocidad del equipo. El código Python "
+"incluye entonces el diseño ya obtenido, en lugar de volver a calcularlo."
+
+#: webapp/files_limits.rst
+msgid "Limits"
+msgstr "Límites"
+
+#: webapp/files_limits.rst
+msgid "The design can have up to 10,000 choice situations."
+msgstr "El diseño puede tener hasta 10.000 situaciones de elección."
+
+#: webapp/files_limits.rst
+msgid ""
+"Fedorov accepts up to 500,000 combinations of levels. To calculate them, multiply the "
+"number of levels of all the attributes: the example has 3 × 3 × 3 × 3 × 3 × 3 = 729. "
+"Above 2,000, the application warns that it can be slow."
+msgstr ""
+"Fedorov acepta hasta 500.000 combinaciones de niveles. Para calcularlas, multiplica la"
+" cantidad de niveles de todos los atributos: el ejemplo tiene 3 × 3 × 3 × 3 × 3 × 3 = "
+"729. Sobre 2.000, la aplicación advierte que puede ser lento."
+
+#: webapp/files_limits.rst
+msgid "The criterion assumes a multinomial logit model."
+msgstr "El criterio supone un modelo logit multinomial."
+
+#: webapp/files_limits.rst
+msgid "When to use Python"
+msgstr "Cuándo conviene usar Python"
+
+#: webapp/files_limits.rst
+msgid "The application is enough for most designs. The package is a better option when:"
+msgstr ""
+"La aplicación es suficiente para la mayoría de los diseños. El paquete conviene "
+"cuando:"
+
+#: webapp/files_limits.rst
+msgid ""
+"the optimisation is long, because it runs about twice as fast in Python as in the "
+"browser;"
+msgstr ""
+"la optimización es larga, porque en Python corre cerca del doble de rápido que en el "
+"navegador;"
+
+#: webapp/files_limits.rst
+msgid "you want to evaluate an existing design, without optimising it;"
+msgstr "quieres evaluar un diseño que ya existe, sin optimizarlo;"
+
+#: webapp/files_limits.rst
+msgid "you need the full factorial design;"
+msgstr "necesitas el diseño factorial completo;"
+
+#: webapp/files_limits.rst
+msgid "you want to generate many designs automatically."
+msgstr "quieres generar muchos diseños de forma automática."
+
+#: webapp/files_limits.rst
+msgid ""
+"To start, download the Python code of your design and build on it. The instructions "
+"are in :doc:`../getting_started`."
+msgstr ""
+"Para comenzar, descarga el código Python de tu diseño y úsalo como punto de partida. "
+"Las instrucciones están en :doc:`../getting_started`."
+
+#: webapp/files_limits.rst
+msgid "Citing and reporting problems"
+msgstr "Citar e informar problemas"
+
+#: webapp/files_limits.rst
+msgid ""
+"The **About** window shows how to cite ChoiceDesign. If something does not work, `tell"
+" us here <https://github.com/ighdez/choicedesign-app/issues>`_."
+msgstr ""
+"La ventana **Acerca de** muestra cómo citar ChoiceDesign. Si algo no funciona, "
+"`cuéntanos aquí <https://github.com/ighdez/choicedesign-app/issues>`_."

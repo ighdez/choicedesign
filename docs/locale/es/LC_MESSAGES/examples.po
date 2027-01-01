@@ -1,0 +1,20 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: examples.rst
+msgid "Examples"
+msgstr "Ejemplos"
+
+#: examples.rst
+msgid ""
+"The following notebooks demonstrate different design scenarios. Each one can also be "
+"run interactively with ``jupyter notebook examples/``."
+msgstr ""
+"Los siguientes notebooks muestran distintos casos de diseño. También se pueden "
+"ejecutar de forma interactiva con ``jupyter notebook examples/``."

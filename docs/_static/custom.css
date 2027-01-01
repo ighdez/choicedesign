@@ -1,0 +1,5 @@
+/* The theme keeps each table cell in one line, which cuts long texts */
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+  white-space: normal;
+}

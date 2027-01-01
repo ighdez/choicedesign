@@ -17,7 +17,7 @@ Or, to install from source with Poetry::
 Basic workflow
 --------------
 
-A ChoiceDesign session has six steps.
+A ChoiceDesign session has five steps, and three optional ones.
 
 **1. Define attributes**
 
@@ -156,7 +156,7 @@ in the others.  The utility functions are those of the last call to
 :meth:`~choicedesign.design.EffDesign.optimise`.  To export a design that was
 not optimised in the same session, pass them with the ``V`` argument::
 
-    design.export_design(saved_design, attr_names, 'my_design.xlsx', V=V)
+    design.export_design(saved_design, attr_names, 'my_design.xlsx', V={1: V1, 2: V2})
 
 **8. Optional: save the optimisation summary**
 
@@ -168,7 +168,7 @@ improvement, utility balance ratio, iteration count, and elapsed time::
 
     design.export_output('optimisation_summary.txt')
 
-The file can be called any time after ``optimise()`` has been run.  Calling it
+The method can be called any time after ``optimise()`` has been run.  Calling it
 before raises a ``RuntimeError``.
 
 .. _utility-text:

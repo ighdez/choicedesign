@@ -1,0 +1,59 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: examples_nb/d_efficient_rum_text.ipynb
+msgid "Example of utility functions written as text"
+msgstr "Ejemplo de funciones de utilidad escritas como texto"
+
+#: examples_nb/d_efficient_rum_text.ipynb
+msgid ""
+"This notebook illustrates how to define utility functions as text with "
+"``parse_utility()`` in **ChoiceDesign**. This is useful when the utility functions "
+"come from a file or a form. The text is read but never executed."
+msgstr ""
+"Este notebook muestra cómo definir funciones de utilidad como texto con "
+"``parse_utility()`` en **ChoiceDesign**. Es útil cuando las funciones de utilidad "
+"vienen de un archivo o un formulario. El texto se lee, pero nunca se ejecuta."
+
+#: examples_nb/d_efficient_rum_text.ipynb
+msgid ""
+"The design has 2 alternatives, an opt-out alternative, a dummy-coded attribute and "
+"conditions."
+msgstr ""
+"El diseño tiene 2 alternativas, una opción de no elegir, un atributo codificado con "
+"dummies y condiciones."
+
+#: examples_nb/d_efficient_rum_text.ipynb
+msgid "Step 1: Define attributes and parameters"
+msgstr "Paso 1: Definir los atributos y parámetros"
+
+#: examples_nb/d_efficient_rum_text.ipynb
+msgid "Step 2: Write the utility functions"
+msgstr "Paso 2: Escribir las funciones de utilidad"
+
+#: examples_nb/d_efficient_rum_text.ipynb
+msgid ""
+"Attributes and parameters are referred to by their names. Comparisons such as "
+"``(alt1_mode == 2)`` are equal to 1 when they hold and 0 otherwise. Line breaks are "
+"ignored."
+msgstr ""
+"Los atributos y parámetros se identifican por su nombre. Las comparaciones, como "
+"``(alt1_mode == 2)``, valen 1 si se cumplen y 0 si no. Los saltos de línea se ignoran."
+
+#: examples_nb/d_efficient_rum_text.ipynb
+msgid "If the text has a mistake, the error explains it:"
+msgstr "Si el texto tiene un error, el mensaje lo explica (en inglés):"
+
+#: examples_nb/d_efficient_rum_text.ipynb
+msgid "Step 3: Generate and optimise the design"
+msgstr "Paso 3: Generar y optimizar el diseño"
+
+#: examples_nb/d_efficient_rum_text.ipynb
+msgid "Conditions are also written as text and follow the same rules:"
+msgstr "Las condiciones también se escriben como texto y siguen las mismas reglas:"

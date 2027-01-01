@@ -1,0 +1,205 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid "Example of a C-efficient RUM design with ChoiceDesign"
+msgstr "Ejemplo de un diseño C-eficiente para un modelo RUM con ChoiceDesign"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid ""
+"This notebook illustrates how to use **ChoiceDesign** to generate a C-efficient "
+"experimental design for a Random Utility Maximisation (RUM) model. The C-criterion "
+"minimises the **variance of Willingness-to-Pay (WTP)** estimates rather than the "
+"overall parameter variance."
+msgstr ""
+"Este notebook muestra cómo usar **ChoiceDesign** para generar un diseño experimental "
+"C-eficiente para un modelo de maximización de la utilidad aleatoria (RUM). El criterio"
+" C minimiza la **varianza de las estimaciones de la disposición a pagar** (WTP, por "
+"sus siglas en inglés), en lugar de la varianza de todos los parámetros."
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid ""
+"For each non-cost attribute :math:`x` with parameter :math:`\\beta_x`, the WTP is "
+"defined as:"
+msgstr ""
+"Para cada atributo :math:`x` distinto del costo, con parámetro :math:`\\beta_x`, la "
+"WTP se define como:"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid ""
+"\\text{WTP}_x = \\frac{\\beta_x}{\\beta_{\\text{cost}}}\n"
+"\n"
+msgstr ""
+"\\text{WTP}_x = \\frac{\\beta_x}{\\beta_{\\text{cost}}}\n"
+"\n"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid ""
+"Using the delta method, the variance of :math:`\\text{WTP}_x` is :math:`c_x^\\top "
+"I^{-1} c_x`, where the contrast vector is:"
+msgstr ""
+"Según el método delta, la varianza de :math:`\\text{WTP}_x` es :math:`c_x^\\top I^{-1}"
+" c_x`, donde el vector de contraste es:"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid ""
+"c_x[j] = \\begin{cases} 1/\\beta_{\\text{cost}} & j = x \\\\ -\\beta_x/\\beta_{\\text{cost}}^2 & j = \\text{cost} \\\\ 0 & \\text{otherwise} \\end{cases}\n"
+"\n"
+msgstr ""
+"c_x[j] = \\begin{cases} 1/\\beta_{\\text{cost}} & j = x \\\\ -\\beta_x/\\beta_{\\text{cost}}^2 & j = \\text{cost} \\\\ 0 & \\text{en otro caso} \\end{cases}\n"
+"\n"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid ""
+"The **C-error** is the sum of these variances over all nominated WTPs. A lower C-error"
+" means more precise WTP estimates, which is the quantity of primary interest in many "
+"stated choice studies."
+msgstr ""
+"El **C-error** es la suma de estas varianzas para todas las WTP elegidas. Un C-error "
+"menor significa estimaciones más precisas de la WTP, que es la cantidad de mayor "
+"interés en muchos estudios de preferencias declaradas."
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid "Step 1: Load modules, define design parameters and set attributes"
+msgstr "Paso 1: Cargar los módulos y definir los atributos"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid "The following lines load:"
+msgstr "Las siguientes líneas cargan:"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid "``EffDesign``: the class of efficient designs,"
+msgstr "``EffDesign``: la clase de los diseños eficientes,"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid ""
+"``Attribute`` and ``Parameter``: the classes of attributes and parameters, "
+"respectively."
+msgstr ""
+"``Attribute`` y ``Parameter``: las clases de los atributos y los parámetros, "
+"respectivamente."
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid ""
+"The following lines define 2 alternatives and 4 attributes (:math:`A` to :math:`D`). "
+"**Attribute** :math:`B` **is treated as the cost attribute** — its parameter "
+":math:`\\beta_B` is the denominator in all WTP ratios."
+msgstr ""
+"Las siguientes líneas definen 2 alternativas y 4 atributos (de :math:`A` a :math:`D`)."
+" **El atributo** :math:`B` **se trata como el costo**: su parámetro, :math:`\\beta_B`,"
+" es el denominador de todas las WTP."
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid "Step 2: Construct efficient design object and generate initial design matrix"
+msgstr "Paso 2: Construir el objeto de diseño y generar la matriz inicial"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid "Step 3: Set the utility functions and identify the cost parameter"
+msgstr "Paso 3: Definir las funciones de utilidad e identificar el parámetro de costo"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid ""
+"Parameters are defined with the ``Parameter`` class. The C-criterion requires knowing "
+"which parameter is the cost (denominator). Here ``beta_B`` plays that role — it has a "
+"negative prior consistent with a monetary cost."
+msgstr ""
+"Los parámetros se definen con la clase ``Parameter``. El criterio C necesita saber "
+"cuál es el parámetro de costo (el denominador). Aquí es ``beta_B``, que tiene un prior"
+" negativo, como corresponde a un costo monetario."
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid "Step 4: Optimise the design using the C-error criterion"
+msgstr "Paso 4: Optimizar el diseño con el C-error"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid "Set ``criterion='c'`` and supply:"
+msgstr "Define ``criterion='c'`` y entrega:"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid ""
+"``cost_param``: the ``Parameter`` object that acts as the WTP denominator (``beta_B`` "
+"here)"
+msgstr ""
+"``cost_param``: el objeto ``Parameter`` que es el denominador de la WTP (aquí, "
+"``beta_B``)"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid ""
+"``wtp_params``: list of ``Parameter`` objects whose WTP variances are minimised (all "
+"non-cost parameters)"
+msgstr ""
+"``wtp_params``: la lista de objetos ``Parameter`` cuyas varianzas de la WTP se "
+"minimizan (todos los parámetros, salvo el de costo)"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid ""
+"The C-error is the sum of :math:`c_x^\\top I^{-1} c_x` over all nominated WTPs, "
+"evaluated at the prior values."
+msgstr ""
+"El C-error es la suma de :math:`c_x^\\top I^{-1} c_x` para todas las WTP elegidas, "
+"evaluada en los priors."
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid "Blocking the design"
+msgstr "Crear bloques"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid ""
+"The optimal design can be blocked using the method ``gen_blocks()``. The following "
+"line creates 3 blocks:"
+msgstr ""
+"El diseño óptimo se puede dividir en bloques con el método ``gen_blocks()``. La "
+"siguiente línea crea 3 bloques:"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid "(optional) Evaluate the design"
+msgstr "(opcional) Evaluar el diseño"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid ""
+"Pass ``criterion='c'`` with the same ``cost_param`` and ``wtp_params`` to "
+"``evaluate()`` to compute the C-error of a stored design:"
+msgstr ""
+"Entrega ``criterion='c'``, con los mismos ``cost_param`` y ``wtp_params``, a "
+"``evaluate()`` para calcular el C-error de un diseño guardado:"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid "Export the design"
+msgstr "Exportar el diseño"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid "Export the C-efficient design to Excel."
+msgstr "Exporta el diseño C-eficiente a Excel."
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid "Save the optimisation summary"
+msgstr "Guardar el resumen de la optimización"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid ""
+"After calling ``optimise()``, the method ``export_output()`` writes a plain-text "
+"summary of the optimisation run — design configuration, stopping criteria, criterion "
+"values, utility balance, elapsed time, and iteration count — to a file."
+msgstr ""
+"Después de llamar a ``optimise()``, el método ``export_output()`` escribe en un "
+"archivo de texto un resumen de la optimización: configuración del diseño, criterios de"
+" término, valores del criterio, balance de utilidad, tiempo transcurrido y número de "
+"iteraciones."
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid "References"
+msgstr "Referencias"
+
+#: examples_nb/c_efficient_rum_simple.ipynb
+msgid ""
+"[1] Quan, W., Rose, J. M., Collins, A. T., & Bliemer, M. C. (2011). A comparison of "
+"algorithms for generating efficient choice experiments."
+msgstr ""
+"[1] Quan, W., Rose, J. M., Collins, A. T., & Bliemer, M. C. (2011). A comparison of "
+"algorithms for generating efficient choice experiments."

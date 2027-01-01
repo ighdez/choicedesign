@@ -1,0 +1,191 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "Example of an A-efficient RUM design with ChoiceDesign"
+msgstr "Ejemplo de un diseño A-eficiente para un modelo RUM con ChoiceDesign"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid ""
+"This notebook illustrates how to use **ChoiceDesign** to generate a simple A-efficient"
+" experimental design for a Random Utility Maximisation (RUM) model. Instead of "
+"minimising the D-error (the determinant of the inverse Fisher information matrix), the"
+" A-criterion minimises the **A-error**:"
+msgstr ""
+"Este notebook muestra cómo usar **ChoiceDesign** para generar un diseño experimental "
+"A-eficiente simple para un modelo de maximización de la utilidad aleatoria (RUM). En "
+"lugar del D-error (basado en el determinante de la inversa de la matriz de información"
+" de Fisher), el criterio A minimiza el **A-error**:"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid ""
+"A\\text{-error} = \\frac{\\operatorname{trace}(I^{-1})}{K}\n"
+"\n"
+msgstr ""
+"A\\text{-error} = \\frac{\\operatorname{trace}(I^{-1})}{K}\n"
+"\n"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid ""
+"where :math:`K` is the number of non-ASC parameters. The A-error is the average "
+"variance across all parameter estimates, making it more sensitive to individual "
+"parameters that are poorly estimated."
+msgstr ""
+"donde :math:`K` es el número de parámetros que no son ASC. El A-error es la varianza "
+"promedio de las estimaciones de los parámetros, así que es más sensible a los "
+"parámetros que se estiman con poca precisión."
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "Step 1: Load modules, define design parameters and set attributes"
+msgstr "Paso 1: Cargar los módulos y definir los atributos"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "The following lines load:"
+msgstr "Las siguientes líneas cargan:"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "``EffDesign``: the class of efficient designs,"
+msgstr "``EffDesign``: la clase de los diseños eficientes,"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid ""
+"``Attribute`` and ``Parameter``: the classes of attributes and parameters, "
+"respectively."
+msgstr ""
+"``Attribute`` y ``Parameter``: las clases de los atributos y los parámetros, "
+"respectivamente."
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid ""
+"The following lines define 2 alternatives, named ``alt1`` and ``alt2``, and 4 "
+"attributes named from :math:`A` to :math:`D`:"
+msgstr ""
+"Las siguientes líneas definen 2 alternativas, llamadas ``alt1`` y ``alt2``, y 4 "
+"atributos, de :math:`A` a :math:`D`:"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "Step 2: Construct efficient design object and generate initial design matrix"
+msgstr "Paso 2: Construir el objeto de diseño y generar la matriz inicial"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid ""
+"The design object is constructed with ``EffDesign``, passing the list of attributes "
+"and the number of choice situations:"
+msgstr ""
+"El objeto de diseño se construye con ``EffDesign``, a partir de la lista de atributos "
+"y el número de situaciones de elección:"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "Step 3: Set the utility functions"
+msgstr "Paso 3: Definir las funciones de utilidad"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "Parameters are defined with the ``Parameter`` class. The arguments are:"
+msgstr "Los parámetros se definen con la clase ``Parameter``. Sus argumentos son:"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "``name``: The parameter name"
+msgstr "``name``: el nombre del parámetro"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "``prior``: The prior value"
+msgstr "``prior``: el valor del prior"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "The following lines define four parameters:"
+msgstr "Las siguientes líneas definen cuatro parámetros:"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "Step 4: Optimise the design using the A-error criterion"
+msgstr "Paso 4: Optimizar el diseño con el A-error"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid ""
+"The ``optimise()`` method accepts a ``criterion`` argument that selects the optimality"
+" criterion:"
+msgstr ""
+"El argumento ``criterion`` del método ``optimise()`` elige el criterio de optimalidad:"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "``'d'`` (default): minimise the D-error — :math:`\\det(I^{-1})^{1/K}`"
+msgstr "``'d'`` (por defecto): minimiza el D-error, :math:`\\det(I^{-1})^{1/K}`"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "``'a'``: minimise the A-error — :math:`\\operatorname{trace}(I^{-1})/K`"
+msgstr "``'a'``: minimiza el A-error, :math:`\\operatorname{trace}(I^{-1})/K`"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "``'c'``: minimise the C-error (WTP variance sum)"
+msgstr "``'c'``: minimiza el C-error (suma de las varianzas de la disposición a pagar)"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid ""
+"Setting ``criterion='a'`` yields an A-efficient design. All other arguments remain the"
+" same as in the D-efficient case:"
+msgstr ""
+"Con ``criterion='a'`` se obtiene un diseño A-eficiente. Los demás argumentos son los "
+"mismos que en el caso D-eficiente:"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "Blocking the design"
+msgstr "Crear bloques"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid ""
+"The optimal design can be blocked using the method ``gen_blocks()``. The following "
+"line creates 3 blocks:"
+msgstr ""
+"El diseño óptimo se puede dividir en bloques con el método ``gen_blocks()``. La "
+"siguiente línea crea 3 bloques:"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "(optional) Evaluate the design"
+msgstr "(opcional) Evaluar el diseño"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid ""
+"Pass ``criterion='a'`` to ``evaluate()`` to compute the A-error of a stored design:"
+msgstr ""
+"Entrega ``criterion='a'`` a ``evaluate()`` para calcular el A-error de un diseño "
+"guardado:"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "Export the design"
+msgstr "Exportar el diseño"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "Export the A-efficient design to Excel."
+msgstr "Exporta el diseño A-eficiente a Excel."
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "Save the optimisation summary"
+msgstr "Guardar el resumen de la optimización"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid ""
+"After calling ``optimise()``, the method ``export_output()`` writes a plain-text "
+"summary of the optimisation run — design configuration, stopping criteria, criterion "
+"values, utility balance, elapsed time, and iteration count — to a file."
+msgstr ""
+"Después de llamar a ``optimise()``, el método ``export_output()`` escribe en un "
+"archivo de texto un resumen de la optimización: configuración del diseño, criterios de"
+" término, valores del criterio, balance de utilidad, tiempo transcurrido y número de "
+"iteraciones."
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid "References"
+msgstr "Referencias"
+
+#: examples_nb/a_efficient_rum_simple.ipynb
+msgid ""
+"[1] Quan, W., Rose, J. M., Collins, A. T., & Bliemer, M. C. (2011). A comparison of "
+"algorithms for generating efficient choice experiments."
+msgstr ""
+"[1] Quan, W., Rose, J. M., Collins, A. T., & Bliemer, M. C. (2011). A comparison of "
+"algorithms for generating efficient choice experiments."

@@ -1,0 +1,112 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: index.rst
+msgid "Introduction"
+msgstr "Introducción"
+
+#: index.rst
+msgid "Web application"
+msgstr "Aplicación web"
+
+#: index.rst
+msgid "Python package"
+msgstr "Paquete de Python"
+
+#: index.rst
+msgid "API reference"
+msgstr "Referencia de funciones (en inglés)"
+
+#: index.rst
+msgid "ChoiceDesign"
+msgstr "ChoiceDesign"
+
+#: index.rst
+msgid ""
+"ChoiceDesign builds **efficient designs for discrete choice experiments** (DCE). It is"
+" free and open source, and it can be used in two ways:"
+msgstr ""
+"ChoiceDesign construye **diseños eficientes para experimentos de elección discreta** "
+"(DCE, por sus siglas en inglés). Es gratuito, de código abierto, y se puede usar de "
+"dos formas:"
+
+#: index.rst
+msgid ""
+"**In the browser**, at `choicedesign.app <https://choicedesign.app>`_. There is "
+"nothing to install and no programming is needed. Start with "
+":doc:`webapp/first_design`."
+msgstr ""
+"**En el navegador**, en `choicedesign.app <https://choicedesign.app>`_. No hay que "
+"instalar nada ni saber programar. Comienza por :doc:`webapp/first_design`."
+
+#: index.rst
+msgid ""
+"**In Python**, with the ``choicedesign`` package. Start with :doc:`getting_started`."
+msgstr ""
+"**En Python**, con el paquete ``choicedesign``. Comienza por :doc:`getting_started`."
+
+#: index.rst
+msgid ""
+"Both use the same calculation engine. The design can minimise the D-error (also in its"
+" Bayesian version), the A-error, the C-error or the S-error, and satisfy conditions on"
+" the combinations of levels.  If these terms are new to you, read :doc:`background` "
+"first."
+msgstr ""
+"Las dos formas usan el mismo motor de cálculo. El diseño puede minimizar el D-error "
+"(también en su versión bayesiana), el A-error, el C-error o el S-error, y cumplir "
+"restricciones sobre las combinaciones de niveles. Si estos términos son nuevos para "
+"ti, lee primero :doc:`background`."
+
+#: index.rst:58:<autosummary>
+msgid ":py:obj:`choicedesign.design <choicedesign.design>`"
+msgstr ":py:obj:`choicedesign.design <choicedesign.design>`"
+
+#: index.rst:58:<autosummary>
+msgid "Classes for constructing efficient experimental designs."
+msgstr "Clases para construir diseños experimentales eficientes."
+
+#: index.rst:58:<autosummary>
+msgid ":py:obj:`choicedesign.expressions <choicedesign.expressions>`"
+msgstr ":py:obj:`choicedesign.expressions <choicedesign.expressions>`"
+
+#: index.rst:58:<autosummary>
+msgid "Symbolic expression system for ChoiceDesign utility functions."
+msgstr "Sistema de expresiones simbólicas para las funciones de utilidad."
+
+#: index.rst:58:<autosummary>
+msgid ":py:obj:`choicedesign.parsing <choicedesign.parsing>`"
+msgstr ":py:obj:`choicedesign.parsing <choicedesign.parsing>`"
+
+#: index.rst:58:<autosummary>
+msgid "Read utility functions and conditions written as text."
+msgstr "Lectura de funciones de utilidad y condiciones escritas como texto."
+
+#: index.rst:58:<autosummary>
+msgid ":py:obj:`choicedesign.criteria <choicedesign.criteria>`"
+msgstr ":py:obj:`choicedesign.criteria <choicedesign.criteria>`"
+
+#: index.rst:58:<autosummary>
+msgid "Optimality criteria for discrete choice experimental designs."
+msgstr "Criterios de optimalidad para experimentos de elección discreta."
+
+#: index.rst:58:<autosummary>
+msgid ":py:obj:`choicedesign.algorithms <choicedesign.algorithms>`"
+msgstr ":py:obj:`choicedesign.algorithms <choicedesign.algorithms>`"
+
+#: index.rst:58:<autosummary>
+msgid "Optimisation algorithms for efficient experimental designs."
+msgstr "Algoritmos de optimización para diseños eficientes."
+
+#: index.rst:58:<autosummary>
+msgid ":py:obj:`choicedesign.utils <choicedesign.utils>`"
+msgstr ":py:obj:`choicedesign.utils <choicedesign.utils>`"
+
+#: index.rst:58:<autosummary>
+msgid "Utility functions for design generation and condition handling."
+msgstr "Funciones auxiliares para generar diseños y procesar condiciones."

@@ -1,0 +1,44 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: examples_nb/fullfact_simple.ipynb
+msgid "Example of a full-factorial design with ChoiceDesign"
+msgstr "Ejemplo de un diseño factorial completo con ChoiceDesign"
+
+#: examples_nb/fullfact_simple.ipynb
+msgid ""
+"This notebook illustrates how to use **ChoiceDesign** to generate a simple full-"
+"factorial experimental design."
+msgstr ""
+"Este notebook muestra cómo usar **ChoiceDesign** para generar un diseño factorial "
+"completo simple."
+
+#: examples_nb/fullfact_simple.ipynb
+msgid "Step 1: Load modules and define attributes"
+msgstr "Paso 1: Cargar los módulos y definir los atributos"
+
+#: examples_nb/fullfact_simple.ipynb
+msgid ""
+"Each attribute is defined with ``Attribute(name, levels)``. The following lines define"
+" 4 attributes across 2 alternatives:"
+msgstr ""
+"Cada atributo se define con ``Attribute(name, levels)``. Las siguientes líneas definen"
+" 4 atributos en 2 alternativas:"
+
+#: examples_nb/fullfact_simple.ipynb
+msgid "Step 2: Construct design object and generate the design matrix"
+msgstr "Paso 2: Construir el objeto de diseño y generar la matriz"
+
+#: examples_nb/fullfact_simple.ipynb
+msgid ""
+"``FullFactDesign`` takes a list of ``Attribute`` objects. ``gen_design()`` returns a "
+"DataFrame with all combinations of attribute levels (3×3×3×3 = 81 rows)."
+msgstr ""
+"``FullFactDesign`` recibe una lista de objetos ``Attribute``. ``gen_design()`` "
+"devuelve un DataFrame con todas las combinaciones de niveles (3×3×3×3 = 81 filas)."

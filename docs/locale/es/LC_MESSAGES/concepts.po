@@ -1,0 +1,383 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: concepts.rst
+msgid "Concepts"
+msgstr "Conceptos"
+
+#: concepts.rst
+msgid ""
+"This page explains how the Python package works.  For discrete choice experiments, the"
+" D-error and the other criteria, see :doc:`background`."
+msgstr ""
+"Esta página explica cómo funciona el paquete de Python. Para los experimentos de "
+"elección discreta, el D-error y los demás criterios, consulta :doc:`background`."
+
+#: concepts.rst
+msgid "Choosing a criterion"
+msgstr "Elegir un criterio"
+
+#: concepts.rst
+msgid ""
+"The ``criterion`` argument of :meth:`~choicedesign.design.EffDesign.optimise` selects "
+"one of the :doc:`optimality criteria <background>`:"
+msgstr ""
+"El argumento ``criterion`` de :meth:`~choicedesign.design.EffDesign.optimise` elige "
+"uno de los :doc:`criterios de optimalidad <background>`:"
+
+#: concepts.rst concepts.rst
+msgid "Argument"
+msgstr "Argumento"
+
+#: concepts.rst
+msgid "Criterion"
+msgstr "Criterio"
+
+#: concepts.rst
+msgid "``criterion='d'`` *(default)*"
+msgstr "``criterion='d'`` *(por defecto)*"
+
+#: concepts.rst
+msgid "D-error."
+msgstr "D-error."
+
+#: concepts.rst
+msgid "``criterion='a'``"
+msgstr "``criterion='a'``"
+
+#: concepts.rst
+msgid "A-error."
+msgstr "A-error."
+
+#: concepts.rst
+msgid "``criterion='c'``"
+msgstr "``criterion='c'``"
+
+#: concepts.rst
+msgid "C-error.  Requires ``cost_param`` and ``wtp_params``."
+msgstr "C-error. Necesita ``cost_param`` y ``wtp_params``."
+
+#: concepts.rst
+msgid "``criterion='s'``"
+msgstr "``criterion='s'``"
+
+#: concepts.rst
+msgid "S-error."
+msgstr "S-error."
+
+#: concepts.rst
+msgid ""
+"The algorithm returns ``np.inf`` when the information matrix is singular (the design "
+"is not identified)."
+msgstr ""
+"El algoritmo devuelve ``np.inf`` cuando la matriz de información es singular (el "
+"modelo no se puede estimar con ese diseño)."
+
+#: concepts.rst
+msgid "**Sample size**"
+msgstr "**Tamaño de muestra**"
+
+#: concepts.rst
+msgid ""
+":meth:`~choicedesign.design.EffDesign.sample_sizes` gives the number of times the "
+"complete design has to be answered for each parameter to be significant, for a design "
+"obtained with any criterion::"
+msgstr ""
+":meth:`~choicedesign.design.EffDesign.sample_sizes` entrega la cantidad de veces que "
+"se debe responder el diseño completo para que cada parámetro sea significativo. Sirve "
+"para diseños obtenidos con cualquier criterio::"
+
+#: concepts.rst
+msgid "**Bayesian (Db-efficient) designs**"
+msgstr "**Diseños bayesianos (Db-eficientes)**"
+
+#: concepts.rst
+msgid ""
+"When parameters are uncertain, set ``prior_std`` on a "
+":class:`~choicedesign.expressions.Parameter` and pass ``bayes_draws`` to "
+":meth:`~choicedesign.design.EffDesign.optimise`.  The Db-error is the expected D-error"
+" averaged over Monte Carlo draws from :math:`\\beta_k \\sim "
+"\\mathcal{N}(\\text{prior}, \\text{prior\\_std}^2)`."
+msgstr ""
+"Cuando los parámetros son inciertos, define ``prior_std`` en "
+":class:`~choicedesign.expressions.Parameter` y entrega ``bayes_draws`` a "
+":meth:`~choicedesign.design.EffDesign.optimise`. El Db-error es el D-error esperado, "
+"promediado sobre valores al azar de :math:`\\beta_k \\sim \\mathcal{N}(\\text{prior}, "
+"\\text{prior\\_std}^2)`."
+
+#: concepts.rst
+msgid "The expression system"
+msgstr "El sistema de expresiones"
+
+#: concepts.rst
+msgid ""
+"Utility functions are built from a tree of "
+":class:`~choicedesign.expressions.Expression` nodes.  Python's arithmetic operators "
+"are overloaded so utilities look like standard equations::"
+msgstr ""
+"Las funciones de utilidad se construyen como un árbol de nodos "
+":class:`~choicedesign.expressions.Expression`. Los operadores aritméticos de Python "
+"están redefinidos, así que las utilidades se escriben como ecuaciones::"
+
+#: concepts.rst
+msgid ""
+"Every node supports **symbolic differentiation** via "
+":meth:`~choicedesign.expressions.Expression.differentiate`. "
+":class:`~choicedesign.criteria.MNLModel` calls this once at construction time to pre-"
+"compile the gradient tensor :math:`\\partial V_j / \\partial \\beta_k`, avoiding "
+"repeated Python tree traversals inside the optimisation loop."
+msgstr ""
+"Cada nodo permite la **derivación simbólica** con "
+":meth:`~choicedesign.expressions.Expression.differentiate`. "
+":class:`~choicedesign.criteria.MNLModel` la usa una sola vez, al crearse, para "
+"preparar el tensor de gradientes :math:`\\partial V_j / \\partial \\beta_k`. Así evita"
+" recorrer el árbol en Python en cada iteración de la optimización."
+
+#: concepts.rst
+msgid "**Dummy-coded attributes**"
+msgstr "**Atributos codificados como dummies**"
+
+#: concepts.rst
+msgid ""
+"Comparison operators return indicator expressions (1.0 / 0.0), not Python booleans.  "
+"This enables dummy coding for categorical attributes directly in the utility "
+"specification::"
+msgstr ""
+"Los operadores de comparación devuelven expresiones indicadoras (1.0 / 0.0), no "
+"valores booleanos de Python. Esto permite codificar dummies para atributos categóricos"
+" directamente en la utilidad::"
+
+#: concepts.rst
+msgid "Condition syntax"
+msgstr "Sintaxis de las condiciones"
+
+#: concepts.rst
+msgid ""
+"Conditions are plain strings passed to "
+":meth:`~choicedesign.design.EffDesign.gen_initdesign` as a list.  They apply during "
+"both initial design generation and the optimisation swaps — only designs that satisfy "
+"all conditions are accepted."
+msgstr ""
+"Las condiciones son textos que se entregan a "
+":meth:`~choicedesign.design.EffDesign.gen_initdesign` en una lista. Se aplican al "
+"generar el diseño inicial y durante la optimización: solo se aceptan diseños que "
+"cumplan todas."
+
+#: concepts.rst
+msgid "Syntax"
+msgstr "Sintaxis"
+
+#: concepts.rst concepts.rst
+msgid "Meaning"
+msgstr "Significado"
+
+#: concepts.rst
+msgid "``'alt1_cost > alt2_cost'``"
+msgstr "``'alt1_cost > alt2_cost'``"
+
+#: concepts.rst
+msgid "Binary relation between two attributes or an attribute and a value."
+msgstr "Relación entre dos atributos, o entre un atributo y un valor."
+
+#: concepts.rst
+msgid "``'if alt1_time > 20 then alt2_time < 30'``"
+msgstr "``'if alt1_time > 20 then alt2_time < 30'``"
+
+#: concepts.rst
+msgid ""
+"Material implication: whenever the antecedent holds, the consequent must also hold."
+msgstr ""
+"Implicación: siempre que se cumple la primera parte, también se debe cumplir la "
+"segunda."
+
+#: concepts.rst
+msgid "``'alt1_cost > alt2_cost & alt1_time < alt2_time'``"
+msgstr "``'alt1_cost > alt2_cost & alt1_time < alt2_time'``"
+
+#: concepts.rst
+msgid "Compound: all sub-conditions joined by ``&`` must hold simultaneously."
+msgstr "Compuesta: todas las condiciones unidas por ``&`` se deben cumplir a la vez."
+
+#: concepts.rst
+msgid "``'(alt1_A + alt1_B + alt1_C) > 0'``"
+msgstr "``'(alt1_A + alt1_B + alt1_C) > 0'``"
+
+#: concepts.rst
+msgid ""
+"Arithmetic expression on the left-hand side.  Any mix of attribute names and numeric "
+"constants combined with ``+``, ``-``, ``*``, ``/``, ``**``, ``exp()``, ``log()`` and "
+"parentheses is valid on either side of the comparison."
+msgstr ""
+"Expresión aritmética en el lado izquierdo. A cualquiera de los dos lados de la "
+"comparación se pueden combinar nombres de atributos y números con ``+``, ``-``, ``*``,"
+" ``/``, ``**``, ``exp()``, ``log()`` y paréntesis."
+
+#: concepts.rst
+msgid "``'if (alt1_A + alt1_B) > 0 then alt1_price >= 0'``"
+msgstr "``'if (alt1_A + alt1_B) > 0 then alt1_price >= 0'``"
+
+#: concepts.rst
+msgid "Arithmetic expression inside an ``if/then`` antecedent or consequent."
+msgstr "Expresión aritmética dentro de una de las partes de ``if/then``."
+
+#: concepts.rst
+msgid ""
+"Arithmetic expressions can appear on either side of any comparison operator and can be"
+" freely combined with ``if/then`` and ``&``.  They follow the same rules as "
+":ref:`utility functions written as text <utility-text>`.  ``and``, ``or`` and ``not`` "
+"are not supported."
+msgstr ""
+"Las expresiones aritméticas pueden aparecer a cualquier lado de una comparación y "
+"combinarse libremente con ``if/then`` y ``&``. Siguen las mismas reglas que las "
+":ref:`funciones de utilidad escritas como texto <utility-text>`. ``and``, ``or`` y "
+"``not`` no se aceptan."
+
+#: concepts.rst
+msgid ""
+"Attribute names in condition strings must exactly match the ``name`` argument of the "
+"corresponding :class:`~choicedesign.expressions.Attribute`.  A typo raises a "
+"``ValueError`` immediately when :meth:`~choicedesign.design.EffDesign.gen_initdesign` "
+"is called."
+msgstr ""
+"Los nombres de atributos en las condiciones deben ser idénticos al argumento ``name`` "
+"de su :class:`~choicedesign.expressions.Attribute`. Un nombre mal escrito produce un "
+"``ValueError`` de inmediato, al llamar a "
+":meth:`~choicedesign.design.EffDesign.gen_initdesign`."
+
+#: concepts.rst
+msgid "Stopping criteria"
+msgstr "Criterios de término"
+
+#: concepts.rst
+msgid ""
+"At least one stopping criterion must be supplied to "
+":meth:`~choicedesign.design.EffDesign.optimise`.  They are checked after every "
+"iteration and the first one to trigger stops the algorithm."
+msgstr ""
+":meth:`~choicedesign.design.EffDesign.optimise` necesita al menos un criterio de "
+"término. Se revisan después de cada iteración, y el primero que se cumple detiene el "
+"algoritmo."
+
+#: concepts.rst
+msgid "``time_lim``"
+msgstr "``time_lim``"
+
+#: concepts.rst
+msgid "Stop after *N* minutes of wall-clock time."
+msgstr "Detenerse después de *N* minutos."
+
+#: concepts.rst
+msgid "``iter_lim``"
+msgstr "``iter_lim``"
+
+#: concepts.rst
+msgid "Stop after *N* total iterations."
+msgstr "Detenerse después de *N* iteraciones en total."
+
+#: concepts.rst
+msgid "``noimprov_lim``"
+msgstr "``noimprov_lim``"
+
+#: concepts.rst
+msgid "Stop after *N* consecutive iterations without improvement."
+msgstr "Detenerse después de *N* iteraciones seguidas sin mejora."
+
+#: concepts.rst
+msgid ""
+"A design only counts as an improvement if it lowers the criterion by more than one "
+"part in 10\\ :sup:`9`.  Smaller differences may be due to rounding, which varies "
+"between computers."
+msgstr ""
+"Un diseño solo cuenta como mejora si reduce el criterio en más de una parte en 10\\ "
+":sup:`9`. Las diferencias menores se pueden deber al redondeo, que varía entre "
+"computadores."
+
+#: concepts.rst
+msgid "Optimisation algorithms"
+msgstr "Algoritmos de optimización"
+
+#: concepts.rst
+msgid ""
+"Three algorithms are available via the ``algorithm`` argument of "
+":meth:`~choicedesign.design.EffDesign.optimise`:"
+msgstr ""
+"Hay tres algoritmos disponibles en el argumento ``algorithm`` de "
+":meth:`~choicedesign.design.EffDesign.optimise`:"
+
+#: concepts.rst
+msgid "Value"
+msgstr "Valor"
+
+#: concepts.rst
+msgid "Description"
+msgstr "Descripción"
+
+#: concepts.rst
+msgid "``'swap'`` *(default)*"
+msgstr "``'swap'`` *(por defecto)*"
+
+#: concepts.rst
+msgid ""
+"**Random Swapping** — picks a random attribute column and swaps the values of two "
+"randomly chosen rows.  Fast per iteration; good general default."
+msgstr ""
+"**Intercambio aleatorio (Random Swapping)**: elige al azar la columna de un atributo e"
+" intercambia los valores de dos filas al azar. Cada iteración es rápida, y es una "
+"buena opción general."
+
+#: concepts.rst
+msgid "``'rsc'``"
+msgstr "``'rsc'``"
+
+#: concepts.rst
+msgid ""
+"**RSC (Relabelling, Swapping, Cycling)** — applies one of three random column moves "
+"per iteration.  More diverse search than pure swapping."
+msgstr ""
+"**RSC (reetiquetado, intercambio y ciclo)**: aplica en cada iteración uno de tres "
+"cambios al azar en una columna. La búsqueda es más variada que con el intercambio "
+"solo."
+
+#: concepts.rst
+msgid "``'federov'``"
+msgstr "``'federov'``"
+
+#: concepts.rst
+msgid ""
+"**Modified Federov** — replaces one row at a time with the best candidate from the "
+"full factorial.  More systematic but slower per iteration; works best for small "
+"attribute spaces."
+msgstr ""
+"**Fedorov modificado**: reemplaza una fila a la vez por la mejor candidata del diseño "
+"factorial completo. Es más sistemático, pero cada iteración es más lenta. Funciona "
+"mejor con pocas combinaciones de niveles."
+
+#: concepts.rst
+msgid "Utility balance"
+msgstr "Balance de utilidad"
+
+#: concepts.rst
+msgid ""
+"After optimisation, the **utility balance ratio** measures how evenly the prior "
+"parameters distribute expected market share across alternatives. A ratio of 100 % "
+"means all alternatives have equal expected choice probabilities; a ratio near 0 % "
+"indicates near-complete dominance by one alternative."
+msgstr ""
+"Después de optimizar, el **balance de utilidad** mide qué tan pareja es la "
+"probabilidad esperada de elegir cada alternativa, según los priors. Con 100 %, todas "
+"las alternativas tienen la misma probabilidad. Un valor cercano a 0 % indica que una "
+"alternativa domina casi por completo."
+
+#: concepts.rst
+msgid ""
+"Designs with very low utility balance may indicate that the prior values are poorly "
+"calibrated or that the design is too constrained."
+msgstr ""
+"Un balance de utilidad muy bajo puede indicar que los priors están mal calibrados o "
+"que el diseño tiene demasiadas restricciones."

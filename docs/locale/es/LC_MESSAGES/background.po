@@ -1,0 +1,245 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: background.rst
+msgid "Experiments and efficient designs"
+msgstr "Experimentos y diseños eficientes"
+
+#: background.rst
+msgid ""
+"This page explains the ideas behind ChoiceDesign. They are the same in the web "
+"application and in the Python package."
+msgstr ""
+"Esta página explica las ideas en que se basa ChoiceDesign. Son las mismas en la "
+"aplicación web y en el paquete de Python."
+
+#: background.rst
+msgid "Discrete choice experiments"
+msgstr "Experimentos de elección discreta"
+
+#: background.rst
+msgid ""
+"A **discrete choice experiment (DCE)** presents respondents with a series of choice "
+"situations, each offering two or more alternatives described by attribute levels (e.g."
+" cost, travel time, comfort).  The analyst's goal is to estimate how much respondents "
+"value each attribute, i.e., the model parameters."
+msgstr ""
+"Un **experimento de elección discreta** (DCE, por sus siglas en inglés) presenta a los"
+" encuestados una serie de situaciones de elección. Cada una ofrece dos o más "
+"alternativas, descritas por los niveles de sus atributos (p. ej., costo, tiempo de "
+"viaje o comodidad). El objetivo del analista es estimar cuánto valoran los encuestados"
+" cada atributo, es decir, los parámetros del modelo."
+
+#: background.rst
+msgid ""
+"The quality of parameter estimates depends heavily on the design of these choice "
+"situations.  A poor design can produce correlated or unidentifiable parameters; a good"
+" design minimises estimation variance."
+msgstr ""
+"La calidad de las estimaciones depende en gran medida del diseño de esas situaciones "
+"de elección. Un mal diseño puede producir parámetros correlacionados o imposibles de "
+"identificar. Un buen diseño minimiza la varianza de las estimaciones."
+
+#: background.rst
+msgid ""
+"An **efficient design** is one that minimises a measure of that variance, called the "
+"*error* of the design.  To calculate it before collecting data, a value has to be "
+"assumed for each parameter: its **prior**."
+msgstr ""
+"Un **diseño eficiente** es el que minimiza una medida de esa varianza, llamada *error*"
+" del diseño. Para calcularla antes de recolectar datos, hay que suponer un valor para "
+"cada parámetro: su **prior**."
+
+#: background.rst
+msgid "D-error and optimality criteria"
+msgstr "D-error y criterios de optimalidad"
+
+#: background.rst
+msgid ""
+"The error is a single number derived from the **Fisher information matrix** "
+":math:`I(\\beta)`."
+msgstr ""
+"El error es un solo número, que se obtiene de la **matriz de información de Fisher** "
+":math:`I(\\beta)`."
+
+#: background.rst
+msgid ""
+"For the multinomial logit (MNL) model, the information matrix entry for parameters "
+":math:`k` and :math:`l` is:"
+msgstr ""
+"En el modelo logit multinomial (MNL), el elemento de la matriz de información para los"
+" parámetros :math:`k` y :math:`l` es:"
+
+#: background.rst
+msgid ""
+"I_{kl} = \\sum_n \\left[\n"
+"    \\sum_j P_{nj}\\, x_{njk}\\, x_{njl}\n"
+"    - \\left(\\sum_j P_{nj}\\, x_{njk}\\right)\n"
+"      \\left(\\sum_j P_{nj}\\, x_{njl}\\right)\n"
+"\\right]"
+msgstr ""
+"I_{kl} = \\sum_n \\left[\n"
+"    \\sum_j P_{nj}\\, x_{njk}\\, x_{njl}\n"
+"    - \\left(\\sum_j P_{nj}\\, x_{njk}\\right)\n"
+"      \\left(\\sum_j P_{nj}\\, x_{njl}\\right)\n"
+"\\right]"
+
+#: background.rst
+msgid ""
+"where :math:`P_{nj}` is the MNL choice probability for alternative *j* in choice "
+"situation *n*, and :math:`x_{njk} = \\partial V_j / \\partial \\beta_k`."
+msgstr ""
+"donde :math:`P_{nj}` es la probabilidad MNL de elegir la alternativa *j* en la "
+"situación de elección *n*, y :math:`x_{njk} = \\partial V_j / \\partial \\beta_k`."
+
+#: background.rst
+msgid "Four optimality criteria are supported:"
+msgstr "Hay cuatro criterios de optimalidad:"
+
+#: background.rst
+msgid "Criterion"
+msgstr "Criterio"
+
+#: background.rst
+msgid "Definition"
+msgstr "Definición"
+
+#: background.rst
+msgid "D-error"
+msgstr "D-error"
+
+#: background.rst
+msgid ""
+":math:`\\det(\\Omega)^{1/K}`. Minimises the generalised variance of all *K* non-ASC "
+"parameter estimates."
+msgstr ""
+":math:`\\det(\\Omega)^{1/K}`. Minimiza la varianza generalizada de las estimaciones de"
+" los *K* parámetros que no son ASC."
+
+#: background.rst
+msgid "A-error"
+msgstr "A-error"
+
+#: background.rst
+msgid ""
+":math:`\\operatorname{trace}(\\Omega) / K`. Minimises the average parameter variance."
+msgstr ""
+":math:`\\operatorname{trace}(\\Omega) / K`. Minimiza la varianza promedio de los "
+"parámetros."
+
+#: background.rst
+msgid "C-error"
+msgstr "C-error"
+
+#: background.rst
+msgid ""
+"Sum of the variances of the willingness to pay (WTP), computed via the delta method."
+msgstr ""
+"Suma de las varianzas de la disposición a pagar, calculadas con el método delta."
+
+#: background.rst
+msgid "S-error"
+msgstr "S-error"
+
+#: background.rst
+msgid ""
+":math:`\\max_k\\, (1.96 / \\beta_k)^2\\, \\Omega_{kk}`. Minimises the sample size "
+"needed for all parameters to be significant."
+msgstr ""
+":math:`\\max_k\\, (1.96 / \\beta_k)^2\\, \\Omega_{kk}`. Minimiza el tamaño de muestra "
+"necesario para que todos los parámetros sean significativos."
+
+#: background.rst
+msgid ""
+"where :math:`\\Omega` is the covariance matrix of the *K* parameters that are not "
+"alternative-specific constants (ASCs).  It is obtained by inverting the information "
+"matrix of **all** the parameters and then dropping the rows and columns of the ASCs: "
+"they are not part of the criteria, but the fact that they have to be estimated is "
+"taken into account."
+msgstr ""
+"donde :math:`\\Omega` es la matriz de covarianza de los *K* parámetros que no son "
+"constantes específicas de alternativa (ASC). Se obtiene invirtiendo la matriz de "
+"información de **todos** los parámetros y quitando después las filas y columnas de las"
+" ASC: no forman parte de los criterios, pero se considera que hay que estimarlas."
+
+#: background.rst
+msgid ""
+"A lower value is always better.  The errors have no upper bound and depend on the "
+"units of the attributes, so they only allow comparing designs with the same utility "
+"functions, levels and priors.  The error is infinite when the information matrix is "
+"singular, i.e., the model cannot be estimated with that design."
+msgstr ""
+"Un valor menor siempre es mejor. Los errores no tienen un máximo y dependen de las "
+"unidades de los atributos, así que solo permiten comparar diseños con las mismas "
+"funciones de utilidad, niveles y priors. El error es infinito cuando la matriz de "
+"información es singular, es decir, cuando el modelo no se puede estimar con ese "
+"diseño."
+
+#: background.rst
+msgid "Sample size (S-efficient) designs"
+msgstr "Diseños según el tamaño de muestra (S-eficientes)"
+
+#: background.rst
+msgid ""
+"The S-error is the number of times the complete design has to be answered for every "
+"parameter to be significant at the 5 % level, if the priors are the true values.  It "
+"is set by the most demanding parameter.  ASCs and parameters with a prior of 0 are "
+"ignored."
+msgstr ""
+"El S-error es la cantidad de veces que se debe responder el diseño completo para que "
+"todos los parámetros sean significativos al 5 %, si los priors son los valores "
+"verdaderos. Lo determina el parámetro más exigente. Las ASC y los parámetros con prior"
+" 0 no se consideran."
+
+#: background.rst
+msgid ""
+"If every respondent answers all the choice situations, the S-error, rounded up, is a "
+"number of respondents.  If the design has blocks and each respondent answers one of "
+"them, multiply it by the number of blocks."
+msgstr ""
+"Si cada encuestado responde todas las situaciones de elección, el S-error, redondeado "
+"hacia arriba, es un número de encuestados. Si el diseño tiene bloques y cada "
+"encuestado responde uno, hay que multiplicarlo por la cantidad de bloques."
+
+#: background.rst
+msgid ""
+"The result is a theoretical minimum that relies on the priors.  With exactly that "
+"sample, the expected t-ratio of the most demanding parameter is 1.96, so it is "
+"significant in only about half of the samples.  Real studies need a larger one."
+msgstr ""
+"El resultado es un mínimo teórico que depende de los priors. Con esa muestra exacta, "
+"la razón t esperada del parámetro más exigente es 1,96, así que resulta significativo "
+"solo cerca de la mitad de las veces. Los estudios reales necesitan una muestra mayor."
+
+#: background.rst
+msgid "Bayesian (Db-efficient) designs"
+msgstr "Diseños bayesianos (Db-eficientes)"
+
+#: background.rst
+msgid ""
+"When the priors are uncertain, each one can be described by a normal distribution, "
+"with a mean and a standard deviation, instead of a single value.  The Db-error is the "
+"expected D-error, averaged over random draws from those distributions."
+msgstr ""
+"Cuando los priors son inciertos, cada uno se puede describir con una distribución "
+"normal, con una media y una desviación estándar, en lugar de un solo valor. El Db-"
+"error es el D-error esperado, promediado sobre valores al azar (*draws*) de esas "
+"distribuciones."
+
+#: background.rst
+msgid "Where to go next"
+msgstr "Cómo seguir"
+
+#: background.rst
+msgid "To make a design in the browser, see :doc:`webapp/first_design`."
+msgstr "Para hacer un diseño en el navegador, consulta :doc:`webapp/first_design`."
+
+#: background.rst
+msgid "To make a design in Python, see :doc:`getting_started`."
+msgstr "Para hacerlo en Python, consulta :doc:`getting_started`."

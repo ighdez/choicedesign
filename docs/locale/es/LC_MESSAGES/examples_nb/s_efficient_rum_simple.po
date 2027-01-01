@@ -1,0 +1,196 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid "Example of an S-efficient RUM design with ChoiceDesign"
+msgstr "Ejemplo de un diseño S-eficiente para un modelo RUM con ChoiceDesign"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid ""
+"This notebook illustrates how to use **ChoiceDesign** to generate a simple S-efficient"
+" experimental design for a Random Utility Maximisation (RUM) model. The S-criterion "
+"minimises the **S-error**, which is the sample size needed for all parameters to be "
+"statistically significant:"
+msgstr ""
+"Este notebook muestra cómo usar **ChoiceDesign** para generar un diseño experimental "
+"S-eficiente simple para un modelo de maximización de la utilidad aleatoria (RUM). El "
+"criterio S minimiza el **S-error**, que es el tamaño de muestra necesario para que "
+"todos los parámetros sean estadísticamente significativos:"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid ""
+"S\\text{-error} = \\max_k \\left(\\frac{1.96}{\\beta_k}\\right)^2 \\left(I^{-1}\\right)_{kk}\n"
+"\n"
+msgstr ""
+"S\\text{-error} = \\max_k \\left(\\frac{1.96}{\\beta_k}\\right)^2 \\left(I^{-1}\\right)_{kk}\n"
+"\n"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid ""
+"where :math:`\\beta_k` is the prior of parameter :math:`k` and :math:`(I^{-1})_{kk}` "
+"is its variance when the design is answered once. The S-error is the number of times "
+"the complete design has to be answered for every parameter to be significant at the 5%"
+" level, if the priors are the true values."
+msgstr ""
+"donde :math:`\\beta_k` es el prior del parámetro :math:`k` y :math:`(I^{-1})_{kk}` es "
+"su varianza cuando el diseño se responde una vez. El S-error es la cantidad de veces "
+"que se debe responder el diseño completo para que todos los parámetros sean "
+"significativos al 5 %, si los priors son los valores verdaderos."
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid "Step 1: Load modules, define design parameters and set attributes"
+msgstr "Paso 1: Cargar los módulos y definir los atributos"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid ""
+"The following lines define 2 alternatives, named ``alt1`` and ``alt2``, and 4 "
+"attributes named from :math:`A` to :math:`D`:"
+msgstr ""
+"Las siguientes líneas definen 2 alternativas, llamadas ``alt1`` y ``alt2``, y 4 "
+"atributos, de :math:`A` a :math:`D`:"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid "Step 2: Construct efficient design object and generate initial design matrix"
+msgstr "Paso 2: Construir el objeto de diseño y generar la matriz inicial"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid ""
+"The design object is constructed with ``EffDesign``, passing the list of attributes "
+"and the number of choice situations:"
+msgstr ""
+"El objeto de diseño se construye con ``EffDesign``, a partir de la lista de atributos "
+"y el número de situaciones de elección:"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid "Step 3: Set the utility functions"
+msgstr "Paso 3: Definir las funciones de utilidad"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid ""
+"The S-error depends strongly on the priors: the closer a prior is to 0, the larger the"
+" sample needed. ASCs and parameters with a prior of 0 are ignored."
+msgstr ""
+"El S-error depende mucho de los priors: mientras más cerca de 0 está un prior, mayor "
+"es la muestra necesaria. Las ASC y los parámetros con prior 0 no se consideran."
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid "Step 4: Optimise the design using the S-error criterion"
+msgstr "Paso 4: Optimizar el diseño con el S-error"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid ""
+"Setting ``criterion='s'`` yields an S-efficient design. All other arguments remain the"
+" same as in the D-efficient case:"
+msgstr ""
+"Con ``criterion='s'`` se obtiene un diseño S-eficiente. Los demás argumentos son los "
+"mismos que en el caso D-eficiente:"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid "Step 5: Interpret the sample size"
+msgstr "Paso 5: Interpretar el tamaño de muestra"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid ""
+"The method ``sample_sizes()`` gives the value of each parameter. The largest one is "
+"the S-error:"
+msgstr ""
+"El método ``sample_sizes()`` entrega el valor de cada parámetro. El mayor es el "
+"S-error:"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid ""
+"If every respondent answers the 18 choice situations, the S-error, rounded up, is the "
+"minimum number of respondents. If the design is divided in 3 blocks and each "
+"respondent answers one of them, 3 times as many respondents are needed:"
+msgstr ""
+"Si cada encuestado responde las 18 situaciones de elección, el S-error, redondeado "
+"hacia arriba, es el número mínimo de encuestados. Si el diseño se divide en 3 bloques "
+"y cada encuestado responde uno, se necesita el triple de encuestados:"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid ""
+"This is a theoretical minimum that relies on the priors. With exactly that sample, the"
+" expected t-ratio of the most demanding parameter is 1.96, so it is significant in "
+"only about half of the samples. Real studies need a larger one."
+msgstr ""
+"Este es un mínimo teórico que depende de los priors. Con esa muestra exacta, la razón "
+"t esperada del parámetro más exigente es 1,96, así que resulta significativo solo "
+"cerca de la mitad de las veces. Los estudios reales necesitan una muestra mayor."
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid "Step 6: Compare with a D-efficient design"
+msgstr "Paso 6: Comparar con un diseño D-eficiente"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid ""
+"``sample_sizes()`` works with designs obtained with any criterion. The following lines"
+" optimise the same initial design with the D-error. The S-efficient design needs a "
+"smaller sample for the most demanding parameter, at the cost of a larger D-error:"
+msgstr ""
+"``sample_sizes()`` funciona con diseños obtenidos con cualquier criterio. Las "
+"siguientes líneas optimizan el mismo diseño inicial con el D-error. El diseño "
+"S-eficiente necesita una muestra menor para el parámetro más exigente, a cambio de un "
+"D-error mayor:"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid "Blocking the design"
+msgstr "Crear bloques"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid ""
+"The optimal design can be blocked using the method ``gen_blocks()``. The following "
+"line creates 3 blocks:"
+msgstr ""
+"El diseño óptimo se puede dividir en bloques con el método ``gen_blocks()``. La "
+"siguiente línea crea 3 bloques:"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid "Export the design"
+msgstr "Exportar el diseño"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid "Export the S-efficient design to Excel."
+msgstr "Exporta el diseño S-eficiente a Excel."
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid "Save the optimisation summary"
+msgstr "Guardar el resumen de la optimización"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid ""
+"After calling ``optimise()``, the method ``export_output()`` writes a plain-text "
+"summary of the optimisation run — design configuration, stopping criteria, criterion "
+"values, utility balance, elapsed time, and iteration count — to a file."
+msgstr ""
+"Después de llamar a ``optimise()``, el método ``export_output()`` escribe en un "
+"archivo de texto un resumen de la optimización: configuración del diseño, criterios de"
+" término, valores del criterio, balance de utilidad, tiempo transcurrido y número de "
+"iteraciones."
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid "References"
+msgstr "Referencias"
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid ""
+"[1] Scarpa, R., & Rose, J. M. (2008). Design efficiency for non-market valuation with "
+"choice modelling: how to measure it, what to report and why. *Australian Journal of "
+"Agricultural and Resource Economics*, 52(3), 253-282."
+msgstr ""
+"[1] Scarpa, R., & Rose, J. M. (2008). Design efficiency for non-market valuation with "
+"choice modelling: how to measure it, what to report and why. *Australian Journal of "
+"Agricultural and Resource Economics*, 52(3), 253-282."
+
+#: examples_nb/s_efficient_rum_simple.ipynb
+msgid ""
+"[2] Rose, J. M., & Bliemer, M. C. J. (2013). Sample size requirements for stated "
+"choice experiments. *Transportation*, 40(5), 1021-1041."
+msgstr ""
+"[2] Rose, J. M., & Bliemer, M. C. J. (2013). Sample size requirements for stated "
+"choice experiments. *Transportation*, 40(5), 1021-1041."

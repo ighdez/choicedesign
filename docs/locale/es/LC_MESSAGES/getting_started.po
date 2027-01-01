@@ -1,0 +1,366 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: getting_started.rst
+msgid "Getting Started"
+msgstr "Primeros pasos"
+
+#: getting_started.rst
+msgid "Installation"
+msgstr "Instalación"
+
+#: getting_started.rst
+msgid "Install ChoiceDesign from PyPI using pip::"
+msgstr "Instala ChoiceDesign desde PyPI con pip::"
+
+#: getting_started.rst
+msgid "Or, to install from source with Poetry::"
+msgstr "O instálalo desde el código fuente con Poetry::"
+
+#: getting_started.rst
+msgid "Basic workflow"
+msgstr "Flujo de trabajo básico"
+
+#: getting_started.rst
+msgid "A ChoiceDesign session has five steps, and three optional ones."
+msgstr "Una sesión de ChoiceDesign tiene cinco pasos obligatorios y tres opcionales."
+
+#: getting_started.rst
+msgid "**1. Define attributes**"
+msgstr "**1. Definir los atributos**"
+
+#: getting_started.rst
+msgid ""
+":class:`~choicedesign.expressions.Attribute` objects represent the columns of the "
+"design matrix.  Each attribute has a name and a list of discrete levels::"
+msgstr ""
+"Los objetos :class:`~choicedesign.expressions.Attribute` representan las columnas de "
+"la matriz de diseño. Cada atributo tiene un nombre y una lista de niveles discretos::"
+
+#: getting_started.rst
+msgid "**2. Define parameters**"
+msgstr "**2. Definir los parámetros**"
+
+#: getting_started.rst
+msgid ""
+":class:`~choicedesign.expressions.Parameter` objects carry a prior value used to "
+"evaluate the D-error.  For models with alternative-specific constants use "
+":class:`~choicedesign.expressions.ASC` — the D-error measures the precision of the "
+"other parameters, taking into account that the constants are also estimated::"
+msgstr ""
+"Los objetos :class:`~choicedesign.expressions.Parameter` tienen un prior, que se usa "
+"para calcular el D-error. En modelos con constantes específicas de alternativa, usa "
+":class:`~choicedesign.expressions.ASC`: el D-error mide la precisión de los demás "
+"parámetros, pero considera que las constantes también se estiman::"
+
+#: getting_started.rst
+msgid "**3. Write utility functions**"
+msgstr "**3. Escribir las funciones de utilidad**"
+
+#: getting_started.rst
+msgid ""
+"Utility functions are built by composing expressions with ordinary Python arithmetic."
+"  The result is passed to :meth:`~choicedesign.design.EffDesign.optimise` as a "
+"dictionary keyed by alternative index::"
+msgstr ""
+"Las funciones de utilidad se construyen combinando expresiones con la aritmética "
+"habitual de Python. El resultado se entrega a "
+":meth:`~choicedesign.design.EffDesign.optimise` como un diccionario, con el número de "
+"cada alternativa como clave::"
+
+#: getting_started.rst
+msgid ""
+"They can also be written as text and read with "
+":func:`~choicedesign.parsing.parse_utility`; see :ref:`utility-text`."
+msgstr ""
+"También se pueden escribir como texto y leer con "
+":func:`~choicedesign.parsing.parse_utility` (ver :ref:`utility-text`)."
+
+#: getting_started.rst
+msgid "**4. Create the design object and generate an initial design**"
+msgstr "**4. Crear el objeto de diseño y generar un diseño inicial**"
+
+#: getting_started.rst
+msgid ""
+":class:`~choicedesign.design.EffDesign` holds the design configuration. "
+":meth:`~choicedesign.design.EffDesign.gen_initdesign` generates a random balanced "
+"starting point.  Optionally pass conditions that every row must satisfy (see "
+":doc:`concepts` for the condition syntax)::"
+msgstr ""
+":class:`~choicedesign.design.EffDesign` contiene la configuración del diseño. "
+":meth:`~choicedesign.design.EffDesign.gen_initdesign` genera al azar un punto de "
+"partida balanceado. Opcionalmente, recibe condiciones que todas las filas deben "
+"cumplir (la sintaxis está en :doc:`concepts`)::"
+
+#: getting_started.rst
+msgid "**5. Optimise**"
+msgstr "**5. Optimizar**"
+
+#: getting_started.rst
+msgid ""
+"At least one stopping criterion is required.  The algorithm keeps the best design seen"
+" so far and prints live progress when ``verbose=True``::"
+msgstr ""
+"Se necesita al menos un criterio de término. El algoritmo conserva el mejor diseño "
+"encontrado y muestra el avance si ``verbose=True``::"
+
+#: getting_started.rst
+msgid "The return values are:"
+msgstr "La función devuelve estos valores:"
+
+#: getting_started.rst
+msgid "Value"
+msgstr "Valor"
+
+#: getting_started.rst getting_started.rst
+msgid "Description"
+msgstr "Descripción"
+
+#: getting_started.rst
+msgid "``optimal_design``"
+msgstr "``optimal_design``"
+
+#: getting_started.rst
+msgid ":class:`pandas.DataFrame` with a ``CS`` column and one column per attribute."
+msgstr ":class:`pandas.DataFrame` con una columna ``CS`` y una columna por atributo."
+
+#: getting_started.rst
+msgid "``init_derr``"
+msgstr "``init_derr``"
+
+#: getting_started.rst
+msgid "Criterion value of the initial (random) design."
+msgstr "Valor del criterio en el diseño inicial (al azar)."
+
+#: getting_started.rst
+msgid "``final_derr``"
+msgstr "``final_derr``"
+
+#: getting_started.rst
+msgid "Criterion value of the optimised design."
+msgstr "Valor del criterio en el diseño optimizado."
+
+#: getting_started.rst
+msgid "``n_iter``"
+msgstr "``n_iter``"
+
+#: getting_started.rst
+msgid "Total number of algorithm iterations."
+msgstr "Número total de iteraciones del algoritmo."
+
+#: getting_started.rst
+msgid "``util_balance``"
+msgstr "``util_balance``"
+
+#: getting_started.rst
+msgid "Utility balance ratio (100 % = equal expected shares across alternatives)."
+msgstr ""
+"Balance de utilidad (100 % = todas las alternativas tienen la misma probabilidad "
+"esperada)."
+
+#: getting_started.rst
+msgid "**6. Optional: blocking**"
+msgstr "**6. Opcional: crear bloques**"
+
+#: getting_started.rst
+msgid ""
+":meth:`~choicedesign.design.EffDesign.gen_blocks` partitions the choice situations "
+"into blocks while minimising the correlation between the block column and all "
+"attributes::"
+msgstr ""
+":meth:`~choicedesign.design.EffDesign.gen_blocks` reparte las situaciones de elección "
+"en bloques, minimizando la correlación entre la columna de bloques y todos los "
+"atributos::"
+
+#: getting_started.rst
+msgid "**7. Optional: export to Excel**"
+msgstr "**7. Opcional: exportar a Excel**"
+
+#: getting_started.rst
+msgid ""
+":meth:`~choicedesign.design.EffDesign.export_design` writes the design to an Excel "
+"file in the format seen by survey respondents — one row per attribute, one column per "
+"alternative, one choice situation block per sheet."
+msgstr ""
+":meth:`~choicedesign.design.EffDesign.export_design` escribe el diseño en un archivo "
+"de Excel, con el formato que ven los encuestados: una fila por atributo, una columna "
+"por alternativa y una hoja por bloque."
+
+#: getting_started.rst
+msgid ""
+"Pass an ``attr_names`` dictionary that maps each internal column name to the display "
+"label that should appear in the table.  Columns sharing the same label are placed in "
+"the same row (one cell per alternative).  If the design was blocked with "
+":meth:`~choicedesign.design.EffDesign.gen_blocks`, one sheet per block is created "
+"automatically::"
+msgstr ""
+"Entrega un diccionario ``attr_names`` con el nombre de cada columna y el texto que "
+"debe aparecer en la tabla. Las columnas con el mismo texto quedan en la misma fila "
+"(una celda por alternativa). Si el diseño tiene bloques creados con "
+":meth:`~choicedesign.design.EffDesign.gen_blocks`, se crea una hoja por bloque::"
+
+#: getting_started.rst
+msgid ""
+"Each value is placed in the alternatives whose utility function uses that column, so "
+"attributes that exist only in some alternatives leave an empty cell in the others.  "
+"The utility functions are those of the last call to "
+":meth:`~choicedesign.design.EffDesign.optimise`.  To export a design that was not "
+"optimised in the same session, pass them with the ``V`` argument::"
+msgstr ""
+"Cada valor se escribe en las alternativas cuya función de utilidad usa esa columna, "
+"así que los atributos que existen solo en algunas alternativas dejan una celda vacía "
+"en las demás. Las funciones de utilidad son las de la última llamada a "
+":meth:`~choicedesign.design.EffDesign.optimise`. Para exportar un diseño que no se "
+"optimizó en la misma sesión, entrégalas con el argumento ``V``::"
+
+#: getting_started.rst
+msgid "**8. Optional: save the optimisation summary**"
+msgstr "**8. Opcional: guardar el resumen de la optimización**"
+
+#: getting_started.rst
+msgid ""
+"After calling :meth:`~choicedesign.design.EffDesign.optimise`, "
+":meth:`~choicedesign.design.EffDesign.export_output` writes a plain-text summary of "
+"the run to a file.  The summary includes the design configuration, stopping criteria "
+"used, initial and final criterion values, percentage improvement, utility balance "
+"ratio, iteration count, and elapsed time::"
+msgstr ""
+"Después de llamar a :meth:`~choicedesign.design.EffDesign.optimise`, "
+":meth:`~choicedesign.design.EffDesign.export_output` escribe un resumen en un archivo "
+"de texto. Incluye la configuración del diseño, los criterios de término, los valores "
+"inicial y final del criterio, el porcentaje de mejora, el balance de utilidad, el "
+"número de iteraciones y el tiempo transcurrido::"
+
+#: getting_started.rst
+msgid ""
+"The method can be called any time after ``optimise()`` has been run.  Calling it "
+"before raises a ``RuntimeError``."
+msgstr ""
+"Este método se puede llamar en cualquier momento después de ``optimise()``. Si se "
+"llama antes, produce un ``RuntimeError``."
+
+#: getting_started.rst
+msgid "Utility functions as text"
+msgstr "Funciones de utilidad como texto"
+
+#: getting_started.rst
+msgid ""
+":func:`~choicedesign.parsing.parse_utility` reads a utility function from a string, "
+"for example from a file or a form.  It gives the same result as writing the function "
+"in Python.  Attributes and parameters are referred to by their ``name``::"
+msgstr ""
+":func:`~choicedesign.parsing.parse_utility` lee una función de utilidad escrita como "
+"texto, por ejemplo en un archivo o un formulario. El resultado es el mismo que al "
+"escribirla en Python. Los atributos y parámetros se identifican por su ``name``::"
+
+#: getting_started.rst
+msgid ""
+"The text can contain numbers, names, ``+``, ``-``, ``*``, ``/``, ``**``, parentheses, "
+"comparisons such as ``(alt1_A == 2)`` for dummy coding, and the functions ``exp()`` "
+"and ``log()``.  It is never executed: any other element raises a ``ValueError`` that "
+"explains the problem.  See :doc:`examples_nb/d_efficient_rum_text` for a complete "
+"example."
+msgstr ""
+"El texto puede contener números, nombres, ``+``, ``-``, ``*``, ``/``, ``**``, "
+"paréntesis, comparaciones como ``(alt1_A == 2)`` para codificar dummies, y las "
+"funciones ``exp()`` y ``log()``. Nunca se ejecuta: cualquier otro elemento produce un "
+"``ValueError`` que explica el problema. Hay un ejemplo completo en "
+":doc:`examples_nb/d_efficient_rum_text`."
+
+#: getting_started.rst
+msgid "Following the progress"
+msgstr "Seguir el avance"
+
+#: getting_started.rst
+msgid ""
+"Pass a function as the ``callback`` argument of "
+":meth:`~choicedesign.design.EffDesign.optimise` to follow the optimisation while it "
+"runs and to receive every improved design.  It works with the three algorithms and "
+"does not change the result::"
+msgstr ""
+"Entrega una función en el argumento ``callback`` de "
+":meth:`~choicedesign.design.EffDesign.optimise` para seguir la optimización mientras "
+"corre y recibir cada diseño mejorado. Funciona con los tres algoritmos y no cambia el "
+"resultado::"
+
+#: getting_started.rst
+msgid "The function receives a dictionary with these keys:"
+msgstr "La función recibe un diccionario con estas claves:"
+
+#: getting_started.rst
+msgid "Key"
+msgstr "Clave"
+
+#: getting_started.rst
+msgid "``'event'``"
+msgstr "``'event'``"
+
+#: getting_started.rst
+msgid ""
+"``'start'`` (initial design), ``'improvement'`` (a better design was found) or "
+"``'progress'`` (about once per second, when there is nothing else to report)."
+msgstr ""
+"``'start'`` (diseño inicial), ``'improvement'`` (se encontró un diseño mejor) o "
+"``'progress'`` (cerca de una vez por segundo, cuando no hay nada más que informar)."
+
+#: getting_started.rst
+msgid "``'iteration'``"
+msgstr "``'iteration'``"
+
+#: getting_started.rst
+msgid "Current iteration."
+msgstr "Iteración actual."
+
+#: getting_started.rst
+msgid "``'elapsed'``"
+msgstr "``'elapsed'``"
+
+#: getting_started.rst
+msgid "Seconds since the algorithm started."
+msgstr "Segundos desde que comenzó el algoritmo."
+
+#: getting_started.rst
+msgid "``'perf'``"
+msgstr "``'perf'``"
+
+#: getting_started.rst
+msgid "Criterion value of the best design so far."
+msgstr "Valor del criterio en el mejor diseño hasta ese momento."
+
+#: getting_started.rst
+msgid "``'design'``"
+msgstr "``'design'``"
+
+#: getting_started.rst
+msgid ""
+"A copy of the best design, without the ``CS`` column, or ``None`` in ``'progress'`` "
+"events."
+msgstr ""
+"Una copia del mejor diseño, sin la columna ``CS``, o ``None`` en los eventos "
+"``'progress'``."
+
+#: getting_started.rst
+msgid ""
+"An exception raised inside the function stops the optimisation and is passed on to the"
+" caller.  See :doc:`examples_nb/d_efficient_rum_callback` for a complete example."
+msgstr ""
+"Un error dentro de la función detiene la optimización y se transmite a quien la llamó."
+" Hay un ejemplo completo en :doc:`examples_nb/d_efficient_rum_callback`."
+
+#: getting_started.rst
+msgid "Evaluating an existing design"
+msgstr "Evaluar un diseño existente"
+
+#: getting_started.rst
+msgid ""
+":meth:`~choicedesign.design.EffDesign.evaluate` computes the criterion value and "
+"utility balance for any design stored in a DataFrame::"
+msgstr ""
+":meth:`~choicedesign.design.EffDesign.evaluate` calcula el valor del criterio y el "
+"balance de utilidad de cualquier diseño guardado en un DataFrame::"

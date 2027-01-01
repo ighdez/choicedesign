@@ -1,0 +1,489 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: webapp/steps.rst
+msgid "The six steps"
+msgstr "Los seis pasos"
+
+#: webapp/steps.rst
+msgid ""
+"The application divides the work into six steps, which you can visit in any order. The"
+" model is checked as you type, and each problem appears next to the field that has to "
+"be corrected. Some messages are only warnings and do not prevent you from optimising."
+msgstr ""
+"La aplicación divide el trabajo en seis pasos. Puedes recorrerlos en cualquier orden. "
+"El modelo se revisa mientras escribes, y cada problema aparece junto al campo que hay "
+"que corregir. Algunos mensajes son solo advertencias y no impiden optimizar."
+
+#: webapp/steps.rst
+msgid ""
+"Always write numbers with a **decimal point** (``0.5``), because the comma separates "
+"the levels."
+msgstr ""
+"Los números se escriben siempre con **punto decimal** (``0.5``), porque la coma separa"
+" los niveles."
+
+#: webapp/steps.rst
+msgid "1. Attributes"
+msgstr "1. Atributos"
+
+#: webapp/steps.rst
+msgid ""
+"Each row is one column of the design. An attribute that appears in two alternatives "
+"needs two rows, for example ``alt1_cost`` and ``alt2_cost``."
+msgstr ""
+"Cada fila es una columna del diseño. Un atributo que aparece en dos alternativas "
+"necesita dos filas, por ejemplo ``alt1_costo`` y ``alt2_costo``."
+
+#: webapp/steps.rst
+msgid "Field"
+msgstr "Campo"
+
+#: webapp/steps.rst
+msgid "What to write"
+msgstr "Qué escribir"
+
+#: webapp/steps.rst
+msgid "Name"
+msgstr "Nombre"
+
+#: webapp/steps.rst
+msgid ""
+"The name you will use in the utilities. Only letters, numbers and ``_``, without "
+"spaces, and not starting with a number."
+msgstr ""
+"El nombre que usarás en las utilidades. Solo letras, números y ``_``, sin espacios, y "
+"sin comenzar con un número."
+
+#: webapp/steps.rst
+msgid "Visible name"
+msgstr "Nombre visible"
+
+#: webapp/steps.rst
+msgid ""
+"The name the respondent will see, for example ``Cost``. Use the same one in all the "
+"alternatives, so that the attribute takes a single row in the choice sets."
+msgstr ""
+"El nombre que verá el encuestado, por ejemplo ``Costo``. Usa el mismo en todas las "
+"alternativas para que el atributo ocupe una sola fila en los choice sets."
+
+#: webapp/steps.rst
+msgid "Levels"
+msgstr "Niveles"
+
+#: webapp/steps.rst
+msgid "Numbers separated by commas, for example ``0, 3, 5``."
+msgstr "Números separados por comas, por ejemplo ``0, 3, 5``."
+
+#: webapp/steps.rst
+msgid "Labels"
+msgstr "Etiquetas"
+
+#: webapp/steps.rst
+msgid ""
+"The text of each level, in the same order. They are useful for qualitative attributes:"
+" levels ``1, 2, 3`` and labels ``Bus, Metro, Bicycle``."
+msgstr ""
+"El texto de cada nivel, en el mismo orden. Sirve para atributos cualitativos: niveles "
+"``1, 2, 3`` y etiquetas ``Bus, Metro, Bicicleta``."
+
+#: webapp/steps.rst
+msgid "2. Parameters"
+msgstr "2. Parámetros"
+
+#: webapp/steps.rst
+msgid ""
+"Parameters are the values you will estimate with the survey data. To build an "
+"efficient design, a value has to be assumed for each of them beforehand, called the "
+"**prior**. Priors usually come from a pilot or from previous studies."
+msgstr ""
+"Los parámetros son los valores que estimarás con los datos de la encuesta. Para "
+"construir un diseño eficiente hay que suponer de antemano un valor para cada uno, "
+"llamado **prior**. Los priors suelen venir de un piloto o de estudios anteriores."
+
+#: webapp/steps.rst
+msgid ""
+"The prior depends on the unit of the attribute. If ``b_cost`` is -0.1 with the cost in"
+" dollars, it is -0.001 with the cost in cents."
+msgstr ""
+"El prior depende de la unidad del atributo. Si ``b_costo`` vale -0.1 con el costo en "
+"dólares, vale -0.001 con el costo en centavos."
+
+#: webapp/steps.rst
+msgid ""
+"**Standard deviation:** expresses how uncertain you are about the prior. It is only "
+"used with the Bayesian D-error."
+msgstr ""
+"**Desviación estándar:** expresa cuánta incertidumbre tienes sobre el prior. Solo se "
+"usa con el D-error bayesiano."
+
+#: webapp/steps.rst
+msgid ""
+"**ASC:** tick this box for alternative-specific constants. The criterion does not "
+"measure their precision, but it takes into account that they have to be estimated. At "
+"least one alternative must have no constant."
+msgstr ""
+"**ASC:** marca esta casilla en las constantes específicas de alternativa. El criterio "
+"no mide su precisión, pero considera que hay que estimarlas. Al menos una alternativa "
+"debe quedar sin constante."
+
+#: webapp/steps.rst
+msgid "3. Utilities"
+msgstr "3. Utilidades"
+
+#: webapp/steps.rst
+msgid "Write one line per alternative, starting with ``V1 =``, ``V2 =``, etc.::"
+msgstr "Escribe una línea por alternativa, comenzando con ``V1 =``, ``V2 =``, etc.::"
+
+#: webapp/steps.rst
+msgid ""
+"**Opt-out:** it is one more utility, like ``V3`` above. It can also be ``V3 = 0``."
+msgstr ""
+"**Opción de no elegir:** es una utilidad más, como ``V3`` en el ejemplo. También puede"
+" ser ``V3 = 0``."
+
+#: webapp/steps.rst
+msgid ""
+"**Qualitative attributes:** write one term per level, except for the reference. With "
+"three modes, where 1 is the reference::"
+msgstr ""
+"**Atributos cualitativos:** escribe un término por nivel, salvo el de referencia. Con "
+"tres modos, donde el 1 es la referencia::"
+
+#: webapp/steps.rst
+msgid ""
+"Below the box, **This is how your utilities were understood** shows how each line was "
+"read. You can also name the alternatives."
+msgstr ""
+"Debajo del cuadro, **Así se entendieron tus utilidades** muestra cómo se leyó cada "
+"línea. También puedes dar nombre a las alternativas."
+
+#: webapp/steps.rst
+msgid "4. Conditions"
+msgstr "4. Restricciones"
+
+#: webapp/steps.rst
+msgid ""
+"This step is optional. It excludes combinations that make no sense, with one condition"
+" per line. Every choice situation has to satisfy all of them."
+msgstr ""
+"Este paso es opcional. Sirve para excluir combinaciones que no tienen sentido, con una"
+" restricción por línea. Todas se deben cumplir en cada situación de elección."
+
+#: webapp/steps.rst
+msgid "Condition"
+msgstr "Restricción"
+
+#: webapp/steps.rst
+msgid "Meaning"
+msgstr "Significado"
+
+#: webapp/steps.rst
+msgid "``alt1_cost > alt2_cost``"
+msgstr "``alt1_costo > alt2_costo``"
+
+#: webapp/steps.rst
+msgid "The first alternative always costs more."
+msgstr "La primera alternativa siempre cuesta más."
+
+#: webapp/steps.rst
+msgid "``if alt1_mode == 3 then alt1_cost == 0``"
+msgstr "``if alt1_modo == 3 then alt1_costo == 0``"
+
+#: webapp/steps.rst
+msgid "If the mode is 3 (bicycle), the cost is 0."
+msgstr "Si el modo es 3 (bicicleta), el costo es 0."
+
+#: webapp/steps.rst
+msgid "``alt1_cost > 0 & alt2_cost > 0``"
+msgstr "``alt1_costo > 0 & alt2_costo > 0``"
+
+#: webapp/steps.rst
+msgid "Both comparisons hold at the same time."
+msgstr "Las dos comparaciones se cumplen a la vez."
+
+#: webapp/steps.rst
+msgid ""
+"Use only the ones you need: each condition reduces the available combinations and may "
+"increase the error."
+msgstr ""
+"Usa solo las necesarias: cada restricción reduce las combinaciones disponibles y puede"
+" aumentar el error."
+
+#: webapp/steps.rst
+msgid "5. Design"
+msgstr "5. Diseño"
+
+#: webapp/steps.rst
+msgid ""
+"**Choice situations.** This is the number of rows of the design. A multiple of the "
+"number of levels of each attribute is recommended: with 3 levels, for example, 9, 12 "
+"or 18."
+msgstr ""
+"**Situaciones de elección.** Es el número de filas del diseño. Conviene un múltiplo de"
+" la cantidad de niveles de cada atributo: con 3 niveles, por ejemplo, 9, 12 o 18."
+
+#: webapp/steps.rst
+msgid ""
+"**Blocks.** They divide the choice situations among groups of respondents, so that "
+"each person answers fewer. It must be possible to divide the choice situations into "
+"equal blocks."
+msgstr ""
+"**Bloques.** Reparten las situaciones entre grupos de encuestados, para que cada "
+"persona responda menos. Las situaciones se deben poder dividir en bloques iguales."
+
+#: webapp/steps.rst
+msgid "**Algorithm.**"
+msgstr "**Algoritmo.**"
+
+#: webapp/steps.rst
+msgid "Algorithm"
+msgstr "Algoritmo"
+
+#: webapp/steps.rst
+msgid "When to use it"
+msgstr "Cuándo usarlo"
+
+#: webapp/steps.rst
+msgid "Random swapping"
+msgstr "Intercambio aleatorio"
+
+#: webapp/steps.rst
+msgid "It is a good starting point, and it is fast."
+msgstr "Es un buen punto de partida, y es rápido."
+
+#: webapp/steps.rst
+msgid "Relabelling, swapping and cycling"
+msgstr "Reetiquetado, intercambio y ciclo"
+
+#: webapp/steps.rst
+msgid "It is another fast option, with more varied changes."
+msgstr "Es una alternativa también rápida, con cambios más variados."
+
+#: webapp/steps.rst
+msgid "Fedorov"
+msgstr "Fedorov"
+
+#: webapp/steps.rst
+msgid ""
+"It tries all the combinations of levels in each iteration. It is slower, but it can "
+"reach a lower error in few iterations. It does not try to make the levels appear the "
+"same number of times."
+msgstr ""
+"Prueba todas las combinaciones de niveles en cada iteración. Es más lento, pero puede "
+"llegar a un error menor con pocas iteraciones. No cuida que los niveles se repitan la "
+"misma cantidad de veces."
+
+#: webapp/steps.rst
+msgid ""
+"With the data of the example, 300 iterations of Fedorov give a D-error of 0.0449, "
+"compared with 0.0545 for 5,000 iterations of random swapping. If you choose Fedorov, "
+"reduce the iterations."
+msgstr ""
+"Con los datos del ejemplo, 300 iteraciones de Fedorov dan un D-error de 0,0449, contra"
+" 0,0545 del intercambio aleatorio con 5.000. Si eliges Fedorov, reduce las "
+"iteraciones."
+
+#: webapp/steps.rst
+msgid "**Criterion.** The definitions are in :doc:`../background`."
+msgstr "**Criterio.** Las definiciones están en :doc:`../background`."
+
+#: webapp/steps.rst
+msgid "Criterion"
+msgstr "Criterio"
+
+#: webapp/steps.rst
+msgid "What it seeks"
+msgstr "Qué busca"
+
+#: webapp/steps.rst
+msgid "D-error"
+msgstr "D-error"
+
+#: webapp/steps.rst
+msgid "Joint precision of all the parameters. It is the usual choice."
+msgstr "Precisión conjunta de todos los parámetros. Es la opción habitual."
+
+#: webapp/steps.rst
+msgid "Bayesian D-error"
+msgstr "D-error bayesiano"
+
+#: webapp/steps.rst
+msgid ""
+"The same, but averaged over many possible values of the priors (the *draws*). It is "
+"useful when the priors are uncertain. It needs at least one standard deviation, and it"
+" is slower."
+msgstr ""
+"Lo mismo, pero promediado sobre muchos valores posibles de los priors (los *draws*). "
+"Es útil cuando los priors son inciertos. Necesita al menos una desviación estándar, y "
+"es más lento."
+
+#: webapp/steps.rst
+msgid "A-error"
+msgstr "A-error"
+
+#: webapp/steps.rst
+msgid "The lowest average variance of the parameters."
+msgstr "La menor varianza promedio de los parámetros."
+
+#: webapp/steps.rst
+msgid "C-error"
+msgstr "C-error"
+
+#: webapp/steps.rst
+msgid "Precision of the willingness to pay. The cost parameter has to be indicated."
+msgstr "Precisión de la disposición a pagar. Hay que indicar el parámetro de costo."
+
+#: webapp/steps.rst
+msgid "S-error"
+msgstr "S-error"
+
+#: webapp/steps.rst
+msgid "The smallest sample for all the parameters to be significant."
+msgstr "La menor muestra para que todos los parámetros sean significativos."
+
+#: webapp/steps.rst
+msgid ""
+"**Limits.** The optimisation ends when it reaches the first one: iterations, "
+"iterations without improvement or minutes. Write at least one."
+msgstr ""
+"**Límites.** La optimización termina al alcanzar el primero: iteraciones, iteraciones "
+"sin mejora o minutos. Escribe al menos uno."
+
+#: webapp/steps.rst
+msgid ""
+"**Seed.** It is any number, and it fixes the random choices. The same seed gives the "
+"same design, and another seed gives a different one. Try several seeds and keep the "
+"design with the lowest error."
+msgstr ""
+"**Semilla.** Es un número cualquiera que fija el azar. La misma semilla da el mismo "
+"diseño, y otra da uno distinto. Prueba varias semillas y conserva el diseño con menor "
+"error."
+
+#: webapp/steps.rst
+msgid "6. Result"
+msgstr "6. Resultado"
+
+#: webapp/steps.rst
+msgid ""
+"Press **Optimise**. You can interrupt it with **Stop**: the best design found so far "
+"is kept."
+msgstr ""
+"Presiona **Optimizar**. Puedes interrumpir con **Detener**: se conserva el mejor "
+"diseño encontrado hasta ese momento."
+
+#: webapp/steps.rst
+msgid ""
+"The visible names, the labels, the names of the alternatives and the blocks can be "
+"changed afterwards, without optimising again. If you change anything else, the "
+"application warns you that the result belongs to the previous version."
+msgstr ""
+"Los nombres visibles, las etiquetas, los nombres de las alternativas y los bloques se "
+"pueden cambiar después, sin optimizar de nuevo. Si cambias otra cosa, la aplicación "
+"avisa que el resultado corresponde a la versión anterior."
+
+#: webapp/steps.rst
+msgid "Common problems"
+msgstr "Problemas comunes"
+
+#: webapp/steps.rst
+msgid "Message"
+msgstr "Mensaje"
+
+#: webapp/steps.rst
+msgid "Solution"
+msgstr "Solución"
+
+#: webapp/steps.rst
+msgid "*A level is repeated. If you wrote decimals, use a point.*"
+msgstr "*Hay un nivel repetido. Si escribiste decimales, usa punto.*"
+
+#: webapp/steps.rst
+msgid ""
+"With decimal commas, ``1,5, 2,5`` is read as the levels 1, 5, 2 and 5. Write ``1.5, "
+"2.5``."
+msgstr ""
+"Con coma decimal, ``1,5, 2,5`` se lee como los niveles 1, 5, 2 y 5. Escribe ``1.5, "
+"2.5``."
+
+#: webapp/steps.rst
+msgid "*V2 is on the same line as V1.*"
+msgstr "*V2 está en la misma línea que V1.*"
+
+#: webapp/steps.rst
+msgid "Start each utility on a new line."
+msgstr "Comienza cada utilidad en una línea nueva."
+
+#: webapp/steps.rst
+msgid "*Line 2 does not start with V1 =, V2 =…*"
+msgstr "*La línea 2 no comienza con V1 =, V2 =…*"
+
+#: webapp/steps.rst
+msgid "A utility was split into two lines. Write it on a single one."
+msgstr "Una utilidad quedó cortada en dos líneas. Escríbela completa en una sola."
+
+#: webapp/steps.rst
+msgid "*V1 ends with “;”.*"
+msgstr "*V1 termina con «;».*"
+
+#: webapp/steps.rst
+msgid "Remove the mark. Unlike in other programs, there are no separators here."
+msgstr "Quita el signo. A diferencia de otros programas, aquí no hay separadores."
+
+#: webapp/steps.rst
+msgid "*V1 cannot be read.*"
+msgstr "*No se puede leer V1.*"
+
+#: webapp/steps.rst
+msgid ""
+"It is almost always a misspelt name. The details suggest the correct one (*Did you "
+"mean…?*)."
+msgstr ""
+"Casi siempre es un nombre mal escrito. El detalle, en inglés, sugiere el nombre "
+"correcto (*Did you mean…?*)."
+
+#: webapp/steps.rst
+msgid "*The condition on line 1 cannot be read.*"
+msgstr "*No se puede leer la restricción de la línea 1.*"
+
+#: webapp/steps.rst
+msgid "Use ``==`` for “equal to”, and ``&`` instead of ``and``."
+msgstr "Usa ``==`` para «igual a», y ``&`` en lugar de ``and``."
+
+#: webapp/steps.rst
+msgid "*These constants cannot be estimated.*"
+msgstr "*Estas constantes no se pueden estimar.*"
+
+#: webapp/steps.rst
+msgid "There is a constant in every alternative. Remove one."
+msgstr "Hay una constante en cada alternativa. Quita una."
+
+#: webapp/steps.rst
+msgid "*This model needs at least 3 choice situations.*"
+msgstr "*Este modelo necesita al menos 3 situaciones de elección.*"
+
+#: webapp/steps.rst
+msgid ""
+"Increase the choice situations. That number is the mathematical minimum, not a "
+"recommended one."
+msgstr ""
+"Aumenta las situaciones. Ese número es el mínimo matemático, no uno recomendable."
+
+#: webapp/steps.rst
+msgid "*The error is still infinite.*"
+msgstr "*El error sigue siendo infinito.*"
+
+#: webapp/steps.rst
+msgid ""
+"The model cannot be estimated with that design. Check whether two parameters have the "
+"same effect or an attribute has a single level. Otherwise, increase the choice "
+"situations."
+msgstr ""
+"El modelo no se puede estimar con ese diseño. Revisa si hay dos parámetros con el "
+"mismo efecto o un atributo con un solo nivel. Si no, aumenta las situaciones."

@@ -1,0 +1,79 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ChoiceDesign\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: examples_nb/d_efficient_rum_callback.ipynb
+msgid "Example of following the progress of an optimisation"
+msgstr "Ejemplo de cómo seguir el avance de una optimización"
+
+#: examples_nb/d_efficient_rum_callback.ipynb
+msgid ""
+"This notebook illustrates how to use the ``callback`` argument of ``optimise()`` in "
+"**ChoiceDesign**. A callback is a function that ``optimise()`` calls while the "
+"algorithm runs. It is useful to record how the design improves, or to stop the "
+"optimisation when it is good enough."
+msgstr ""
+"Este notebook muestra cómo usar el argumento ``callback`` de ``optimise()`` en "
+"**ChoiceDesign**. Un callback es una función que ``optimise()`` llama mientras el "
+"algoritmo corre. Sirve para registrar cómo mejora el diseño, o para detener la "
+"optimización cuando ya es suficientemente bueno."
+
+#: examples_nb/d_efficient_rum_callback.ipynb
+msgid "The design setup is identical to the ``d_efficient_rum_simple`` example."
+msgstr "La configuración del diseño es la misma del ejemplo ``d_efficient_rum_simple``."
+
+#: examples_nb/d_efficient_rum_callback.ipynb
+msgid "Step 1: Define the design and the utility functions"
+msgstr "Paso 1: Definir el diseño y las funciones de utilidad"
+
+#: examples_nb/d_efficient_rum_callback.ipynb
+msgid "Step 2: Record each improvement"
+msgstr "Paso 2: Registrar cada mejora"
+
+#: examples_nb/d_efficient_rum_callback.ipynb
+msgid ""
+"The callback receives a dictionary with the type of event (``'start'``, "
+"``'improvement'`` or ``'progress'``), the current iteration, the elapsed seconds, the "
+"criterion value of the best design so far, and a copy of that design. In "
+"``'progress'`` events, which are sent about once per second, the design is ``None``."
+msgstr ""
+"El callback recibe un diccionario con el tipo de evento (``'start'``, "
+"``'improvement'`` o ``'progress'``), la iteración actual, los segundos transcurridos, "
+"el valor del criterio en el mejor diseño hasta ese momento y una copia de ese diseño. "
+"En los eventos ``'progress'``, que se envían cerca de una vez por segundo, el diseño "
+"es ``None``."
+
+#: examples_nb/d_efficient_rum_callback.ipynb
+msgid ""
+"The following function stores the D-error of the initial design and of each "
+"improvement:"
+msgstr "La siguiente función guarda el D-error del diseño inicial y de cada mejora:"
+
+#: examples_nb/d_efficient_rum_callback.ipynb
+msgid "The last row is the D-error of the design returned by ``optimise()``:"
+msgstr "La última fila es el D-error del diseño que devuelve ``optimise()``:"
+
+#: examples_nb/d_efficient_rum_callback.ipynb
+msgid "Step 3: Stop when the design is good enough"
+msgstr "Paso 3: Detenerse cuando el diseño es suficientemente bueno"
+
+#: examples_nb/d_efficient_rum_callback.ipynb
+msgid ""
+"An exception raised by the callback stops the optimisation. As ``optimise()`` does not"
+" return a design in that case, the callback has to keep the best one:"
+msgstr ""
+"Un error (excepción) dentro del callback detiene la optimización. Como en ese caso "
+"``optimise()`` no devuelve un diseño, el callback debe guardar el mejor:"
+
+#: examples_nb/d_efficient_rum_callback.ipynb
+msgid ""
+"The design received by the callback does not include the ``CS`` column. Add it to use "
+"the design with ``evaluate()``, ``gen_blocks()`` or ``export_design()``:"
+msgstr ""
+"El diseño que recibe el callback no incluye la columna ``CS``. Agrégala para usar el "
+"diseño con ``evaluate()``, ``gen_blocks()`` o ``export_design()``:"

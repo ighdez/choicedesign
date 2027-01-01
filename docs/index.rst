@@ -3,17 +3,41 @@
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-Welcome to ChoiceDesign's documentation!
-========================================
+ChoiceDesign
+============
 
-ChoiceDesign is a Python package for generating **D-efficient designs** for
-**Discrete Choice Experiments (DCE)**.  It provides a clean API for defining
-utility functions symbolically, optimising designs under constraints, and
-evaluating design quality with multiple optimality criteria.
+ChoiceDesign builds **efficient designs for discrete choice experiments** (DCE).
+It is free and open source, and it can be used in two ways:
+
+- **In the browser**, at `choicedesign.app <https://choicedesign.app>`_. There is
+  nothing to install and no programming is needed. Start with
+  :doc:`webapp/first_design`.
+- **In Python**, with the ``choicedesign`` package. Start with
+  :doc:`getting_started`.
+
+Both use the same calculation engine. The design can minimise the D-error (also
+in its Bayesian version), the A-error, the C-error or the S-error, and satisfy
+conditions on the combinations of levels.  If these terms are new to you, read
+:doc:`background` first.
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Introduction
+
+   background
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Web application
+
+   webapp/first_design
+   webapp/steps
+   webapp/results
+   webapp/files_limits
 
 .. toctree::
    :maxdepth: 2
-   :caption: User guide
+   :caption: Python package
 
    getting_started
    concepts
